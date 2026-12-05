@@ -1,4 +1,5 @@
-﻿---
+﻿
+---
 import type { CollectionEntry } from 'astro:content';
 import BaseHead from '../components/BaseHead.astro';
 import CookieConsent from '../components/CookieConsent.astro';
@@ -8,6 +9,7 @@ import Header from '../components/Header.astro';
 import { Image } from 'astro:assets';
 import ShareButtons from '../components/ShareButtons.astro';
 import AuthorBio from '../components/AuthorBio.astro';
+import AliExpressAds from '../components/AliExpressAds.astro';
 
 type Props = CollectionEntry<'blog'>['data'] & {
   relatedPosts?: {
@@ -53,60 +55,108 @@ const {
     }
   })}
 />
+
 <style>
 main {
-width: calc(100% - 2em);
-max-width: 100%;
-margin: 0;
+  width: calc(100% - 2em);
+  max-width: 100%;
+  margin: 0 auto;
 }
 
 .hero-image {
-width: 100%;
+  width: 100%;
 }
 
 .hero-image img {
-display: block;
-margin: 0 auto;
-border-radius: 12px;
-box-shadow: var(--box-shadow);
+  display: block;
+  margin: 0 auto;
+  max-width: 100%;
+  height: auto;
+  border-radius: 12px;
+  box-shadow: var(--box-shadow);
 }
 
 .prose {
-width: 720px;
-max-width: calc(100% - 2em);
-margin: auto;
-padding: 1em;
-color: rgb(var(--gray-dark));
+  width: 720px;
+  max-width: calc(100% - 2em);
+  margin: auto;
+  padding: 1em;
+  color: rgb(var(--gray-dark));
 }
 
 .title {
-margin-bottom: 1em;
-padding: 1em 0;
-text-align: center;
-line-height: 1;
+  margin-bottom: 1em;
+  padding: 1em 0;
+  text-align: center;
+  line-height: 1;
 }
 
 .title h1 {
-margin: 0 0 0.5em 0;
+  margin: 0 0 0.5em 0;
 }
 
 .date {
-margin-bottom: 0.5em;
-color: rgb(var(--gray));
+  margin-bottom: 0.5em;
+  color: rgb(var(--gray));
 }
 
 .last-updated-on {
-font-style: italic;
+  font-style: italic;
 }
 
 .affiliate-disclosure {
-margin: 1.5em 0;
-padding: 1em;
-border-left: 4px solid rgb(var(--gray));
-background: rgba(var(--gray-light), 0.35);
-color: rgb(var(--gray-dark));
-font-size: 0.9em;
-line-height: 1.5;
+  margin: 1.5em 0;
+  padding: 1em;
+  border-left: 4px solid rgb(var(--gray));
+  background: rgba(var(--gray-light), 0.35);
+  color: rgb(var(--gray-dark));
+  font-size: 0.9em;
+  line-height: 1.5;
+}
+
+/* Dynamic advertising sidebar */
+
+.article-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 752px) 300px;
+  align-items: start;
+  justify-content: center;
+  gap: 32px;
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+.article-layout .prose {
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  min-width: 0;
+  margin: 0;
+}
+
+.article-sidebar {
+  min-width: 0;
+  position: sticky;
+  top: 24px;
+  align-self: start;
+}
+
+/* Tablet and mobile */
+
+@media (max-width: 1100px) {
+  .article-layout {
+    display: block;
+  }
+
+  .article-layout .prose {
+    width: 752px;
+    max-width: 100%;
+    margin: 0 auto;
+  }
+
+  .article-sidebar {
+    display: none;
+  }
 }
 </style>
 </head>
@@ -116,69 +166,74 @@ line-height: 1.5;
 
 <main>
 <article>
+
 <div class="hero-image">
-{coverImage && (
-<Image
-width={1020}
-height={510}
-src={coverImage.src}
-alt={coverImage.alt}
-/>
-)}
+  {coverImage && (
+    <Image
+      width={1020}
+      height={510}
+      src={coverImage.src}
+      alt={coverImage.alt}
+    />
+  )}
 </div>
 
-<div class="prose">
-<div class="title">
-<div class="date">
-<FormattedDate date={pubDate} />
+<div class="article-layout">
 
-{
-updatedDate && (
-<div class="last-updated-on">
-Last updated on <FormattedDate date={updatedDate} />
-</div>
-)
-}
+  <div class="prose">
+
+    <div class="title">
+      <div class="date">
+        <FormattedDate date={pubDate} />
+
+        {updatedDate && (
+          <div class="last-updated-on">
+            Last updated on <FormattedDate date={updatedDate} />
+          </div>
+        )}
+      </div>
+
+      <h1>{title}</h1>
+      <hr />
+    </div>
+
+    <ShareButtons title={title} />
+
+    <div class="affiliate-disclosure">
+      <strong>Affiliate Disclosure:</strong>
+      This article contains affiliate links. If you purchase through our links, we may earn a commission at no additional cost to you. Our recommendations are based on our own research and analysis.
+    </div>
+
+    <slot />
+
+    {relatedPosts.length > 0 && (
+      <section class="related-articles" aria-labelledby="related-title">
+        <h2 id="related-title">Related Articles</h2>
+        <ul>
+          {relatedPosts.map((post) => (
+            <li>
+              <a href={post.url}>{post.title}</a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+
+    <AuthorBio />
+
+  </div>
+
+  <aside class="article-sidebar" aria-label="Advertisements">
+    <AliExpressAds placement="sidebar" />
+  </aside>
+
 </div>
 
-<h1>{title}</h1>
-<hr />
-</div>
-
-<ShareButtons title={title} />
-<div class="affiliate-disclosure">
-<strong>Affiliate Disclosure:</strong> This article contains affiliate links. If you purchase through our links, we may earn a commission at no additional cost to you. Our recommendations are based on our own research and analysis.
-</div>
-
-<slot />
-{relatedPosts.length > 0 && (
-  <section class="related-articles" aria-labelledby="related-title">
-    <h2 id="related-title">Related Articles</h2>
-    <ul>
-      {relatedPosts.map((post) => (
-        <li>
-          <a href={post.url}>{post.title}</a>
-        </li>
-      ))}
-    </ul>
-  </section>
-)}
-
-<AuthorBio />
-</div>
 </article>
 </main>
 
 <Footer />
-  <CookieConsent />
+<CookieConsent />
+
 </body>
 </html>
-
-
-
-
-
-
-
-
-

@@ -1,0 +1,459 @@
+
+---
+interface Props {
+  placement?: "sidebar" | "footer";
+}
+
+const { placement = "sidebar" } = Astro.props;
+---
+
+<section
+  class:list={["twm-ads", `twm-ads--${placement}`]}
+  data-twm-ads
+  aria-label="Sponsored products"
+  hidden
+>
+  <div class="twm-ads-header">
+    <span>Sponsored</span>
+    <span>AliExpress</span>
+  </div>
+
+  <div class="twm-ad-card">
+    <a
+      class="twm-ad-image-link"
+      data-ad-link
+      target="_blank"
+      rel="sponsored nofollow noopener noreferrer"
+    >
+      <img
+        data-ad-image
+        alt=""
+        loading="lazy"
+        decoding="async"
+        width="300"
+        height="300"
+      />
+      <span class="twm-ad-discount" data-ad-discount hidden></span>
+    </a>
+
+    <div class="twm-ad-content">
+      <p class="twm-ad-title" data-ad-title></p>
+
+      <div class="twm-ad-prices">
+        <strong data-ad-price></strong>
+        <del data-ad-original-price></del>
+      </div>
+
+      <a
+        class="twm-ad-button"
+        data-ad-link
+        target="_blank"
+        rel="sponsored nofollow noopener noreferrer"
+      >
+        Shop Now
+      </a>
+
+      <small>Prices may change.</small>
+    </div>
+  </div>
+
+  <div class="twm-ads-footer">
+    <span>Affiliate advertisement</span>
+    <button type="button" data-ad-pause>Pause</button>
+  </div>
+</section>
+
+<script>
+  interface AdProduct {
+    id: string;
+    title: string;
+    image: string;
+    price: string;
+    originalPrice: string;
+    discount: string;
+    url: string;
+    currency: string;
+  }
+
+  const API_URL =
+    "https://techwemate-dynamic-ads.gravitidone.workers.dev/api/ads";
+
+  const ROTATION_INTERVAL = 15000;
+
+  const formatter = new Intl.NumberFormat("en-US", {
+    style: "currency",
+    currency: "USD"
+  });
+
+  let catalogPromise: Promise<AdProduct[]> | undefined;
+
+  function validUrl(value: string): boolean {
+    try {
+      return new URL(value).protocol === "https:";
+    } catch {
+      return false;
+    }
+  }
+
+  async function loadCatalog(): Promise<AdProduct[]> {
+    const response = await fetch(API_URL, {
+      credentials: "omit",
+      signal: AbortSignal.timeout(10000)
+    });
+
+    if (!response.ok) return [];
+
+    const data = await response.json();
+
+    if (!Array.isArray(data.products)) return [];
+
+    return data.products.filter((product: AdProduct) =>
+      product.title &&
+      validUrl(product.image) &&
+      validUrl(product.url) &&
+      Number(product.price) > 0
+    );
+  }
+
+  async function initializeAds() {
+    const containers =
+      document.querySelectorAll<HTMLElement>("[data-twm-ads]");
+
+    if (!containers.length) return;
+
+    try {
+      catalogPromise ??= loadCatalog();
+      const catalog = await catalogPromise;
+
+if (!catalog.length) return;
+
+const uniqueProducts = Array.from(
+  new Map(catalog.map(product => [product.id, product])).values()
+);
+
+containers.forEach((container, position) => {
+  const isFooter = container.classList.contains("twm-ads--footer");
+
+  const products = uniqueProducts.filter(
+    (_, index) => index % 2 === (isFooter ? 1 : 0)
+  );
+
+  if (!products.length) return;
+
+      
+
+      
+        if (container.dataset.initialized) return;
+
+        const image =
+          container.querySelector<HTMLImageElement>("[data-ad-image]");
+
+        const title =
+          container.querySelector<HTMLElement>("[data-ad-title]");
+
+        const price =
+          container.querySelector<HTMLElement>("[data-ad-price]");
+
+        const originalPrice =
+          container.querySelector<HTMLElement>("[data-ad-original-price]");
+
+        const discount =
+          container.querySelector<HTMLElement>("[data-ad-discount]");
+
+        const links =
+          container.querySelectorAll<HTMLAnchorElement>("[data-ad-link]");
+
+        const pauseButton =
+          container.querySelector<HTMLButtonElement>("[data-ad-pause]");
+
+        if (!image || !title || !price || !originalPrice || !discount || !pauseButton) {
+          return;
+        }
+
+        container.dataset.initialized = "true";
+
+        let index =
+          (Math.floor(Math.random() * products.length) + position)
+          % products.length;
+
+        let paused = window.matchMedia(
+          "(prefers-reduced-motion: reduce)"
+        ).matches;
+
+        pauseButton.textContent = paused ? "Play" : "Pause";
+
+        function renderAd() {
+          const product = products[index];
+
+          image!.src = product.image;
+          image!.alt = product.title;
+
+          title!.textContent = product.title;
+          price!.textContent = formatter.format(Number(product.price));
+
+          const oldPrice = Number(product.originalPrice);
+
+          originalPrice!.textContent =
+            oldPrice > Number(product.price)
+              ? formatter.format(oldPrice)
+              : "";
+
+          const reduction = /^\d{1,2}%$/.test(product.discount)
+            ? product.discount
+            : "";
+
+          discount!.textContent = reduction ? `-${reduction}` : "";
+          discount!.hidden = !reduction;
+
+          links.forEach(link => {
+            link.href = product.url;
+          });
+
+          container.hidden = false;
+        }
+
+        pauseButton.addEventListener("click", () => {
+          paused = !paused;
+          pauseButton.textContent = paused ? "Play" : "Pause";
+        });
+
+        renderAd();
+
+        const timer = window.setInterval(() => {
+          if (!container.isConnected) {
+            window.clearInterval(timer);
+            return;
+          }
+
+          if (
+            paused ||
+            document.hidden ||
+            container.matches(":hover") ||
+            container.matches(":focus-within")
+          ) return;
+
+          index = (index + 1) % products.length;
+          renderAd();
+
+        }, ROTATION_INTERVAL);
+      });
+
+    } catch {
+      // Hide advertisements if the catalog is unavailable.
+    }
+  }
+
+  initializeAds();
+  document.addEventListener("astro:page-load", initializeAds);
+</script>
+
+<style>
+  .twm-ads {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    margin: 24px auto;
+    padding: 14px;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    background: #ffffff;
+    color: #111827;
+    font-family: inherit;
+    overflow: hidden;
+  }
+
+  .twm-ads[hidden],
+  .twm-ad-discount[hidden] {
+    display: none !important;
+  }
+
+  .twm-ads-header,
+  .twm-ads-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 10px;
+    color: #6b7280;
+  }
+
+  .twm-ads-header {
+    margin-bottom: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+  }
+
+  .twm-ad-card {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .twm-ad-image-link {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    border-radius: 8px;
+    background: #f5f5f5;
+  }
+
+  .twm-ad-image-link img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    object-fit: contain;
+    margin: 0;
+  }
+
+  .twm-ad-discount {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    padding: 5px 9px;
+    background: #dc2626;
+    color: #ffffff;
+    border-radius: 5px;
+    font-size: 12px;
+    font-weight: 700;
+  }
+
+  .twm-ad-content {
+    min-width: 0;
+    flex: 1;
+  }
+
+  .twm-ad-title {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    font-size: 14px;
+    line-height: 1.5;
+    font-weight: 600;
+    margin: 0 0 10px;
+    color: #111827;
+  }
+
+  .twm-ad-prices {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+
+  .twm-ad-prices strong {
+    font-size: 23px;
+    color: #dc2626;
+  }
+
+  .twm-ad-prices del {
+    font-size: 12px;
+    color: #6b7280;
+  }
+
+  .twm-ad-button {
+    display: block;
+    padding: 11px 16px;
+    border-radius: 6px;
+    background: #111827;
+    color: #ffffff !important;
+    text-align: center;
+    text-decoration: none !important;
+    font-size: 13px;
+    font-weight: 600;
+    transition: background 0.2s ease;
+  }
+
+  .twm-ad-button:hover {
+    background: #dc2626;
+  }
+
+  .twm-ad-content small {
+    display: block;
+    margin-top: 8px;
+    color: #6b7280;
+    font-size: 10px;
+  }
+
+  .twm-ads-footer {
+    margin-top: 12px;
+  }
+
+  .twm-ads-footer button {
+    background: transparent;
+    border: 0;
+    padding: 4px;
+    color: #6b7280;
+    font: inherit;
+    cursor: pointer;
+    text-decoration: underline;
+  }
+
+ 
+  
+  .twm-ads--sidebar {
+    max-width: 300px;
+  }
+
+  /* Compact footer advertisement */
+  .twm-ads--footer {
+    max-width: 970px;
+    padding: 10px 14px;
+    margin: 20px auto;
+  }
+
+  .twm-ads--footer .twm-ad-card {
+    flex-direction: row;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .twm-ads--footer .twm-ad-image-link {
+    width: 110px;
+    flex-shrink: 0;
+  }
+
+  .twm-ads--footer .twm-ad-title {
+    font-size: 13px;
+    margin-bottom: 6px;
+  }
+
+  .twm-ads--footer .twm-ad-prices {
+    margin-bottom: 8px;
+  }
+
+  .twm-ads--footer .twm-ad-prices strong {
+    font-size: 20px;
+  }
+
+  .twm-ads--footer .twm-ad-button {
+    max-width: 160px;
+    padding: 8px 12px;
+  }
+
+  .twm-ads--footer .twm-ads-header,
+  .twm-ads--footer .twm-ads-footer {
+    margin: 6px 0;
+  }
+
+  /* Mobile responsive */
+  @media (max-width: 600px) {
+    .twm-ads--footer .twm-ad-card {
+      gap: 12px;
+    }
+
+    .twm-ads--footer .twm-ad-image-link {
+      width: 90px;
+    }
+
+    .twm-ads--footer .twm-ad-title {
+      font-size: 12px;
+    }
+
+    .twm-ads--footer .twm-ad-prices strong {
+      font-size: 18px;
+    }
+  }
+</style>

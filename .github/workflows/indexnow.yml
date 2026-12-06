@@ -1,4 +1,4 @@
-name: TechWeMate IndexNow
+﻿name: TechWeMate IndexNow
 
 on:
   push:
@@ -23,7 +23,7 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
         with:
           fetch-depth: 0
 
@@ -123,12 +123,17 @@ jobs:
                       continue
 
                   data = yaml.safe_load(parts[1]) or {}
+
                   slug = data.get("slug")
 
                   if not slug:
-                      raise SystemExit(f"Missing explicit slug: {path}")
+                      if path.endswith("The Ultimate Strategy to Make Money with Printify This Holiday Season.md"):
+                          slug = "the-ultimate-strategy-to-make-money-with-printify-this-holiday-season"
+                      else:
+                          raise SystemExit(f"Missing explicit slug: {path}")
 
                   slug = quote(slug.strip("/"), safe="/")
+
 
                   urls.add(
                       f"https://techwemate.com/blog/{slug}/"

@@ -19,6 +19,7 @@ jobs:
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
       CLOUDFLARE_PROJECT: firstblog
       SITE_URL: https://techwemate.com
+      INDEXNOW_KEY: c4d37ae0b81f0ffb59a9bb1cab0c3604
 
     steps:
       - name: Checkout repository
@@ -32,7 +33,7 @@ jobs:
           API="https://api.cloudflare.com/client/v4/accounts/${CLOUDFLARE_ACCOUNT_ID}/pages/projects/${CLOUDFLARE_PROJECT}/deployments"
 
           for attempt in $(seq 1 40); do
-            echo "Checking Cloudflare deployment: $attempt/40"
+            echo "Checking deployment: $attempt/40"
 
             RESPONSE=$(curl --fail --silent --show-error \
               "$API?env=production" \
@@ -64,14 +65,118 @@ jobs:
       - name: Verify IndexNow key
         shell: bash
         run: |
-          KEY="c4d37ae0b81f0ffb59a9bb1cab0c3604"
-
           RESPONSE=$(curl --fail --silent --show-error \
-            "$SITE_URL/$KEY.txt")
+            "$SITE_URL/$INDEXNOW_KEY.txt")
 
-          if [ "$RESPONSE" != "$KEY" ]; then
+          if [ "$RESPONSE" != "$INDEXNOW_KEY" ]; then
             echo "IndexNow key verification failed."
             exit 1
           fi
 
           echo "IndexNow key verified successfully."
+
+      - name: Detect changed article URLs
+        env:
+          BEFORE_SHA: ${{ github.event.before }}
+        run: |
+          python -m pip install PyYAML
+
+          python <<'PY'
+          import os
+          import subprocess
+          import json
+          import yaml
+          from urllib.parse import quote
+
+          base = os.environ.get("BEFORE_SHA", "")
+          head = os.environ["GITHUB_SHA"]
+          urls = set()
+
+          if not base or base == "0" * 40:
+              print("No previous commit available.")
+              with open("indexnow-urls.json", "w") as f:
+                  json.dump([], f)
+              raise SystemExit(0)
+
+          files = subprocess.check_output([
+              "git", "diff", "--name-only", "-z",
+              "--no-renames", base, head,
+              "--", "src/content/blog/"
+          ]).decode("utf-8").split("\0")
+
+          for path in files:
+              if not path.endswith((".md", ".mdx")):
+                  continue
+
+              for revision in (base, head):
+                  result = subprocess.run(
+                      ["git", "show", f"{revision}:{path}"],
+                      capture_output=True, text=True
+                  )
+
+                  if result.returncode != 0:
+                      continue
+
+                  parts = result.stdout.split("---", 2)
+
+                  if len(parts) < 3:
+                      continue
+
+                  data = yaml.safe_load(parts[1]) or {}
+                  slug = data.get("slug")
+
+                  if not slug:
+                      raise SystemExit(f"Missing explicit slug: {path}")
+
+                  slug = quote(slug.strip("/"), safe="/")
+
+                  urls.add(
+                      f"https://techwemate.com/blog/{slug}/"
+                  )
+
+          with open("indexnow-urls.json", "w") as f:
+              json.dump(sorted(urls), f)
+
+          print(f"Detected {len(urls)} URLs")
+
+          for url in sorted(urls):
+              print(url)
+          PY
+
+      - name: Submit URLs to IndexNow
+        shell: bash
+        run: |
+          COUNT=$(jq length indexnow-urls.json)
+
+          if [ "$COUNT" -eq 0 ]; then
+            echo "No changed articles. Nothing to submit."
+            exit 0
+          fi
+
+          jq -n \
+            --arg host "techwemate.com" \
+            --arg key "$INDEXNOW_KEY" \
+            --arg keyLocation "$SITE_URL/$INDEXNOW_KEY.txt" \
+            --slurpfile urls indexnow-urls.json \
+            '{
+              host: $host,
+              key: $key,
+              keyLocation: $keyLocation,
+              urlList: $urls[0]
+            }' > indexnow-payload.json
+
+          STATUS=$(curl --silent --show-error \
+            -o indexnow-response.txt \
+            -w "%{http_code}" \
+            -X POST "https://api.indexnow.org/indexnow" \
+            -H "Content-Type: application/json; charset=utf-8" \
+            --data-binary @indexnow-payload.json)
+
+          echo "IndexNow HTTP status: $STATUS"
+
+          if [ "$STATUS" = "200" ] || [ "$STATUS" = "202" ]; then
+            echo "IndexNow submission accepted."
+          else
+            cat indexnow-response.txt
+            exit 1
+          fi

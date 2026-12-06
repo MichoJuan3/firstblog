@@ -1,0 +1,77 @@
+name: TechWeMate IndexNow
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  indexnow:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    env:
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_PROJECT: firstblog
+      SITE_URL: https://techwemate.com
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Wait for Cloudflare deployment
+        shell: bash
+        run: |
+          API="https://api.cloudflare.com/client/v4/accounts/${CLOUDFLARE_ACCOUNT_ID}/pages/projects/${CLOUDFLARE_PROJECT}/deployments"
+
+          for attempt in $(seq 1 40); do
+            echo "Checking Cloudflare deployment: $attempt/40"
+
+            RESPONSE=$(curl --fail --silent --show-error \
+              "$API?env=production" \
+              -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN")
+
+            STATUS=$(echo "$RESPONSE" | jq -r \
+              --arg sha "$GITHUB_SHA" \
+              '[.result[] |
+              select(.environment == "production") |
+              select(.deployment_trigger.metadata.commit_hash == $sha)] |
+              first | .latest_stage.status // "pending"')
+
+            if [ "$STATUS" = "success" ]; then
+              echo "Cloudflare deployment successful."
+              exit 0
+            fi
+
+            if [ "$STATUS" = "failure" ]; then
+              echo "Cloudflare deployment failed."
+              exit 1
+            fi
+
+            sleep 20
+          done
+
+          echo "Deployment verification timed out."
+          exit 1
+
+      - name: Verify IndexNow key
+        shell: bash
+        run: |
+          KEY="c4d37ae0b81f0ffb59a9bb1cab0c3604"
+
+          RESPONSE=$(curl --fail --silent --show-error \
+            "$SITE_URL/$KEY.txt")
+
+          if [ "$RESPONSE" != "$KEY" ]; then
+            echo "IndexNow key verification failed."
+            exit 1
+          fi
+
+          echo "IndexNow key verified successfully."

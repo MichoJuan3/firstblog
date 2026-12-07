@@ -9,7 +9,7 @@ import Header from '../components/Header.astro';
 import { Image } from 'astro:assets';
 import ShareButtons from '../components/ShareButtons.astro';
 import AuthorBio from '../components/AuthorBio.astro';
-import AliExpressAds from '../components/AliExpressAds.astro';
+import DynamicAds from '../components/DynamicAds.astro';
 
 type Props = CollectionEntry<'blog'>['data'] & {
   relatedPosts?: {
@@ -230,7 +230,7 @@ main {
   </div>
 
   <aside class="article-sidebar" aria-label="Advertisements">
-    <AliExpressAds placement="sidebar" />
+    <DynamicAds placement="sidebar" interval={10} />
   </aside>
 
 </div>

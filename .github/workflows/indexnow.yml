@@ -12,7 +12,7 @@ permissions:
 jobs:
   indexnow:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 25
 
     env:
       CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
@@ -26,6 +26,15 @@ jobs:
         uses: actions/checkout@v5
         with:
           fetch-depth: 0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
 
       - name: Wait for Cloudflare deployment
         shell: bash
@@ -78,75 +87,7 @@ jobs:
       - name: Detect changed article URLs
         env:
           BEFORE_SHA: ${{ github.event.before }}
-        run: |
-          python -m pip install PyYAML
-
-          python <<'PY'
-          import os
-          import subprocess
-          import json
-          import yaml
-          from urllib.parse import quote
-
-          base = os.environ.get("BEFORE_SHA", "")
-          head = os.environ["GITHUB_SHA"]
-          urls = set()
-
-          if not base or base == "0" * 40:
-              print("No previous commit available.")
-              with open("indexnow-urls.json", "w") as f:
-                  json.dump([], f)
-              raise SystemExit(0)
-
-          files = subprocess.check_output([
-              "git", "diff", "--name-only", "-z",
-              "--no-renames", base, head,
-              "--", "src/content/blog/"
-          ]).decode("utf-8").split("\0")
-
-          for path in files:
-              if not path.endswith((".md", ".mdx")):
-                  continue
-
-              for revision in (base, head):
-                  result = subprocess.run(
-                      ["git", "show", f"{revision}:{path}"],
-                      capture_output=True, text=True
-                  )
-
-                  if result.returncode != 0:
-                      continue
-
-                  parts = result.stdout.split("---", 2)
-
-                  if len(parts) < 3:
-                      continue
-
-                  data = yaml.safe_load(parts[1]) or {}
-
-                  slug = data.get("slug")
-
-                  if not slug:
-                      if path.endswith("The Ultimate Strategy to Make Money with Printify This Holiday Season.md"):
-                          slug = "the-ultimate-strategy-to-make-money-with-printify-this-holiday-season"
-                      else:
-                          raise SystemExit(f"Missing explicit slug: {path}")
-
-                  slug = quote(slug.strip("/"), safe="/")
-
-
-                  urls.add(
-                      f"https://techwemate.com/blog/{slug}/"
-                  )
-
-          with open("indexnow-urls.json", "w") as f:
-              json.dump(sorted(urls), f)
-
-          print(f"Detected {len(urls)} URLs")
-
-          for url in sorted(urls):
-              print(url)
-          PY
+        run: node scripts/indexnow.mjs
 
       - name: Submit URLs to IndexNow
         shell: bash
@@ -163,12 +104,8 @@ jobs:
             --arg key "$INDEXNOW_KEY" \
             --arg keyLocation "$SITE_URL/$INDEXNOW_KEY.txt" \
             --slurpfile urls indexnow-urls.json \
-            '{
-              host: $host,
-              key: $key,
-              keyLocation: $keyLocation,
-              urlList: $urls[0]
-            }' > indexnow-payload.json
+            '{host: $host, key: $key, keyLocation: $keyLocation, urlList: $urls[0]}' \
+            > indexnow-payload.json
 
           STATUS=$(curl --silent --show-error \
             -o indexnow-response.txt \

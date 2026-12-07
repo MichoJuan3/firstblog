@@ -1,0 +1,708 @@
+﻿
+---
+interface Props {
+  placement?: "sidebar" | "footer";
+  interval?: number;
+}
+
+const {
+  placement = "sidebar",
+  interval = 30
+} = Astro.props;
+---
+
+<section
+  class:list={["twm-ads", `twm-ads--${placement}`]}
+  data-twm-ads
+  data-ad-interval={interval * 1000}
+  aria-label="Sponsored products"
+  hidden
+>
+  <div class="twm-ads-header">
+    <span>Sponsored</span>
+    <span>AliExpress</span>
+  </div>
+
+  <div class="twm-ad-card">
+    <a
+      class="twm-ad-image-link"
+      data-ad-link
+      target="_blank"
+      rel="sponsored nofollow noopener noreferrer"
+    >
+      <img
+        data-ad-image
+        alt=""
+        loading="lazy"
+        decoding="async"
+        width="300"
+        height="300"
+      />
+      <span class="twm-ad-discount" data-ad-discount hidden></span>
+    </a>
+
+    <div class="twm-ad-content">
+      <p class="twm-ad-title" data-ad-title></p>
+
+      <div class="twm-ad-prices">
+        <strong data-ad-price></strong>
+        <del data-ad-original-price></del>
+      </div>
+
+      <a
+        class="twm-ad-button"
+        data-ad-link
+        target="_blank"
+        rel="sponsored nofollow noopener noreferrer"
+      >
+        Shop Now
+      </a>
+
+      <small>Prices may change.</small>
+    </div>
+  </div>
+
+  <div class="twm-ads-footer">
+    <span>Affiliate advertisement</span>
+    <button type="button" data-ad-pause>Pause</button>
+  </div>
+</section>
+
+<script>
+  interface AdProduct {
+    id: string;
+    title: string;
+    image: string;
+    price: string;
+    originalPrice: string;
+    discount: string;
+    url: string;
+    currency: string;
+  }
+
+  interface RakutenBanner {
+  id: string;
+  source: "rakuten";
+  advertiserId: string;
+  title: string;
+  image: string;
+  url: string;
+  width: number;
+  height: number;
+  impressionUrl: string;
+}
+interface ManualAd {
+  id: string;
+  source: "manual";
+  title: string;
+  image: string;
+  url: string;
+  placement: "sidebar" | "footer" | "both";
+}
+
+type DynamicAd =
+  | (AdProduct & { source: "aliexpress" })
+  | RakutenBanner
+  | ManualAd;
+
+const API_BASE = "http://127.0.0.1:8787";
+const API_URL = `${API_BASE}/api/ads`;
+const RAKUTEN_API_URL = `${API_BASE}/api/rakuten`;
+
+const ROTATION_INTERVAL = 30000;
+    
+  const formatter = new Intl.NumberFormat("en-US", {
+    style: "currency",
+    currency: "USD"
+  });
+
+  let catalogPromise: Promise<DynamicAd[]> | undefined;
+
+let manualAds: ManualAd[] = [];
+
+function loadManualAds(): ManualAd[] {
+  try {
+    const saved = localStorage.getItem("twm-manual-ads");
+    const ads = JSON.parse(saved || "[]");
+
+    return Array.isArray(ads)
+      ? ads.filter(ad =>
+          ad.source === "manual" &&
+          ad.title &&
+          validUrl(ad.image) &&
+          validUrl(ad.url) &&
+          ["sidebar", "footer", "both"].includes(ad.placement)
+        )
+      : [];
+  } catch {
+    return [];
+  }
+}
+
+  function validUrl(value: string): boolean {
+    try {
+      return new URL(value).protocol === "https:";
+    } catch {
+      return false;
+    }
+  }
+
+  async function loadCatalog(): Promise<DynamicAd[]> {
+  const results = await Promise.allSettled(
+    [API_URL, RAKUTEN_API_URL].map(async url => {
+      const response = await fetch(url, {
+        credentials: "omit",
+        signal: AbortSignal.timeout(10000)
+      });
+
+      if (!response.ok) return {};
+      return await response.json();
+    })
+  );
+
+  const ads: DynamicAd[] = [];
+
+  const ali = results[0];
+
+  if (ali.status === "fulfilled" &&
+      Array.isArray(ali.value.products)) {
+
+    ads.push(
+      ...ali.value.products
+        .filter((p: AdProduct) =>
+          p.title &&
+          validUrl(p.image) &&
+          validUrl(p.url) &&
+          Number(p.price) > 0
+        )
+        .map((p: AdProduct) => ({
+          ...p,
+          source: "aliexpress" as const
+        }))
+    );
+  }
+
+  const rakuten = results[1];
+
+  if (rakuten.status === "fulfilled" &&
+      Array.isArray(rakuten.value.banners)) {
+
+    ads.push(
+      ...rakuten.value.banners.filter(
+        (b: RakutenBanner) =>
+          b.source === "rakuten" &&
+          b.title &&
+          validUrl(b.image) &&
+          validUrl(b.url) &&
+          b.width > 0 &&
+          b.height > 0
+      )
+    );
+  }
+
+  return ads;
+}
+
+  async function initializeAds() {
+    const containers =
+      document.querySelectorAll<HTMLElement>("[data-twm-ads]");
+
+    if (!containers.length) return;
+
+    try {
+      catalogPromise ??= loadCatalog();
+      manualAds = import.meta.env.DEV ? loadManualAds() : [];
+
+const catalog = [
+  ...(await catalogPromise),
+  ...manualAds
+];
+
+if (!catalog.length) return;
+
+const uniqueProducts = Array.from(
+  new Map(catalog.map(product => [product.id, product])).values()
+);
+
+containers.forEach((container, position) => {
+  const isFooter = container.classList.contains("twm-ads--footer");
+
+  const aliProducts = uniqueProducts.filter(
+  ad => ad.source === "aliexpress"
+);
+
+const isMobile = window.matchMedia(
+  "(max-width: 767px)"
+).matches;
+
+const rakutenBanners = uniqueProducts.filter(
+  ad => ad.source === "rakuten" &&
+    (isFooter
+      ? isMobile
+        ? (
+            (ad.width === 320 && [50, 100].includes(ad.height)) ||
+            (ad.width === 300 && ad.height === 50)
+          )
+        : (
+            (ad.width === 728 && ad.height === 90) ||
+            (ad.width === 468 && ad.height === 60)
+          )
+      : ad.width === 300 && ad.height === 250)
+);
+
+const customAds = uniqueProducts.filter(
+  ad => ad.source === "manual" &&
+    (
+      ad.placement === "both" ||
+      ad.placement === (isFooter ? "footer" : "sidebar")
+    )
+);
+
+const products: DynamicAd[] = [];
+
+const total = Math.max(
+  aliProducts.length,
+  rakutenBanners.length,
+  customAds.length
+);
+
+for (let i = 0; i < total; i++) {
+  if (aliProducts.length) {
+    products.push(aliProducts[i % aliProducts.length]);
+  }
+
+  if (rakutenBanners.length) {
+    products.push(rakutenBanners[i % rakutenBanners.length]);
+  }
+
+  if (customAds.length) {
+    products.push(customAds[i % customAds.length]);
+  }
+}
+    
+  
+
+  if (!products.length) return;
+
+      
+
+      
+        if (container.dataset.initialized) return;
+
+        const image =
+          container.querySelector<HTMLImageElement>("[data-ad-image]");
+
+        const title =
+          container.querySelector<HTMLElement>("[data-ad-title]");
+
+        const price =
+          container.querySelector<HTMLElement>("[data-ad-price]");
+
+        const originalPrice =
+          container.querySelector<HTMLElement>("[data-ad-original-price]");
+
+        const discount =
+          container.querySelector<HTMLElement>("[data-ad-discount]");
+
+        const links =
+          container.querySelectorAll<HTMLAnchorElement>("[data-ad-link]");
+
+        const pauseButton =
+          container.querySelector<HTMLButtonElement>("[data-ad-pause]");
+
+        if (!image || !title || !price || !originalPrice || !discount || !pauseButton) {
+          return;
+        }
+
+        container.dataset.initialized = "true";
+
+        let index =
+          (Math.floor(Math.random() * products.length) + position)
+          % products.length;
+
+        let paused = window.matchMedia(
+          "(prefers-reduced-motion: reduce)"
+        ).matches;
+
+        pauseButton.textContent = paused ? "Play" : "Pause";
+
+        function renderAd() {
+  const product = products[index];
+  const isRakuten = product.source === "rakuten";
+
+  const isManual = product.source === "manual";
+
+container.classList.toggle("is-manual", isManual);
+
+  container.classList.toggle("is-rakuten", isRakuten);
+
+  const brand = container.querySelector(
+    ".twm-ads-header span:last-child"
+  );
+
+  if (brand) {
+    brand.textContent = isRakuten
+  ? "Rakuten Advertising"
+  : isManual
+    ? "Sponsored Partner"
+    : "AliExpress";
+      
+      
+  }
+image!.width = isRakuten ? product.width : 300;
+image!.height = isRakuten ? product.height : 300;
+
+  image!.src = product.image;
+  image!.alt = product.title;
+  title!.textContent = product.title;
+
+  if (isRakuten || isManual) {
+    price!.textContent = "";
+    originalPrice!.textContent = "";
+    discount!.textContent = "";
+    discount!.hidden = true;
+  } else {
+    price!.textContent = formatter.format(Number(product.price));
+
+    const oldPrice = Number(product.originalPrice);
+
+    originalPrice!.textContent =
+      oldPrice > Number(product.price)
+        ? formatter.format(oldPrice)
+        : "";
+const reduction = /^[1-9]\d?%$/.test(product.discount)
+  ? product.discount
+  : "";
+      
+
+    discount!.textContent = reduction ? `-${reduction}` : "";
+    discount!.hidden = !reduction;
+  }
+
+  links.forEach(link => {
+    link.href = product.url;
+  });
+
+  container.hidden = false;
+}
+
+        pauseButton.addEventListener("click", () => {
+          paused = !paused;
+          pauseButton.textContent = paused ? "Play" : "Pause";
+        });
+
+        renderAd();
+let lastRotation = Date.now();
+
+        const timer = window.setInterval(() => {
+
+          if (!container.isConnected) {
+            window.clearInterval(timer);
+            return;
+          }
+
+          if (
+            paused ||
+            document.hidden ||
+            container.matches(":hover") ||
+            container.matches(":focus-within")
+          ) return;
+
+          const currentInterval = Math.max(
+  5000,
+  Number(container.getAttribute("data-ad-interval")) || ROTATION_INTERVAL
+);
+
+if (Date.now() - lastRotation < currentInterval) return;
+
+index = (index + 1) % products.length;
+renderAd();
+lastRotation = Date.now();
+
+}, 1000);
+          
+      });
+
+    } catch {
+      // Hide advertisements if the catalog is unavailable.
+    }
+  }
+
+  initializeAds();
+  document.addEventListener("astro:page-load", initializeAds);
+</script>
+
+<style>
+  .twm-ads {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    margin: 24px auto;
+    padding: 14px;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    background: #ffffff;
+    color: #111827;
+    font-family: inherit;
+    overflow: hidden;
+  }
+
+  .twm-ads[hidden],
+  .twm-ad-discount[hidden] {
+    display: none !important;
+  }
+
+  .twm-ads-header,
+  .twm-ads-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 10px;
+    color: #6b7280;
+  }
+
+  .twm-ads-header {
+    margin-bottom: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+  }
+
+  .twm-ad-card {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .twm-ad-image-link {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    border-radius: 8px;
+    background: #f5f5f5;
+  }
+
+  .twm-ad-image-link img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    object-fit: contain;
+    margin: 0;
+  }
+
+  .twm-ad-discount {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    padding: 5px 9px;
+    background: #dc2626;
+    color: #ffffff;
+    border-radius: 5px;
+    font-size: 12px;
+    font-weight: 700;
+  }
+
+  .twm-ad-content {
+    min-width: 0;
+    flex: 1;
+  }
+
+  .twm-ad-title {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    font-size: 14px;
+    line-height: 1.5;
+    font-weight: 600;
+    margin: 0 0 10px;
+    color: #111827;
+  }
+
+  .twm-ad-prices {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+
+  .twm-ad-prices strong {
+    font-size: 23px;
+    color: #dc2626;
+  }
+
+  .twm-ad-prices del {
+    font-size: 12px;
+    color: #6b7280;
+  }
+
+  .twm-ad-button {
+    display: block;
+    padding: 11px 16px;
+    border-radius: 6px;
+    background: #111827;
+    color: #ffffff !important;
+    text-align: center;
+    text-decoration: none !important;
+    font-size: 13px;
+    font-weight: 600;
+    transition: background 0.2s ease;
+  }
+
+  .twm-ad-button:hover {
+    background: #dc2626;
+  }
+
+  .twm-ad-content small {
+    display: block;
+    margin-top: 8px;
+    color: #6b7280;
+    font-size: 10px;
+  }
+
+  .twm-ads-footer {
+    margin-top: 12px;
+  }
+
+  .twm-ads-footer button {
+    background: transparent;
+    border: 0;
+    padding: 4px;
+    color: #6b7280;
+    font: inherit;
+    cursor: pointer;
+    text-decoration: underline;
+  }
+
+ 
+  
+  .twm-ads--sidebar {
+    max-width: 300px;
+  }
+
+  /* Compact footer advertisement */
+  .twm-ads--footer {
+    max-width: 970px;
+    padding: 10px 14px;
+    margin: 20px auto;
+  }
+
+  .twm-ads--footer .twm-ad-card {
+    flex-direction: row;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .twm-ads--footer .twm-ad-image-link {
+    width: 110px;
+    flex-shrink: 0;
+  }
+
+  .twm-ads--footer .twm-ad-title {
+    font-size: 13px;
+    margin-bottom: 6px;
+  }
+
+  .twm-ads--footer .twm-ad-prices {
+    margin-bottom: 8px;
+  }
+
+  .twm-ads--footer .twm-ad-prices strong {
+    font-size: 20px;
+  }
+
+  .twm-ads--footer .twm-ad-button {
+    max-width: 160px;
+    padding: 8px 12px;
+  }
+
+  .twm-ads--footer .twm-ads-header,
+  .twm-ads--footer .twm-ads-footer {
+    margin: 6px 0;
+  }
+
+  /* Mobile responsive */
+  @media (max-width: 600px) {
+    .twm-ads--footer .twm-ad-card {
+      gap: 12px;
+    }
+
+    .twm-ads--footer .twm-ad-image-link {
+      width: 90px;
+    }
+
+    .twm-ads--footer .twm-ad-title {
+      font-size: 12px;
+    }
+
+    .twm-ads--footer .twm-ad-prices strong {
+      font-size: 18px;
+    }
+  }
+
+  /* Rakuten banner advertisements */
+
+.twm-ads.is-rakuten .twm-ad-content {
+  display: none;
+}
+
+.twm-ads.is-rakuten .twm-ad-card {
+  display: block;
+}
+
+.twm-ads.is-rakuten .twm-ad-image-link {
+  width: 100%;
+  background: transparent;
+  border-radius: 0;
+}
+
+.twm-ads.is-rakuten .twm-ad-image-link img {
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  aspect-ratio: auto;
+  object-fit: contain;
+  margin: 0 auto;
+}
+
+.twm-ads--footer.is-rakuten {
+  max-width: 970px;
+}
+
+@media (max-width: 600px) {
+  .twm-ads.is-rakuten {
+    padding: 8px;
+  }
+}
+
+.twm-ads--footer .twm-ad-content {
+  text-align: left;
+}
+
+.twm-ads--footer .twm-ad-title {
+  text-align: left;
+}
+
+.twm-ads--footer .twm-ad-content small {
+  text-align: left;
+}
+
+.twm-ads--footer .twm-ad-button {
+  text-align: center;
+}
+
+/* Manual advertisements */
+
+.twm-ads.is-manual .twm-ad-prices,
+.twm-ads.is-manual .twm-ad-content small {
+  display: none;
+}
+
+.twm-ads.is-manual .twm-ad-image-link img {
+  aspect-ratio: auto;
+  object-fit: contain;
+}
+
+</style>

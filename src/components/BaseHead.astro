@@ -1,4 +1,4 @@
----
+﻿---
 import '../styles/global.css';
 import ImpactPublisherTag from './ImpactPublisherTag.astro';
 import { SITE_TITLE } from '../consts.ts';
@@ -21,10 +21,11 @@ const { title, description, image = '/blog-placeholder-1.jpg' } = Astro.props;
 
 
 <meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
 
 <!-- Favicon & Sitemap -->
 <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=3" />
-<link rel="icon" href="/favicon.ico" />
+
 <link rel="sitemap" href="/sitemap-index.xml" />
 <link
   rel="alternate"
@@ -109,5 +110,7 @@ const { title, description, image = '/blog-placeholder-1.jpg' } = Astro.props;
 })();
 </script>
 <ImpactPublisherTag />
+
+
 
 

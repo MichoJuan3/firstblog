@@ -1,4 +1,4 @@
-﻿
+
 ---
 interface Props {
   placement?: "sidebar" | "footer";
@@ -100,14 +100,35 @@ interface ManualAd {
   placement: "sidebar" | "footer" | "both";
 }
 
+interface AffiliateBanner {
+  id: string;
+  source: "impact" | "cj";
+  advertiserId: string;
+  advertiser: string;
+  title: string;
+  image: string;
+  url: string;
+  width: number;
+  height: number;
+  mobileReady: boolean;
+  startDate?: string;
+  endDate?: string;
+  targetedCountries?: string;
+}
+
 type DynamicAd =
   | (AdProduct & { source: "aliexpress" })
   | RakutenBanner
+  | AffiliateBanner
   | ManualAd;
 
-const API_BASE = "https://techwemate-dynamic-ads.gravitidone.workers.dev";
+const API_BASE = import.meta.env.DEV
+  ? "http://127.0.0.1:8790"
+  : "https://techwemate-dynamic-ads.gravitidone.workers.dev";
 const API_URL = `${API_BASE}/api/ads`;
 const RAKUTEN_API_URL = `${API_BASE}/api/rakuten`;
+const IMPACT_API_URL = `${API_BASE}/api/impact`;
+const CJ_API_URL = `${API_BASE}/api/cj`;
 
 const ROTATION_INTERVAL = 30000;
     
@@ -149,7 +170,7 @@ function loadManualAds(): ManualAd[] {
 
   async function loadCatalog(): Promise<DynamicAd[]> {
   const results = await Promise.allSettled(
-    [API_URL, RAKUTEN_API_URL].map(async url => {
+    [API_URL, RAKUTEN_API_URL, IMPACT_API_URL, CJ_API_URL].map(async url => {
       const response = await fetch(url, {
         credentials: "omit",
         signal: AbortSignal.timeout(10000)
@@ -200,10 +221,95 @@ function loadManualAds(): ManualAd[] {
     );
   }
 
+  const affiliateSources = [
+    { result: results[2], source: "impact" },
+    { result: results[3], source: "cj" }
+  ] as const;
+
+  for (const { result, source } of affiliateSources) {
+    if (
+      result.status !== "fulfilled" ||
+      !Array.isArray(result.value.banners)
+    ) continue;
+
+    ads.push(
+      ...result.value.banners.filter(
+        (ad: AffiliateBanner) =>
+          ad.source === source &&
+          ad.id &&
+          ad.title &&
+          validUrl(ad.image) &&
+          validUrl(ad.url) &&
+          Number.isInteger(ad.width) &&
+          Number.isInteger(ad.height) &&
+          ad.width > 0 &&
+          ad.height > 0
+      )
+    );
+  }
+
   return ads;
 }
 
-  async function initializeAds() {
+  function activeCreative(ad: AffiliateBanner): boolean {
+  const now = Date.now();
+
+  for (const [value, isStart] of [
+    [ad.startDate, true],
+    [ad.endDate, false]
+  ] as const) {
+    if (!value) continue;
+
+    let date = value.trim();
+
+    if (/^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}(?:\.\d+)?$/.test(date)) {
+      date = date.replace(" ", "T") + "Z";
+    }
+
+    const time = Date.parse(date);
+
+    if (!Number.isFinite(time)) return false;
+    if (isStart && time > now) return false;
+    if (!isStart && time <= now) return false;
+  }
+
+  return true;
+}
+
+function balancedRotation(groups: DynamicAd[][]): DynamicAd[] {
+  const active = groups.filter(group => group.length > 0);
+
+  if (!active.length) return [];
+
+  const max = Math.max(...active.map(group => group.length));
+  const result: DynamicAd[] = [];
+
+  for (let i = 0; i < max; i++) {
+    for (const group of active) {
+      result.push(group[i % group.length]);
+    }
+  }
+
+  return result;
+}
+
+function balanceAdvertisers(ads: DynamicAd[]): DynamicAd[] {
+  const groups = new Map<string, DynamicAd[]>();
+
+  for (const ad of ads) {
+    const key = "advertiserId" in ad
+      ? ad.advertiserId || ad.source
+      : ad.source;
+
+    if (!groups.has(key)) groups.set(key, []);
+
+    groups.get(key)!.push(ad);
+  }
+
+  return balancedRotation([...groups.values()]);
+}
+
+async function initializeAds() {
     const containers =
       document.querySelectorAll<HTMLElement>("[data-twm-ads]");
 
@@ -231,9 +337,10 @@ containers.forEach((container, position) => {
   ad => ad.source === "aliexpress"
 );
 
-const isMobile = window.matchMedia(
-  "(max-width: 767px)"
-).matches;
+const mobileQuery = window.matchMedia("(max-width: 767px)");
+
+function getEligibleProducts(): DynamicAd[] {
+const isMobile = mobileQuery.matches;
 
 const rakutenBanners = uniqueProducts.filter(
   ad => ad.source === "rakuten" &&
@@ -258,31 +365,75 @@ const customAds = uniqueProducts.filter(
     )
 );
 
-const products: DynamicAd[] = [];
+const impactBanners = uniqueProducts.filter(
+  (ad): ad is AffiliateBanner => {
+    if (ad.source !== "impact") return false;
+    if (!activeCreative(ad)) return false;
+    if (isMobile && ad.mobileReady !== true) return false;
 
-const total = Math.max(
-  aliProducts.length,
-  rakutenBanners.length,
-  customAds.length
+    const ratio = ad.width / ad.height;
+    const fullShine = /full\s*shine/i.test(ad.advertiser);
+
+    if (!isFooter) {
+      return (
+        (ad.width === 300 && ad.height === 250) ||
+        (fullShine && ad.width >= 300 &&
+          ratio >= 0.8 && ratio <= 1.5)
+      );
+    }
+
+    if (fullShine && ad.width >= 300 &&
+        ratio >= 2 && ratio <= 12) return true;
+
+    if (isMobile) {
+      return ad.width === 320 &&
+        [50, 100].includes(ad.height);
+    }
+
+    return (
+      (ad.width === 728 && ad.height === 90) ||
+      (ad.width === 468 && ad.height === 60) ||
+      (ad.width === 970 && ad.height === 90)
+    );
+  }
 );
 
-for (let i = 0; i < total; i++) {
-  if (aliProducts.length) {
-    products.push(aliProducts[i % aliProducts.length]);
-  }
+const cjBanners = uniqueProducts.filter(
+  (ad): ad is AffiliateBanner => {
+    if (ad.source !== "cj") return false;
 
-  if (rakutenBanners.length) {
-    products.push(rakutenBanners[i % rakutenBanners.length]);
-  }
+    // Temporarily exclude DHgate pending compliance approval.
+    if (String(ad.advertiserId) === "3992613" ||
+        /dh\s*gate/i.test(ad.advertiser)) return false;
+    if (!activeCreative(ad)) return false;
+    if (isMobile && ad.mobileReady !== true) return false;
 
-  if (customAds.length) {
-    products.push(customAds[i % customAds.length]);
+
+
+    const ratio = ad.width / ad.height;
+
+    if (!isFooter) {
+      return ad.width >= 300 &&
+        ratio >= 0.95 && ratio <= 1.5;
+    }
+
+    return ad.width >= 300 &&
+      ratio >= 2 && ratio <= 12;
   }
+);
+
+return balancedRotation([
+  aliProducts,
+  balanceAdvertisers(rakutenBanners),
+  balanceAdvertisers(impactBanners),
+  balanceAdvertisers(cjBanners),
+  customAds
+]);
 }
-    
-  
 
-  if (!products.length) return;
+const failedImages = new Set<string>();
+
+let products = getEligibleProducts().filter(ad => !failedImages.has(ad.image));
 
       
 
@@ -316,9 +467,9 @@ for (let i = 0; i < total; i++) {
 
         container.dataset.initialized = "true";
 
-        let index =
-          (Math.floor(Math.random() * products.length) + position)
-          % products.length;
+        let index = products.length
+  ? (Math.floor(Math.random() * products.length) + position) % products.length
+  : 0;
 
         let paused = window.matchMedia(
           "(prefers-reduced-motion: reduce)"
@@ -328,35 +479,50 @@ for (let i = 0; i < total; i++) {
 
         function renderAd() {
   const product = products[index];
+
+if (!product) {
+  container.hidden = true;
+  return;
+}
   const isRakuten = product.source === "rakuten";
+const isImpact = product.source === "impact";
+const isCJ = product.source === "cj";
+const isBanner = product.source === "rakuten" ||
+                 product.source === "impact" ||
+                 product.source === "cj";
 
   const isManual = product.source === "manual";
 
 container.classList.toggle("is-manual", isManual);
 
   container.classList.toggle("is-rakuten", isRakuten);
+container.classList.toggle("is-impact", isImpact);
+container.classList.toggle("is-cj", isCJ);
+container.classList.toggle("is-banner", isBanner);
 
   const brand = container.querySelector(
     ".twm-ads-header span:last-child"
   );
 
   if (brand) {
-    brand.textContent = isRakuten
-  ? "Rakuten Advertising"
-  : isManual
-    ? "Sponsored Partner"
-    : "AliExpress";
+    brand.textContent = {
+  aliexpress: "AliExpress",
+  rakuten: "Rakuten Advertising",
+  impact: "Impact",
+  cj: "CJ Affiliate",
+  manual: "Sponsored Partner"
+}[product.source];
       
       
   }
-image!.width = isRakuten ? product.width : 300;
-image!.height = isRakuten ? product.height : 300;
+image!.width = "width" in product ? product.width : 300;
+image!.height = "height" in product ? product.height : 300;
 
   image!.src = product.image;
   image!.alt = product.title;
   title!.textContent = product.title;
 
-  if (isRakuten || isManual) {
+  if (product.source !== "aliexpress") {
     price!.textContent = "";
     originalPrice!.textContent = "";
     discount!.textContent = "";
@@ -391,13 +557,65 @@ const reduction = /^[1-9]\d?%$/.test(product.discount)
           pauseButton.textContent = paused ? "Play" : "Pause";
         });
 
-        renderAd();
-let lastRotation = Date.now();
+        let lastRotation = Date.now();
 
-        const timer = window.setInterval(() => {
+image.addEventListener("error", () => {
+  if (!container.isConnected) return;
+
+  const failed = products[index];
+
+  if (!failed) return;
+
+  failedImages.add(failed.image);
+
+  products = getEligibleProducts().filter(
+    ad => !failedImages.has(ad.image)
+  );
+
+  if (!products.length) {
+    container.hidden = true;
+    return;
+  }
+
+  index = index % products.length;
+  lastRotation = Date.now();
+  renderAd();
+});
+
+renderAd();
+
+        function updateResponsiveAds() {
+  products = getEligibleProducts().filter(ad => !failedImages.has(ad.image));
+
+  if (!products.length) {
+    container.hidden = true;
+    return;
+  }
+
+  index = Math.floor(Math.random() * products.length);
+  renderAd();
+  lastRotation = Date.now();
+}
+
+mobileQuery.addEventListener("change", updateResponsiveAds);
+
+function isAdVisible(): boolean {
+  const rect = container.getBoundingClientRect();
+
+  return !container.hidden &&
+    rect.width > 0 &&
+    rect.height > 0 &&
+    rect.bottom > 0 &&
+    rect.right > 0 &&
+    rect.top < window.innerHeight &&
+    rect.left < window.innerWidth;
+}
+
+const timer = window.setInterval(() => {
 
           if (!container.isConnected) {
             window.clearInterval(timer);
+mobileQuery.removeEventListener("change", updateResponsiveAds);
             return;
           }
 
@@ -405,7 +623,8 @@ let lastRotation = Date.now();
             paused ||
             document.hidden ||
             container.matches(":hover") ||
-            container.matches(":focus-within")
+            container.matches(":focus-within") ||
+            !isAdVisible()
           ) return;
 
           const currentInterval = Math.max(
@@ -414,6 +633,8 @@ let lastRotation = Date.now();
 );
 
 if (Date.now() - lastRotation < currentInterval) return;
+
+if (!products.length) return;
 
 index = (index + 1) % products.length;
 renderAd();
@@ -642,23 +863,23 @@ lastRotation = Date.now();
     }
   }
 
-  /* Rakuten banner advertisements */
+  /* Affiliate network banner advertisements */
 
-.twm-ads.is-rakuten .twm-ad-content {
+.twm-ads.is-banner .twm-ad-content {
   display: none;
 }
 
-.twm-ads.is-rakuten .twm-ad-card {
+.twm-ads.is-banner .twm-ad-card {
   display: block;
 }
 
-.twm-ads.is-rakuten .twm-ad-image-link {
+.twm-ads.is-banner .twm-ad-image-link {
   width: 100%;
   background: transparent;
   border-radius: 0;
 }
 
-.twm-ads.is-rakuten .twm-ad-image-link img {
+.twm-ads.is-banner .twm-ad-image-link img {
   width: auto;
   max-width: 100%;
   height: auto;
@@ -667,12 +888,12 @@ lastRotation = Date.now();
   margin: 0 auto;
 }
 
-.twm-ads--footer.is-rakuten {
+.twm-ads--footer.is-banner {
   max-width: 970px;
 }
 
 @media (max-width: 600px) {
-  .twm-ads.is-rakuten {
+  .twm-ads.is-banner {
     padding: 8px;
   }
 }
@@ -706,3 +927,15 @@ lastRotation = Date.now();
 }
 
 </style>
+
+
+
+
+
+
+
+
+
+
+
+

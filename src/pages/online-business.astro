@@ -131,6 +131,62 @@ const activeTopics = topics.filter(topic =>
 
     </section>
 
+    <!-- CJ Dropshipping Affiliate Section -->
+    <section class="ob-section ob-cj-section" id="cj-dropshipping">
+
+      <span class="ob-cj-label">RECOMMENDED BUSINESS PLATFORM</span>
+
+      <h2>Start Your Business with CJ Dropshipping</h2>
+
+      <p class="ob-cj-description">
+        Discover products, connect your online store, and streamline
+        your dropshipping operations with CJ Dropshipping.
+      </p>
+
+      <div class="ob-cj-features">
+        <span>&#10003; Product Sourcing</span>
+        <span>&#10003; Global Warehouses</span>
+        <span>&#10003; Order Fulfillment</span>
+        <span>&#10003; Custom Packaging</span>
+        <span>&#10003; <a class="ob-cj-inline-link"
+  href="https://www.cjdropshipping.com/tempPage.html?token=6b834799-ea9a-47d5-bf91-e53322f395be"
+  target="_blank"
+  rel="sponsored noopener">Shopify Integration &rarr;</a></span>
+        <span>&#10003; WooCommerce Integration</span>
+      </div>
+
+      <div class="ob-cj-actions">
+
+        <a class="ob-cj-primary"
+           href="https://www.cjdropshipping.com/register.html?token=6b834799-ea9a-47d5-bf91-e53322f395be"
+           target="_blank"
+           rel="sponsored noopener">
+          Create Your Free Account &rarr;
+        </a>
+
+        <a class="ob-cj-secondary"
+           href="https://www.cjdropshipping.com/ouroffers?token=6b834799-ea9a-47d5-bf91-e53322f395be"
+           target="_blank"
+           rel="sponsored noopener">
+          Explore CJ Services
+        </a>
+
+        <a class="ob-cj-secondary"
+           href="https://www.cjdropshipping.com/?token=6b834799-ea9a-47d5-bf91-e53322f395be"
+           target="_blank"
+           rel="sponsored noopener">
+          Browse Products
+        </a>
+
+      </div>
+
+      <p class="ob-cj-disclosure">
+        Affiliate disclosure: TechWeMate may earn a commission
+        through the affiliate links above.
+      </p>
+
+    </section>
+
     <section class="ob-section">
 
       <h2>Latest Online Business Articles</h2>
@@ -448,6 +504,174 @@ const activeTopics = topics.filter(topic =>
     .ob-topic-grid {
       grid-template-columns: 1fr;
     }
+  }
+
+
+  /* CJ Dropshipping Affiliate Section */
+
+  .ob-cj-section {
+    background: #fffaf5;
+    border: 1px solid #fed7aa;
+    border-left: 4px solid #c2410c;
+    border-radius: 12px;
+    padding: 36px;
+  }
+
+  .ob-cj-label {
+    display: inline-block;
+    color: #9a3412;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    margin-bottom: 12px;
+  }
+
+  .ob-cj-section h2 {
+    color: #0f172a;
+    margin-top: 0;
+  }
+
+  .ob-cj-description {
+    color: #475569;
+    font-size: 16px;
+    line-height: 1.7;
+    max-width: 850px;
+  }
+
+  .ob-cj-features {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    margin: 28px 0;
+    color: #334155;
+    font-size: 15px;
+    font-weight: 500;
+  }
+
+  .ob-cj-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .ob-cj-primary,
+  .ob-cj-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 14px 22px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 600;
+    transition: background .2s;
+  }
+
+  .ob-cj-primary {
+    background: #c2410c;
+    color: #ffffff;
+  }
+
+  .ob-cj-primary:hover {
+    background: #9a3412;
+    color: #ffffff;
+  }
+
+  .ob-cj-secondary {
+    background: #ffffff;
+    color: #9a3412;
+    border: 1px solid #fdba74;
+  }
+
+  .ob-cj-secondary:hover {
+    background: #ffedd5;
+  }
+
+  .ob-cj-disclosure {
+    color: #64748b;
+    font-size: 12px;
+    line-height: 1.6;
+    margin: 22px 0 0;
+  }
+
+  @media (max-width: 800px) {
+    .ob-cj-features {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 600px) {
+    .ob-cj-section {
+      padding: 24px 18px;
+    }
+
+    .ob-cj-features {
+      grid-template-columns: 1fr;
+    }
+
+    .ob-cj-actions {
+      flex-direction: column;
+    }
+
+    .ob-cj-actions a {
+      width: 100%;
+      box-sizing: border-box;
+    }
+  }
+
+
+  /* CJ Dropshipping Layout Improvement */
+
+  .ob-cj-features {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px 24px;
+  }
+
+  .ob-cj-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .ob-cj-primary {
+    grid-column: 1 / -1;
+    width: 100%;
+    box-sizing: border-box;
+    min-height: 52px;
+    text-align: center;
+  }
+
+  .ob-cj-secondary {
+    width: 100%;
+    box-sizing: border-box;
+    text-align: center;
+  }
+
+  .ob-cj-disclosure {
+    color: #475569;
+    font-size: 13px;
+  }
+
+  @media (max-width: 600px) {
+    .ob-cj-features {
+      grid-template-columns: 1fr;
+    }
+
+    .ob-cj-actions {
+      grid-template-columns: 1fr;
+    }
+  }
+
+
+  .ob-cj-inline-link {
+    color: #9a3412;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .ob-cj-inline-link:hover {
+    color: #c2410c;
   }
 
 </style>

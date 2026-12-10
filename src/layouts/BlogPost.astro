@@ -1,4 +1,4 @@
-﻿
+
 ---
 import type { CollectionEntry } from 'astro:content';
 import BaseHead from '../components/BaseHead.astro';
@@ -32,7 +32,12 @@ const {
 
 <html lang="en">
 <head>
-<BaseHead title={title} description={description} image={coverImage?.src?.src} />
+<BaseHead
+  title={title}
+  description={description}
+  image={coverImage?.src?.src}
+  type="article"
+/>
 
 <script
   type="application/ld+json"

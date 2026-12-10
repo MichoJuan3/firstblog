@@ -1,0 +1,400 @@
+
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+import { Image } from 'astro:assets';
+import '../styles/redesign.css';
+
+const title = 'Online Business Ideas, Strategies & Tools | TechWeMate';
+
+const description = 'Discover online business ideas, e-commerce strategies, affiliate marketing, dropshipping, and digital tools to start and grow your online business.';
+
+const topics = [
+  {
+    id: 'ecommerce',
+    title: 'E-commerce',
+    description: 'Learn how to launch, manage, and grow an online store.',
+    pattern: /e-commerce|ecommerce|online store|woocommerce|shopify/i,
+  },
+  {
+    id: 'dropshipping',
+    title: 'Dropshipping',
+    description: 'Explore business models that do not require holding inventory.',
+    pattern: /dropshipping|drop shipping/i,
+  },
+  {
+    id: 'print-on-demand',
+    title: 'Print on Demand',
+    description: 'Create and sell customized products with print-on-demand platforms.',
+    pattern: /printify|printful|print on demand|print-on-demand/i,
+  },
+  {
+    id: 'affiliate-marketing',
+    title: 'Affiliate Marketing',
+    description: 'Build income streams by promoting relevant products and services.',
+    pattern: /affiliate|affiliate marketing/i,
+  },
+  {
+    id: 'digital-products',
+    title: 'Digital Products',
+    description: 'Create and sell ebooks, templates, and other digital resources.',
+    pattern: /digital product|ebook|template/i,
+  },
+  {
+    id: 'freelancing',
+    title: 'Freelancing',
+    description: 'Turn your professional skills into online business opportunities.',
+    pattern: /freelanc|remote work/i,
+  },
+  {
+    id: 'blogging',
+    title: 'Blogging & Monetization',
+    description: 'Build an audience and monetize valuable online content.',
+    pattern: /blogging|monetization|blog|adsense/i,
+  },
+  {
+    id: 'online-income',
+    title: 'Online Income',
+    description: 'Discover practical strategies for building sustainable digital income.',
+    pattern: /online income|online business|digital income|make money/i,
+  },
+];
+
+const allPosts = (await getCollection('blog', ({ data }) => !data.draft))
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+
+const matchesTopic = (post: typeof allPosts[number], topic: typeof topics[number]) =>
+  topic.pattern.test(`${post.data.title} ${post.data.description}`);
+
+const posts = allPosts.filter(post =>
+  topics.some(topic => matchesTopic(post, topic))
+);
+
+const activeTopics = topics.filter(topic =>
+  posts.some(post => matchesTopic(post, topic))
+);
+---
+
+<BaseLayout title={title} description={description}>
+
+  <div class="ob-page">
+
+    <section class="ob-hero">
+      <span class="ob-eyebrow">TECHWEMATE BUSINESS HUB</span>
+
+      <h1>Start & Grow Your Online Business</h1>
+
+      <p>
+        Discover practical strategies, business opportunities,
+        and digital tools to build a sustainable online business.
+      </p>
+
+      <a class="ob-button" href="#business-opportunities">
+        Explore Opportunities
+      </a>
+    </section>
+
+    <section class="ob-section" id="business-opportunities">
+
+      <h2>Explore Online Business Opportunities</h2>
+
+      <p class="ob-intro">
+        Find the right business model for your skills,
+        interests, and entrepreneurial goals.
+      </p>
+
+      <div class="ob-topic-grid">
+        {topics.map(topic => (
+          <article class="ob-topic-card">
+            <h3>{topic.title}</h3>
+            <p>{topic.description}</p>
+
+            {activeTopics.includes(topic) ? (
+              <a href={`#${topic.id}`}>
+                Explore guides →
+              </a>
+            ) : (
+              <span class="ob-coming">More guides coming soon</span>
+            )}
+          </article>
+        ))}
+      </div>
+
+    </section>
+
+    <section class="ob-section">
+
+      <h2>Latest Online Business Articles</h2>
+
+      <div class="tw-article-grid">
+
+        {posts.slice(0, 6).map(post => (
+          <article class="tw-article-card">
+
+            {post.data.coverImage && (
+              <a href={`/blog/${post.data.slug || post.id}/`}>
+                <Image
+                  src={post.data.coverImage.src}
+                  alt={post.data.coverImage.alt}
+                  width={600}
+                  height={338}
+                />
+              </a>
+            )}
+
+            <div class="tw-card-content">
+              <h3>
+                <a href={`/blog/${post.data.slug || post.id}/`}>
+                  {post.data.title}
+                </a>
+              </h3>
+              <p>{post.data.description}</p>
+            </div>
+
+          </article>
+        ))}
+
+      </div>
+
+    </section>
+
+    {activeTopics.map(topic => (
+      <section class="ob-section" id={topic.id}>
+
+        <h2>{topic.title} Guides</h2>
+        <p>{topic.description}</p>
+
+        <div class="ob-guide-list">
+          {posts.filter(post => matchesTopic(post, topic))
+            .slice(0, 4)
+            .map(post => (
+              <a href={`/blog/${post.data.slug || post.id}/`}>
+                {post.data.title} →
+              </a>
+            ))}
+        </div>
+
+      </section>
+    ))}
+
+    <section class="ob-resources">
+
+      <h2>Recommended Business Resources</h2>
+
+      <p>
+        Discover affiliate programs, financial resources,
+        and digital products for your online business.
+      </p>
+
+      <div class="ob-resource-links">
+        <a href="/best-affiliate-programs/">Affiliate Programs</a>
+        <a href="/digital-finance/">Digital Finance</a>
+        <a href="/blog/">Business Articles</a>
+      </div>
+
+    </section>
+
+  </div>
+
+</BaseLayout>
+
+<style>
+  .ob-page {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 24px;
+    color: #0f172a;
+    box-sizing: border-box;
+  }
+
+  .ob-hero {
+    background: linear-gradient(135deg, #0f172a, #1e3a5f);
+    color: #ffffff;
+    padding: 80px 30px;
+    border-radius: 16px;
+    text-align: center;
+  }
+
+  .ob-eyebrow {
+    color: #93c5fd;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+  }
+
+  .ob-hero h1 {
+    color: #ffffff;
+    font-size: clamp(32px, 5vw, 52px);
+    line-height: 1.15;
+    margin: 20px 0;
+  }
+
+  .ob-hero p {
+    color: #e2e8f0;
+    max-width: 650px;
+    margin: 0 auto 30px;
+    font-size: 18px;
+  }
+
+  .ob-button {
+    display: inline-block;
+    background: #2563eb;
+    color: #ffffff;
+    padding: 14px 26px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+  }
+
+  .ob-button:hover {
+    background: #1d4ed8;
+  }
+
+  .ob-section {
+    margin: 55px 0;
+    scroll-margin-top: 30px;
+  }
+
+  .ob-section h2 {
+    font-size: 28px;
+    margin-bottom: 12px;
+  }
+
+  .ob-intro {
+    color: #64748b;
+    margin-bottom: 25px;
+  }
+
+  .ob-topic-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .ob-topic-card {
+    padding: 24px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    transition: transform .2s, box-shadow .2s;
+  }
+
+  .ob-topic-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 25px rgba(15, 23, 42, .08);
+  }
+
+  .ob-topic-card h3 {
+    font-size: 19px;
+    margin: 0 0 12px;
+  }
+
+  .ob-topic-card p {
+    color: #64748b;
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  .ob-topic-card a,
+  .ob-guide-list a {
+    color: #2563eb;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 14px;
+  }
+
+  .ob-coming {
+    color: #64748b;
+    font-size: 13px;
+  }
+
+  .ob-guide-list {
+    display: grid;
+    gap: 12px;
+  }
+
+  .ob-guide-list a {
+    padding: 16px;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    background: #ffffff;
+  }
+
+  .ob-resources {
+    background: #f1f5f9;
+    padding: 40px 24px;
+    border-radius: 12px;
+    text-align: center;
+    margin: 50px 0;
+  }
+
+  .ob-resource-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 25px;
+  }
+
+  .ob-resource-links a {
+    background: #ffffff;
+    color: #2563eb;
+    padding: 12px 20px;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+  }
+
+  @media (max-width: 1000px) {
+    .ob-topic-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 600px) {
+    .ob-page {
+      padding: 15px;
+    }
+
+    .ob-hero {
+      padding: 45px 20px;
+    }
+
+    .ob-topic-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .ob-section h2 {
+      font-size: 24px;
+    }
+  }
+  .ob-hero {
+  background: transparent;
+  width: 100%;
+  max-width: none;
+  border-radius: 0;
+  box-shadow: none;
+  text-align: left;
+  padding: 50px 0 30px;
+}
+
+.ob-eyebrow {
+  display: none;
+}
+
+.ob-hero h1 {
+  color: #10141c;
+}
+
+.ob-hero p {
+  color: #475569;
+  max-width: 100%;
+  margin: 0 0 30px;
+}
+
+.ob-page {
+  width: 100%;
+  max-width: 1200px;
+}
+</style>

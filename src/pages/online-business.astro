@@ -106,12 +106,21 @@ const activeTopics = topics.filter(topic =>
       <div class="ob-topic-grid">
         {topics.map(topic => (
           <article class="ob-topic-card">
+  <img
+    class="ob-topic-image"
+    src={`/images/online-business/${topic.id === 'online-income' ? 'online-income' : topic.id}.webp`}
+    alt={topic.title}
+    width="640"
+    height="360"
+    loading="lazy"
+    decoding="async"
+  />
             <h3>{topic.title}</h3>
             <p>{topic.description}</p>
 
             {activeTopics.includes(topic) ? (
               <a href={`#${topic.id}`}>
-                Explore guides →
+                Explore guides &rarr;
               </a>
             ) : (
               <span class="ob-coming">More guides coming soon</span>
@@ -169,7 +178,7 @@ const activeTopics = topics.filter(topic =>
             .slice(0, 4)
             .map(post => (
               <a href={`/blog/${post.data.slug || post.id}/`}>
-                {post.data.title} →
+                {post.data.title} &rarr;
               </a>
             ))}
         </div>
@@ -397,4 +406,48 @@ const activeTopics = topics.filter(topic =>
   width: 100%;
   max-width: 1200px;
 }
+
+  /* Online Business category images */
+  .ob-topic-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+  }
+
+  .ob-topic-card {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .ob-topic-image {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-bottom: 20px;
+  }
+
+  .ob-topic-card h3 {
+    font-size: 22px;
+    word-break: normal;
+    overflow-wrap: normal;
+  }
+
+  .ob-topic-card p {
+    flex-grow: 1;
+  }
+
+  .ob-topic-card a {
+    margin-top: auto;
+  }
+
+  @media (max-width: 600px) {
+    .ob-topic-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
 </style>

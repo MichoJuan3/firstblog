@@ -1,4 +1,4 @@
-
+﻿
 ---
 interface Props {
   placement?: "sidebar" | "footer";
@@ -69,6 +69,15 @@ const {
 </section>
 
 <script>
+  import { AMAZON_BANNER_URL } from "../data/amazon";
+
+  interface AmazonAd {
+    id: string;
+    source: "amazon";
+    title: string;
+    image: string;
+    url: string;
+  }
   interface AdProduct {
     id: string;
     title: string;
@@ -120,7 +129,8 @@ type DynamicAd =
   | (AdProduct & { source: "aliexpress" })
   | RakutenBanner
   | AffiliateBanner
-  | ManualAd;
+  | ManualAd
+  | AmazonAd;
 
 const API_BASE = import.meta.env.DEV
   ? "http://127.0.0.1:8790"
@@ -181,7 +191,13 @@ function loadManualAds(): ManualAd[] {
     })
   );
 
-  const ads: DynamicAd[] = [];
+  const ads: DynamicAd[] = [{
+    id: "amazon-generic",
+    source: "amazon",
+    title: "Discover More on Amazon",
+    image: "",
+    url: AMAZON_BANNER_URL
+  }];
 
   const ali = results[0];
 
@@ -427,7 +443,8 @@ return balancedRotation([
   balanceAdvertisers(rakutenBanners),
   balanceAdvertisers(impactBanners),
   balanceAdvertisers(cjBanners),
-  customAds
+  customAds,
+  uniqueProducts.filter(ad => ad.source === "amazon")
 ]);
 }
 
@@ -510,7 +527,8 @@ container.classList.toggle("is-banner", isBanner);
   rakuten: "Rakuten Advertising",
   impact: "Impact",
   cj: "CJ Affiliate",
-  manual: "Sponsored Partner"
+  manual: "Sponsored Partner",
+  amazon: "Amazon"
 }[product.source];
       
       
@@ -518,7 +536,29 @@ container.classList.toggle("is-banner", isBanner);
 image!.width = "width" in product ? product.width : 300;
 image!.height = "height" in product ? product.height : 300;
 
-  image!.src = product.image;
+  const isAmazon = product.source === "amazon";
+
+  container.classList.toggle("is-amazon", isAmazon);
+
+  if (isAmazon) {
+    image!.removeAttribute("src");
+  } else {
+    image!.src = product.image;
+  }
+
+  const button = container.querySelector(".twm-ad-button");
+  if (button) {
+    button.textContent = isAmazon
+      ? "Shop on Amazon"
+      : "Shop Now";
+  }
+
+  const note = container.querySelector(".twm-ad-content small");
+  if (note) {
+    note.textContent = isAmazon
+      ? "As an Amazon Associate I earn from qualifying purchases."
+      : "Prices may change.";
+  }
   image!.alt = product.title;
   title!.textContent = product.title;
 
@@ -564,7 +604,7 @@ image.addEventListener("error", () => {
 
   const failed = products[index];
 
-  if (!failed) return;
+  if (!failed || failed.source === "amazon") return;
 
   failedImages.add(failed.image);
 
@@ -926,16 +966,52 @@ lastRotation = Date.now();
   object-fit: contain;
 }
 
+
+  .twm-ads.is-amazon .twm-ad-image-link,
+  .twm-ads.is-amazon .twm-ad-prices {
+    display: none;
+  }
+
+  .twm-ads.is-amazon .twm-ad-content {
+    text-align: center;
+    padding: 12px;
+  }
+
+  .twm-ads.is-amazon .twm-ad-title {
+    font-size: 20px;
+    text-align: center;
+  }
+
+  .twm-ads.is-amazon .twm-ad-title::after {
+    content: "Explore products, technology and everyday essentials.";
+    display: block;
+    font-size: 13px;
+    font-weight: 400;
+    margin: 10px 0;
+    color: #64748b;
+  }
+
+  .twm-ads.is-amazon .twm-ad-button {
+    background: #ff9900;
+    color: #111827 !important;
+    max-width: 260px;
+    margin: 12px auto;
+  }
+
+  .twm-ads.is-amazon .twm-ad-button:hover {
+    background: #e88b00;
+  }
+
+  .twm-ads.is-amazon .twm-ad-content small {
+    text-align: center;
+  }
+
+  .twm-ads.is-amazon .twm-ad-title {
+    display: block !important;
+    -webkit-line-clamp: unset !important;
+    overflow: visible !important;
+    white-space: normal !important;
+    text-overflow: clip !important;
+    max-height: none !important;
+  }
 </style>
-
-
-
-
-
-
-
-
-
-
-
-

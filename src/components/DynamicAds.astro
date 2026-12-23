@@ -1,4 +1,4 @@
-﻿
+
 ---
 interface Props {
   placement?: "sidebar" | "footer";
@@ -125,12 +125,27 @@ interface AffiliateBanner {
   targetedCountries?: string;
 }
 
+interface CuelinksAd {
+  id: string;
+  source: "cuelinks";
+  title: string;
+  domain: string;
+  image: string;
+  url: string;
+}
+
 type DynamicAd =
   | (AdProduct & { source: "aliexpress" })
   | RakutenBanner
   | AffiliateBanner
   | ManualAd
-  | AmazonAd;
+  | AmazonAd
+  | CuelinksAd;
+
+
+
+
+
 
 const API_BASE = import.meta.env.DEV
   ? "http://127.0.0.1:8790"
@@ -139,9 +154,10 @@ const API_URL = `${API_BASE}/api/ads`;
 const RAKUTEN_API_URL = `${API_BASE}/api/rakuten`;
 const IMPACT_API_URL = `${API_BASE}/api/impact`;
 const CJ_API_URL = `${API_BASE}/api/cj`;
+const CUELINKS_API_URL = `${API_BASE}/api/cuelinks`;
 
 const ROTATION_INTERVAL = 30000;
-    
+
   const formatter = new Intl.NumberFormat("en-US", {
     style: "currency",
     currency: "USD"
@@ -180,7 +196,7 @@ function loadManualAds(): ManualAd[] {
 
   async function loadCatalog(): Promise<DynamicAd[]> {
   const results = await Promise.allSettled(
-    [API_URL, RAKUTEN_API_URL, IMPACT_API_URL, CJ_API_URL].map(async url => {
+    [API_URL, RAKUTEN_API_URL, IMPACT_API_URL, CJ_API_URL, CUELINKS_API_URL].map(async url => {
       const response = await fetch(url, {
         credentials: "omit",
         signal: AbortSignal.timeout(10000)
@@ -263,7 +279,37 @@ function loadManualAds(): ManualAd[] {
       )
     );
   }
+const cuelinks = results[4];
 
+if (
+  import.meta.env.DEV &&
+  cuelinks.status === "fulfilled" &&
+  Array.isArray(cuelinks.value.campaigns)
+) {
+  for (const ad of cuelinks.value.campaigns) {
+    if (
+      ad.source !== "Cuelinks" ||
+      !Number.isInteger(ad.id) ||
+      !ad.title ||
+      !ad.domain ||
+      !validUrl(ad.image) ||
+      !validUrl(ad.url)
+    ) continue;
+
+    if (/amazon|amzn|aliexpress|dhgate/i.test(ad.domain)) {
+      continue;
+    }
+
+    ads.push({
+      id: `cuelinks-${ad.id}`,
+      source: "cuelinks",
+      title: ad.title,
+      domain: ad.domain,
+      image: ad.image,
+      url: ad.url
+    });
+  }
+}
   return ads;
 }
 
@@ -444,7 +490,8 @@ return balancedRotation([
   balanceAdvertisers(impactBanners),
   balanceAdvertisers(cjBanners),
   customAds,
-  uniqueProducts.filter(ad => ad.source === "amazon")
+  uniqueProducts.filter(ad => ad.source === "amazon"),
+  uniqueProducts.filter(ad => ad.source === "cuelinks")
 ]);
 }
 
@@ -452,9 +499,9 @@ const failedImages = new Set<string>();
 
 let products = getEligibleProducts().filter(ad => !failedImages.has(ad.image));
 
-      
 
-      
+
+
         if (container.dataset.initialized) return;
 
         const image =
@@ -528,15 +575,19 @@ container.classList.toggle("is-banner", isBanner);
   impact: "Impact",
   cj: "CJ Affiliate",
   manual: "Sponsored Partner",
-  amazon: "Amazon"
+  amazon: "Amazon",
+cuelinks: "Cuelinks"
 }[product.source];
-      
-      
+
+
   }
 image!.width = "width" in product ? product.width : 300;
 image!.height = "height" in product ? product.height : 300;
 
   const isAmazon = product.source === "amazon";
+  const isCuelinks = product.source === "cuelinks";
+
+container.classList.toggle("is-cuelinks", isCuelinks);
 
   container.classList.toggle("is-amazon", isAmazon);
 
@@ -549,15 +600,23 @@ image!.height = "height" in product ? product.height : 300;
   const button = container.querySelector(".twm-ad-button");
   if (button) {
     button.textContent = isAmazon
-      ? "Shop on Amazon"
-      : "Shop Now";
+  ? "Shop on Amazon"
+  : isCuelinks
+    ? "Visit Website"
+    : "Shop Now";
+
+
   }
 
   const note = container.querySelector(".twm-ad-content small");
   if (note) {
     note.textContent = isAmazon
-      ? "As an Amazon Associate I earn from qualifying purchases."
-      : "Prices may change.";
+  ? "As an Amazon Associate I earn from qualifying purchases."
+  : isCuelinks
+    ? "We may earn a commission through this affiliate link."
+    : "Prices may change.";
+
+
   }
   image!.alt = product.title;
   title!.textContent = product.title;
@@ -579,7 +638,7 @@ image!.height = "height" in product ? product.height : 300;
 const reduction = /^[1-9]\d?%$/.test(product.discount)
   ? product.discount
   : "";
-      
+
 
     discount!.textContent = reduction ? `-${reduction}` : "";
     discount!.hidden = !reduction;
@@ -681,7 +740,7 @@ renderAd();
 lastRotation = Date.now();
 
 }, 1000);
-          
+
       });
 
     } catch {
@@ -837,8 +896,8 @@ lastRotation = Date.now();
     text-decoration: underline;
   }
 
- 
-  
+
+
   .twm-ads--sidebar {
     max-width: 300px;
   }
@@ -1014,4 +1073,34 @@ lastRotation = Date.now();
     text-overflow: clip !important;
     max-height: none !important;
   }
+  /* Cuelinks advertisements */
+
+.twm-ads.is-cuelinks .twm-ad-image-link {
+  background: #ffffff;
+  padding: 12px;
+}
+
+.twm-ads.is-cuelinks .twm-ad-image-link img {
+  height: 100px;
+  width: 100%;
+  aspect-ratio: auto;
+  object-fit: contain;
+}
+
+.twm-ads.is-cuelinks .twm-ad-prices {
+  display: none;
+}
+
+.twm-ads.is-cuelinks .twm-ad-button {
+  background: #2563eb;
+  color: #ffffff !important;
+}
+
+.twm-ads.is-cuelinks .twm-ad-button:hover {
+  background: #1d4ed8;
+}
+
+.twm-ads--footer.is-cuelinks .twm-ad-image-link img {
+  height: 60px;
+}
 </style>

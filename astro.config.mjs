@@ -8,8 +8,7 @@ import { defineConfig, fontProviders } from 'astro/config';
 // https://astro.build/config
 export default defineConfig({
   site: 'https://techwemate.com',
-  markdown: { rehypePlugins: [qualifyAffiliateLinks] },
-  integrations: [mdx(), sitemap({ filter: (page) => new URL(page).pathname.replace(/\/$/, '') !== '/404' })],
+  integrations: [mdx(), qualifyAffiliateLinks(), sitemap({ filter: (page) => new URL(page).pathname.replace(/\/$/, '') !== '/404' })],
   // Permanent redirects are managed by Cloudflare Pages in public/_redirects.
   
   

@@ -1,15 +1,18 @@
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync, readdirSync } from 'node:fs';
 import path from 'node:path';
-import qualifyAffiliateLinks, { isAffiliateLink } from '../src/lib/qualify-affiliate-links.mjs';
+import { qualifyAffiliateHtml, isAffiliateLink } from '../src/lib/qualify-affiliate-links.mjs';
 
 const paid = ['https://www.amazon.com/?tag=example-20','https://try.printify.com/example','https://tubemagic.com/ds#aff=example','https://beacons.ai/signup?c=example'];
 const organic = ['https://affiliate-program.amazon.com/','https://printify.com/holiday-hub/','https://example.org/?tag=example','/blog/hello/'];
 for (const url of paid) assert(isAffiliateLink(url), url);
 for (const url of organic) assert(!isAffiliateLink(url), url);
-const tree = { type: 'root', children: paid.concat(organic).map(href => ({ type: 'element', tagName: 'a', properties: { href, rel: ['noopener'] } })) };
-qualifyAffiliateLinks()(tree);
-tree.children.forEach((n,i) => { assert.equal(n.properties.href, paid.concat(organic)[i]); assert.equal(n.properties.rel.includes('sponsored'), i < paid.length); assert(n.properties.rel.includes('noopener')); });
+const fixture = paid.concat(organic).map(href => '<a href="' + href + '" rel="noopener"><img src="test.webp"></a>').join('');
+const qualified = qualifyAffiliateHtml(fixture);
+for (const href of paid) assert(qualified.includes('href="' + href + '" rel="noopener sponsored nofollow"'), href);
+for (const href of organic) assert(qualified.includes('href="' + href + '" rel="noopener"'), href);
+assert.equal(qualifyAffiliateHtml(qualified), qualified, 'Qualification must be idempotent');
+assert(qualifyAffiliateHtml('<a href="https://www.amazon.com/?tag=example-20&amp;x=1">Amazon</a>').includes('href="https://www.amazon.com/?tag=example-20&amp;x=1" rel="sponsored nofollow"'));
 
 const read = (p) => readFileSync(p, 'utf8');
 assert(existsSync('dist/editorial-policy/index.html'), 'Missing editorial policy');

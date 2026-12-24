@@ -20,7 +20,7 @@ description: Compare affiliate content, digital products, online stores, and mor
 
 Every week, someone online promises you a money machine that runs while you sleep. A course, a template, a secret niche, a ten minute setup. If you have spent any time reading about online business, you have seen the pitch. What you rarely see is the honest conversation about how to choose. There are dozens of ways to build passive income, and the wrong choice for your situation can cost you months of effort with nothing to show for it.
 
-This article is about choosing well. I run a technology and online business content platform, TechWeMate, and I have tested several income models in practice, including affiliate content, digital products, and e-commerce. I will share what the numbers actually look like in the early months, because the early months are where most people quit. By the end, you will have a simple framework to pick one stream, commit to it, and measure it properly.
+This article is about choosing well. TechWeMate covers affiliate content, digital products and e-commerce. The historical figures below are publisher-reported, not independently verified or representative of earnings. By the end, you will have a simple framework to pick one stream, commit to it, and measure it properly.
 
 This article is a short companion to my book, [Pick Your Passive Income Stream](https://shop.contenprodigital.com/b/VGCsR), a PDF guide that scores three passive income business models on the same framework and shows the systems that help each one run without you.
 

@@ -3,6 +3,7 @@ title: "8 Costly Dropshipping Mistakes & How to Fix Them"
 slug: "dropshipping-mistakes-to-avoid"
 description: "8 costly dropshipping mistakes that silently kill your profit margins, and exactly how to fix each one."
 pubDate: 2026-07-15
+updatedDate: 2026-12-23
 author: "Jean Paul Michel"
 tags:
   - "Dropshipping"
@@ -14,7 +15,6 @@ coverImage:
   alt: "8 Costly Dropshipping Mistakes & How to Fix Them"
 ---
 
-# 
 
 So you've launched your dropshipping store, the orders are starting to trickle in, but somehow the profits just aren't there. Sound familiar?
 
@@ -52,9 +52,9 @@ Cool. How much did you actually keep?
 
 This is where many dropshippers develop a false sense of success. Revenue feels exciting, but profit pays your bills.
 
-Let's do the math on a typical scenario: You sell a product for $40. The supplier charges $15. Shipping is $5. Payment processing takes 3% ($1.20). Your Facebook ads cost $12 to acquire that customer. Suddenly your $40 sale netted you $6.80—and that's before returns, chargebacks, or any other operating costs.
+Let's do the math on an illustrative scenario: You sell a product for $40. The supplier charges $15. Shipping is $5. Payment processing takes 3% ($1.20). Your Facebook ads cost $12 to acquire that customer. Suddenly your $40 sale leaves $6.80 in contribution—and that's before returns, chargebacks, or any other operating costs.
 
-**What to do instead:** Calculate your true profit margin on every product before you start selling it. Factor in all costs: product, shipping, payment processing, advertising, estimated return rate, and a buffer for chargebacks. If you're not clearing at least 30-40% profit after everything, you need to either raise prices, lower costs, or find a different product.
+**What to do instead:** Calculate your true profit margin on every product before you start selling it. Factor in all costs: product, shipping, payment processing, advertising, estimated return rate, and a buffer for chargebacks. Set a minimum contribution that covers your fixed costs and risk; there is no universal margin threshold.
 
 ## 4. Treating Advertising Like an Afterthought
 
@@ -80,7 +80,7 @@ By the time you see a product advertised everywhere, spot it in multiple Faceboo
 
 ["Winning products"](/blog/find-winning-products-free-tools/) become losing products the moment everyone jumps on them. You end up competing purely on price, margins collapse, and the only way to stand out is spending more on ads than the product is worth.
 
-**What to do instead:** Look for products in growing niches before they're saturated. Use trend forecasting rather than trend following. Find products with 3-5 competitors, not 300. Be willing to test products that don't have viral validation—sometimes the best opportunities are the ones everyone else is overlooking.
+**What to do instead:** Look for products in growing niches before they're saturated. Use trend forecasting rather than trend following. Compare competing offers on price, delivery, returns and differentiation. Be willing to test products that don't have viral validation—sometimes the best opportunities are the ones everyone else is overlooking.
 
 ## 7. Forgetting About Customers After They Buy
 
@@ -111,3 +111,7 @@ None of this is complicated, but all of it requires discipline.
 Go through your store right now and honestly audit yourself against these eight mistakes. Fix what's broken. The difference between struggling to break even and building a genuinely profitable dropshipping business often comes down to eliminating these seemingly small but incredibly costly errors.
 
 Your profits are hiding in the details. Time to go find them.
+
+## Check the order before scaling
+
+For each test order, record landed cost, payment fee, advertising cost, delivery time and refund exposure. In the $40 example, a further $7 refund allowance would turn the $6.80 contribution negative. Test supplier quality with a sample and set a maximum loss budget.

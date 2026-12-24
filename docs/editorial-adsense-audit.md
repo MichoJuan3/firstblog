@@ -26,53 +26,53 @@ Words are approximate; external URLs include promotional links. Risk flag counts
 | Article slug | Words | External URL occurrences | Risk phrase lines | Explicit /blog/ Markdown links | Initial action |
 |---|---:|---:|---:|---|---|
 | affiliate-marketing-vs-digital-products | 1208 | 0 | 2 | Yes | Targeted claim revision; verify |
-| common-mistakes-making-money-online | 1168 | 0 | 0 | Yes | Manual review pending |
-| side-hustle-to-full-time-income | 1094 | 0 | 0 | Yes | Manual review pending |
+| common-mistakes-making-money-online | 1168 | 0 | 0 | Yes | Individual editorial revision completed; validation pending |
+| side-hustle-to-full-time-income | 1094 | 0 | 0 | Yes | Individual editorial revision completed; validation pending |
 | automation-tools-earn-while-you-sleep | 933 | 0 | 2 | No | Targeted claim revision; verify |
-| selling-without-inventory | 1398 | 2 | 2 | Yes | Manual review pending |
-| digital-marketing-financial-freedom | 943 | 0 | 7 | Yes | Manual review pending |
-| build-email-list-that-makes-money | 1921 | 2 | 1 | No | Manual review pending |
-| turn-content-into-daily-income | 1191 | 0 | 2 | No | Manual review pending |
-| creating-your-first-digital-product | 733 | 0 | 2 | Yes | Manual review pending |
-| best-traffic-sources-passive-income | 1376 | 0 | 12 | No | Manual review pending |
-| best-platforms-sell-digital-products | 2131 | 1 | 1 | Yes | Manual review pending |
-| digital-vs-physical-products | 745 | 0 | 2 | Yes | Manual review pending |
-| high-converting-product-pages | 1089 | 0 | 1 | No | Manual review pending |
-| find-winning-products-free-tools | 1555 | 0 | 1 | No | Manual review pending |
-| pricing-digital-products | 1092 | 0 | 0 | Yes | Manual review pending |
+| selling-without-inventory | 1398 | 2 | 2 | Yes | Individual editorial revision completed; validation pending |
+| digital-marketing-financial-freedom | 943 | 0 | 7 | Yes | Individual editorial revision completed; validation pending |
+| build-email-list-that-makes-money | 1921 | 2 | 1 | No | Individual editorial revision completed; validation pending |
+| turn-content-into-daily-income | 1191 | 0 | 2 | No | Individual editorial revision completed; validation pending |
+| creating-your-first-digital-product | 733 | 0 | 2 | Yes | Individual editorial revision completed; validation pending |
+| best-traffic-sources-passive-income | 1376 | 0 | 12 | No | Individual editorial revision completed; validation pending |
+| best-platforms-sell-digital-products | 2131 | 1 | 1 | Yes | Individual editorial revision completed; validation pending |
+| digital-vs-physical-products | 745 | 0 | 2 | Yes | Individual editorial revision completed; validation pending |
+| high-converting-product-pages | 1089 | 0 | 1 | No | Individual editorial revision completed; validation pending |
+| find-winning-products-free-tools | 1555 | 0 | 1 | No | Individual editorial revision completed; validation pending |
+| pricing-digital-products | 1092 | 0 | 0 | Yes | Individual editorial revision completed; validation pending |
 | start-dropshipping-0-inventory | 770 | 0 | 0 | Yes | Targeted claim revision; verify |
-| dropshipping-mistakes-to-avoid | 1289 | 0 | 1 | Yes | Manual review pending |
-| what-is-dropshipping | 840 | 0 | 1 | Yes | Manual review pending |
+| dropshipping-mistakes-to-avoid | 1289 | 0 | 1 | Yes | Individual editorial revision completed; validation pending |
+| what-is-dropshipping | 840 | 0 | 1 | Yes | Individual editorial revision completed; validation pending |
 | digital-products-financial-freedom | 904 | 0 | 4 | Yes | Targeted claim revision; verify |
-| free-vs-paid-learning | 875 | 0 | 0 | No | Manual review pending |
-| personal-branding-make-money-online | 960 | 0 | 0 | No | Manual review pending |
-| 7-free-online-income-systems | 1122 | 1 | 2 | Yes | Manual review pending |
-| overcome-fear-starting-online-business | 1166 | 0 | 0 | No | Manual review pending |
-| stay-consistent-slow-results | 1109 | 0 | 1 | No | Manual review pending |
-| scaling-income-without-burnout | 1235 | 0 | 2 | No | Manual review pending |
-| time-management-low-resources | 1263 | 0 | 0 | No | Manual review pending |
-| entrepreneurs-financial-mindset | 1342 | 0 | 5 | No | Manual review pending |
-| discipline-in-online-income | 984 | 0 | 5 | No | Manual review pending |
-| why-people-fail-online | 932 | 0 | 1 | No | Manual review pending |
-| why-instant-response-is-the-new-standard-in-online-sales | 1542 | 2 | 0 | Yes | Manual review pending |
-| systeme-io-affiliate-program-guide-2026 | 1371 | 2 | 2 | Yes | Manual review pending |
-| how-to-write-youtube-scripts-with-ai | 1341 | 4 | 0 | No | Manual review pending |
+| free-vs-paid-learning | 875 | 0 | 0 | No | Individual editorial revision completed; validation pending |
+| personal-branding-make-money-online | 960 | 0 | 0 | No | Individual editorial revision completed; validation pending |
+| 7-free-online-income-systems | 1122 | 1 | 2 | Yes | Individual editorial revision completed; validation pending |
+| overcome-fear-starting-online-business | 1166 | 0 | 0 | No | Individual editorial revision completed; validation pending |
+| stay-consistent-slow-results | 1109 | 0 | 1 | No | Individual editorial revision completed; validation pending |
+| scaling-income-without-burnout | 1235 | 0 | 2 | No | Individual editorial revision completed; validation pending |
+| time-management-low-resources | 1263 | 0 | 0 | No | Individual editorial revision completed; validation pending |
+| entrepreneurs-financial-mindset | 1342 | 0 | 5 | No | Individual editorial revision completed; validation pending |
+| discipline-in-online-income | 984 | 0 | 5 | No | Individual editorial revision completed; validation pending |
+| why-people-fail-online | 932 | 0 | 1 | No | Individual editorial revision completed; validation pending |
+| why-instant-response-is-the-new-standard-in-online-sales | 1542 | 2 | 0 | Yes | Individual editorial revision completed; validation pending |
+| systeme-io-affiliate-program-guide-2026 | 1371 | 2 | 2 | Yes | Individual editorial revision completed; validation pending |
+| how-to-write-youtube-scripts-with-ai | 1341 | 4 | 0 | No | Individual editorial revision completed; validation pending |
 | setting-up-an-amazon-affiliate-website | 1147 | 5 | 0 | No | Targeted claim revision; verify |
-| how-digital-products-support-financial-freedom | 1216 | 0 | 5 | Yes | Manual review pending |
-| how-to-spot-a-scam-red-flags-in-make-money-online-offers | 871 | 0 | 1 | Yes | Manual review pending |
-| how-to-use-pinterest-to-drive-traffic-to-your-online-store | 761 | 1 | 0 | No | Manual review pending |
-| best-black-friday-website-and-ecommerce-deals-2026 | 1297 | 1 | 1 | No | Manual review pending |
-| hostgator-hosting-plans-review-2026 | 1327 | 1 | 0 | No | Manual review pending |
-| best-hr-software-for-small-businesses | 1788 | 0 | 0 | No | Manual review pending |
-| business-wireless-plans-for-small-business | 1773 | 0 | 0 | No | Manual review pending |
-| what-is-global-payroll | 3060 | 0 | 0 | No | Manual review pending |
-| pick-your-passive-income-stream | 2159 | 2 | 9 | Yes | Manual review pending |
-| make-money-creating-content | 2118 | 1 | 2 | Yes | Manual review pending |
-| how-to-use-beacons-to-make-money-in-digital-marketing | 2011 | 5 | 0 | Yes | Manual review pending |
-| high-income-skills-90-days | 1460 | 0 | 1 | No | Manual review pending |
-| the-ultimate-strategy-to-make-money-with-printify-this-holiday-season | 2200 | 15 | 3 | No | Manual review pending |
+| how-digital-products-support-financial-freedom | 1216 | 0 | 5 | Yes | Individual editorial revision completed; validation pending |
+| how-to-spot-a-scam-red-flags-in-make-money-online-offers | 871 | 0 | 1 | Yes | Individual editorial revision completed; validation pending |
+| how-to-use-pinterest-to-drive-traffic-to-your-online-store | 761 | 1 | 0 | No | Individual editorial revision completed; validation pending |
+| best-black-friday-website-and-ecommerce-deals-2026 | 1297 | 1 | 1 | No | Individual editorial revision completed; validation pending |
+| hostgator-hosting-plans-review-2026 | 1327 | 1 | 0 | No | Individual editorial revision completed; validation pending |
+| best-hr-software-for-small-businesses | 1788 | 0 | 0 | No | Individual editorial revision completed; validation pending |
+| business-wireless-plans-for-small-business | 1773 | 0 | 0 | No | Individual editorial revision completed; validation pending |
+| what-is-global-payroll | 3060 | 0 | 0 | No | Individual editorial revision completed; validation pending |
+| pick-your-passive-income-stream | 2159 | 2 | 9 | Yes | Individual editorial revision completed; validation pending |
+| make-money-creating-content | 2118 | 1 | 2 | Yes | Individual editorial revision completed; validation pending |
+| how-to-use-beacons-to-make-money-in-digital-marketing | 2011 | 5 | 0 | Yes | Individual editorial revision completed; validation pending |
+| high-income-skills-90-days | 1460 | 0 | 1 | No | Individual editorial revision completed; validation pending |
+| the-ultimate-strategy-to-make-money-with-printify-this-holiday-season | 2200 | 15 | 3 | No | Individual editorial revision completed; validation pending |
 | why-printify-is-the-easiest-way-to-launch-a-product-business | 1624 | 2 | 1 | No | Targeted claim revision; verify |
-| why-skool-is-the-best-community-monetization-platform | 976 | 1 | 0 | No | Manual review pending |
+| why-skool-is-the-best-community-monetization-platform | 976 | 1 | 0 | No | Individual editorial revision completed; validation pending |
 
 ## Validation before merge
 
@@ -80,7 +80,7 @@ The initial legacy rehype configuration failed under Astro 7's default Sätteri 
 
 - Run technical/SEO/performance and editorial validation. Verify generated bylines, sponsored link attributes, no lost URLs and no dynamic ads on trust pages.
 - Preview pages on mobile and desktop. Review ad-to-content balance with real ads, ensure ads do not mimic navigation, check privacy and consent settings with user.
-- Review remaining articles one by one against primary documentation, permissions, and evidence. No change to main until explicit approval.
+- The 42 remaining articles have received an individual editorial revision; complete the evidence and permissions checks listed below before merge. No change to main until explicit approval.
 
 ## Finance primary references
 
@@ -94,3 +94,59 @@ The initial legacy rehype configuration failed under Astro 7's default Sätteri 
 - https://support.google.com/adsense/answer/13554116
 - https://developers.google.com/search/docs/fundamentals/creating-helpful-content
 - https://developers.google.com/search/docs/crawling-indexing/qualify-outbound-links
+
+## Individual follow-up — 2026-12-23
+
+42 remaining articles revised individually. Existing slugs, authors, publication dates and every original matched URL occurrence (HTTP(S) literals and Markdown link/image targets; 109 combined matches) were compared against the branch baseline and preserved. No affiliate components, tracking IDs, worker configuration, layouts or workflows are changed in this follow-up. Substantive revisions receive an updatedDate. Review examples are explicitly hypothetical unless attributed to existing publisher-reported data.
+
+| Article (existing slug) | Specific editorial addition |
+| --- | --- |
+| common-mistakes-making-money-online | A beginner's four-week decision log |
+| side-hustle-to-full-time-income | A transition worksheet |
+| selling-without-inventory | Order-level cash-flow example |
+| digital-marketing-financial-freedom | A realistic digital marketing portfolio |
+| build-email-list-that-makes-money | Test one welcome sequence |
+| turn-content-into-daily-income | Separate traffic from income |
+| creating-your-first-digital-product | Before publishing: a delivery acceptance test |
+| best-traffic-sources-passive-income | Set a channel-specific stopping rule |
+| best-platforms-sell-digital-products | Test before launch |
+| digital-vs-physical-products | Compare the same sale price |
+| high-converting-product-pages | An evidence-based product page checklist |
+| find-winning-products-free-tools | Score three candidates |
+| pricing-digital-products | A contribution-based price test |
+| dropshipping-mistakes-to-avoid | Check the order before scaling |
+| what-is-dropshipping | A cash-flow test before launch |
+| free-vs-paid-learning | Compare a course against a real task |
+| personal-branding-make-money-online | Build a proof-based positioning statement |
+| 7-free-online-income-systems | Choose one model using a budget |
+| overcome-fear-starting-online-business | Run a reversible experiment |
+| stay-consistent-slow-results | Set a review date and a stopping rule |
+| scaling-income-without-burnout | A delegation decision checklist |
+| time-management-low-resources | A sample two-hour work block |
+| entrepreneurs-financial-mindset | Use a simple break-even worksheet |
+| discipline-in-online-income | A weekly practice example |
+| why-people-fail-online | Use evidence, not survivor stories |
+| why-instant-response-is-the-new-standard-in-online-sales | Measure resolution, not just speed |
+| systeme-io-affiliate-program-guide-2026 | Verify commissions and payout eligibility |
+| how-to-write-youtube-scripts-with-ai | Fact-check and rights checklist |
+| how-digital-products-support-financial-freedom | Calculate break-even before selling |
+| how-to-spot-a-scam-red-flags-in-make-money-online-offers | Verify the offer before sending money |
+| how-to-use-pinterest-to-drive-traffic-to-your-online-store | Measure store visits instead of impressions |
+| best-black-friday-website-and-ecommerce-deals-2026 | Compare the full subscription cost |
+| hostgator-hosting-plans-review-2026 | Documented tiers, renewal and selection test |
+| best-hr-software-for-small-businesses | Trial a workflow with sample employee records |
+| business-wireless-plans-for-small-business | Compare quotes using the same usage scenario |
+| what-is-global-payroll | Test one payroll cycle without real personal data |
+| pick-your-passive-income-stream | A measurement sheet for your own test |
+| make-money-creating-content | Choose a monetization method with clear boundaries |
+| how-to-use-beacons-to-make-money-in-digital-marketing | Test the page before sending traffic |
+| the-ultimate-strategy-to-make-money-with-printify-this-holiday-season | Late-season order and cash-flow check |
+| high-income-skills-90-days | A portfolio-based 90-day assessment |
+| why-skool-is-the-best-community-monetization-platform | Estimate the fee break-even |
+
+### Remaining human evidence and policy review
+
+- Verify current provider checkout, geographic eligibility, payout rules and actual product features; documentation-based comparisons are not hands-on tests. Obtain original analytics exports and rights/permissions for publisher-supplied assets. No experience, earnings or affiliation approval is inferred from editorial text.
+- The existing smartlink in make-money-creating-content is preserved as requested, explicitly labeled as a variable sponsored redirect. Its destination remains unverified: do not approve it for AdSense production until the publisher verifies all destinations and applicable policies, or authorizes restricting/removing the placement. No ad clicks were generated.
+- Recheck seasonal pricing, holiday deadlines and promotions before reusing old offers, and verify displayed ad-to-content ratio and consent behavior in preview.
+- Existing URL preservation is a syntactic comparison, not a test of live network destinations, tracking attribution or affiliate conversions. GitHub Actions and manual preview remain required. No merge to main.

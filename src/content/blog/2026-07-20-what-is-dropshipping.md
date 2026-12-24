@@ -3,6 +3,7 @@ title: "What Is Dropshipping?"
 slug: "what-is-dropshipping"
 description: "What is dropshipping and how does it actually work? A clear breakdown of the retail model that lets you sell without holding inventory."
 pubDate: 2026-07-15
+updatedDate: 2026-12-23
 author: "Jean Paul Michel"
 tags:
   - "Dropshipping"
@@ -16,7 +17,7 @@ coverImage:
 
 Dropshipping is a retail business model where you [sell products without holding any inventory](/blog/start-dropshipping-0-inventory/). Here's how it works: when a customer orders from your online store, you purchase the item from a third-party supplier who then ships it directly to the customer. You never physically handle the product — you're essentially the middleman connecting customers with suppliers.
 
-**The basic flow:** A customer buys a product from your store for $50 → you purchase it from your supplier for $30 → the supplier ships directly to the customer → you keep the $20 difference as profit.
+**The basic flow:** A customer buys a product from your store for $50 → you purchase it from your supplier for $30 → the supplier ships directly to the customer → the $20 difference is gross spread before shipping, processing, advertising, refunds and overhead.
 
 The appeal is obvious: low startup costs, no warehouse needed, minimal risk, and you can run it from anywhere with an internet connection.
 
@@ -38,7 +39,7 @@ Because you never touch the product, your main job is marketing, customer servic
 
 ## Why People Are Drawn to This Model
 
-**Low financial barrier to entry.** You can launch a dropshipping store for under $100 in many cases, covering just a platform subscription and a domain name. There's no need to buy inventory upfront or rent warehouse space.
+**Potentially lower inventory commitment.** Budget for hosting, samples, payment fees, refunds, advertising and supplier payments; there is no fixed startup cost.
 
 **Location independence.** Since everything happens online, you can run a dropshipping business from anywhere with a laptop and internet connection.
 
@@ -46,7 +47,7 @@ Because you never touch the product, your main job is marketing, customer servic
 
 **Scalability.** Suppliers handle the fulfillment volume, so in theory you can scale order volume without proportionally scaling your own workload.
 
-## Is It Still Profitable in 2025?
+## Can Dropshipping Be Profitable?
 
 The short answer: yes, but it's much harder than it was five to ten years ago.
 
@@ -62,7 +63,7 @@ Dropshipping is definitely still viable, but the landscape has changed significa
 
 - **Content marketing and organic traffic** to reduce reliance on expensive paid ads
 
-- **Higher-ticket items** with better profit margins, rather than $10 gadgets with a $2 margin
+- **Higher-ticket items** where the expected contribution covers all variable costs, rather than $10 gadgets with a $2 margin
 
 ### The Challenges You'll Face
 
@@ -87,3 +88,7 @@ Dropshipping tends to work best for people who are comfortable with marketing an
 ## The Bottom Line
 
 Dropshipping remains a legitimate way to start an online business with minimal upfront capital, but it's no longer the shortcut to easy money it was once marketed as. Success today depends on choosing a focused niche, building a real brand instead of a generic storefront, and treating customer experience as seriously as any established retailer would. Approached that way, it's still one of the most accessible entry points into e-commerce.
+
+## A cash-flow test before launch
+
+Illustrative: a $50 order with $30 supplier cost, $6 shipping, $2 payment fee and $9 acquisition cost leaves $3 before fixed costs and returns. A payment hold can still require you to fund the supplier before receiving the proceeds.

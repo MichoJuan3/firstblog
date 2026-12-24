@@ -3,6 +3,7 @@ affiliate: true
 title: Pick Your Passive Income Stream
 slug: pick-your-passive-income-stream
 pubDate: 2026-10-18
+updatedDate: 2026-12-23
 author: Jean Paul Michel
 tags:
   - Passive Income
@@ -71,13 +72,13 @@ You publish books, journals, or designs through platforms that print and ship on
 
 Best for: creative people who can produce quality work in a defined niche and are comfortable with slow, compounding results.
 
-## A Real Example: Three Months of Early Data
+## A Publisher-Reported Example: Three Months of Early Data
 
 Theory is easy. Numbers are more honest. Here is what the first three months looked like for TechWeMate, a new content site covering digital marketing, e-commerce, entrepreneurship, and online tools.
 
-Over the three month window, Google Search Console recorded 39 clicks and 4,410 impressions. The average click through rate was 0.9 percent, and the average position was 58.5, which is roughly page five or six of the search results. In other words, Google was showing the site to people, but the content was not yet ranking high enough to be clicked.
+The publisher previously reported 39 Search Console clicks, 4,410 impressions, 0.9% click-through rate and average position 58.5 over a three-month window. The underlying export, exact date range and filters are not provided here; treat these as historical publisher-reported figures, not independently verified measurements.
 
-Google Analytics 4 told a different and more encouraging half of the story. The site had 75 active users and 66 new users, with an average engagement time of 1 minute 48 seconds. Visitors who did arrive tended to read rather than leave. The blog hub page received 457 views, and several focused pieces, such as seasonal deal roundups, tool reviews, and affiliate program guides, held bounce rates well under 25 percent.
+The publisher also reported 75 active users, 66 new users, mean engagement time of 1 minute 48 seconds and 457 views of the blog hub in GA4. These metrics measure different things from Search Console and do not establish sales or profitability; the original analytics export is not available for independent review.
 
 What do these numbers teach us?
 
@@ -152,6 +153,12 @@ Pick one. Write down why. Track it from the first day. Give it a full ninety day
 If you want to go deeper, the full guide is available here: [Get the book, Pick Your Passive Income Stream](https://shop.contenprodigital.com/b/VGCsR).
 
 Your move: which stream will you pick?
+
+
+
+## A measurement sheet for your own test
+
+For each income stream record hours, costs, qualified visits, eligible conversions, refunds and net cash received. Compare on the same reporting period. Keep analytics definitions and date filters alongside the data; do not infer revenue from impressions alone.
 
 ## Further Reading
 

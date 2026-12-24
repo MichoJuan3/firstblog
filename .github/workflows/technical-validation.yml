@@ -1,7 +1,7 @@
 name: Technical validation
 on:
   push:
-    branches: ['fix/technical-adsense-audit']
+    branches: ['fix/technical-adsense-audit', 'fix/technical-seo-audit']
   pull_request:
     branches: [main]
   workflow_dispatch:

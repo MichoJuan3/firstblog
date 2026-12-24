@@ -39,6 +39,9 @@ const {
   type="article"
 />
 
+<meta property="article:published_time" content={pubDate.toISOString()} />
+<meta property="article:modified_time" content={(updatedDate ?? pubDate).toISOString()} />
+
 <script
   type="application/ld+json"
   set:html={JSON.stringify({
@@ -46,7 +49,7 @@ const {
     "@type": "BlogPosting",
     headline: title,
     description,
-    mainEntityOfPage: new URL(Astro.url.pathname, Astro.site).href,
+    mainEntityOfPage: new URL(Astro.url.pathname.replace(/\/+$/, "") + "/", Astro.site).href,
     datePublished: new Date(pubDate).toISOString(),
     dateModified: new Date(updatedDate ?? pubDate).toISOString(),
     ...(author ? { author: { "@type": "Person", name: author } } : {}),

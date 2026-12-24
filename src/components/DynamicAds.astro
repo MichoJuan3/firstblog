@@ -34,6 +34,7 @@ const {
         data-ad-image
         alt=""
         loading="lazy"
+        fetchpriority="low"
         decoding="async"
         width="300"
         height="300"
@@ -689,8 +690,25 @@ lastRotation = Date.now();
     }
   }
 
-  initializeAds();
-  document.addEventListener("astro:page-load", initializeAds);
+  // Keep affiliate catalog requests out of the initial rendering work when possible.
+  // The timeout still starts loading ads promptly on busy devices.
+  let initializationScheduled = false;
+  function scheduleAds() {
+    if (initializationScheduled) return;
+    initializationScheduled = true;
+    const start = () => {
+      initializationScheduled = false;
+      void initializeAds();
+    };
+    if ("requestIdleCallback" in window) {
+      window.requestIdleCallback(start, { timeout: 1200 });
+    } else {
+      setTimeout(start, 0);
+    }
+  }
+
+  scheduleAds();
+  document.addEventListener("astro:page-load", scheduleAds);
 </script>
 
 <style>

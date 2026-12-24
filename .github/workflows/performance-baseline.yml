@@ -1,14 +1,13 @@
-name: Performance baseline
+name: Performance audit
 on:
   workflow_dispatch:
     inputs:
       target:
         description: 'HTTPS URL base to measure (production or Cloudflare preview)'
         required: true
-        default: 'https://techwemate.com'
+        default: 'https://fix-performance-audit.firstblog-5gp.pages.dev'
   push:
     branches: ['fix/performance-audit']
-    paths: ['.github/workflows/performance-baseline.yml']
 permissions:
   contents: read
 jobs:
@@ -26,7 +25,7 @@ jobs:
           node-version: '22'
       - name: Measure page with Lighthouse
         env:
-          TARGET: ${{ inputs.target || 'https://techwemate.com' }}
+          TARGET: ${{ inputs.target || 'https://fix-performance-audit.firstblog-5gp.pages.dev' }}
           DEVICE: ${{ matrix.device }}
           PAGE: ${{ matrix.page }}
         run: |
@@ -39,6 +38,17 @@ jobs:
             https://techwemate.com|https://*.firstblog-5gp.pages.dev) ;;
             *) echo 'Unexpected measurement target'; exit 1 ;;
           esac
+          if [[ "$TARGET" == *firstblog-5gp.pages.dev ]]; then
+            ready=false
+            for attempt in {1..18}; do
+              if curl -fsS --max-time 12 "${TARGET%/}/blog/setting-up-an-amazon-affiliate-website/?performance-check=${GITHUB_SHA}" -o preview-check.html && grep -q 'fetchpriority="high"' preview-check.html && grep -q 'srcset=' preview-check.html; then
+                ready=true
+                break
+              fi
+              sleep 10
+            done
+            if [ "$ready" != true ]; then echo 'Updated preview not ready'; exit 1; fi
+          fi
           args=()
           if [ "$DEVICE" = desktop ]; then args+=(--preset=desktop); fi
           npx --yes lighthouse@13.9.1 "${TARGET%/}$path" "${args[@]}" --only-categories=performance --chrome-flags="--headless --no-sandbox" --output=json --output-path=report.json --quiet

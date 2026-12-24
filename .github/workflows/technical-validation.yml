@@ -1,7 +1,7 @@
 name: Technical validation
 on:
   push:
-    branches: ['fix/technical-adsense-audit', 'fix/technical-seo-audit']
+    branches: ['fix/technical-adsense-audit', 'fix/technical-seo-audit', 'fix/performance-audit']
   pull_request:
     branches: [main]
   workflow_dispatch:
@@ -22,6 +22,8 @@ jobs:
       - run: npm run build
         if: ${{ !cancelled() }}
       - run: node scripts/validate-seo.mjs
+        if: ${{ success() }}
+      - run: node scripts/validate-performance.mjs
         if: ${{ success() }}
       - run: npm audit --audit-level=high
         if: ${{ !cancelled() }}

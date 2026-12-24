@@ -186,6 +186,10 @@ main {
     <Image
       width={1020}
       height={510}
+      widths={[360, 540, 768, 1020]}
+      sizes="(max-width: 1060px) calc(100vw - 40px), 1020px"
+      loading="eager"
+      fetchpriority="high"
       src={coverImage.src}
       alt={coverImage.alt}
     />

@@ -80,6 +80,8 @@ const posts = (await getCollection('blog', ({ data }) => !data.draft))
                     alt={post.data.coverImage.alt}
                     width={720}
                     height={405}
+                    widths={[320, 480, 720]}
+                    sizes="(max-width: 560px) calc(100vw - 34px), (max-width: 800px) calc(50vw - 38px), (max-width: 1200px) calc(33.33vw - 34px), 366px"
                   />
                 )}
               </a>

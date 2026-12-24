@@ -61,7 +61,7 @@ jobs:
             console.log("PERFORMANCE_RESULT " + JSON.stringify(m));
             fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, "### " + process.env.DEVICE + " / " + process.env.PAGE + "\n\n" + Object.entries(m).map(([k,v]) => "- " + k + ": " + v).join("\n") + "\n");
           '
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         if: always()
         with:
           name: lighthouse-${{ matrix.device }}-${{ matrix.page }}

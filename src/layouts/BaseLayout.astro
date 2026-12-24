@@ -7,7 +7,7 @@ import Footer from '../components/Footer.astro';
 const { title, description } = Astro.props;
 ---
 
-<html lang="en">
+<html lang={Astro.url.pathname.startsWith("/fr/") || Astro.url.pathname === "/fr" ? "fr" : "en"}>
   <head>
     <BaseHead title={title} description={description} />
     <meta name="msvalidate.01" content="4B19D293E3626B8ACC7A17648354ABD2" />

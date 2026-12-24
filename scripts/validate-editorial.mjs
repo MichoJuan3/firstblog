@@ -1,0 +1,45 @@
+import assert from 'node:assert/strict';
+import { readFileSync, existsSync, readdirSync } from 'node:fs';
+import path from 'node:path';
+import qualifyAffiliateLinks, { isAffiliateLink } from '../src/lib/qualify-affiliate-links.mjs';
+
+const paid = ['https://www.amazon.com/?tag=example-20','https://try.printify.com/example','https://tubemagic.com/ds#aff=example','https://beacons.ai/signup?c=example'];
+const organic = ['https://affiliate-program.amazon.com/','https://printify.com/holiday-hub/','https://example.org/?tag=example','/blog/hello/'];
+for (const url of paid) assert(isAffiliateLink(url), url);
+for (const url of organic) assert(!isAffiliateLink(url), url);
+const tree = { type: 'root', children: paid.concat(organic).map(href => ({ type: 'element', tagName: 'a', properties: { href, rel: ['noopener'] } })) };
+qualifyAffiliateLinks()(tree);
+tree.children.forEach((n,i) => { assert.equal(n.properties.href, paid.concat(organic)[i]); assert.equal(n.properties.rel.includes('sponsored'), i < paid.length); assert(n.properties.rel.includes('noopener')); });
+
+const read = (p) => readFileSync(p, 'utf8');
+assert(existsSync('dist/editorial-policy/index.html'), 'Missing editorial policy');
+const footer = read('dist/editorial-policy/index.html');
+assert(!footer.includes('data-twm-ads'), 'Editorial policy has dynamic ads');
+for (const p of ['about','contact','affiliate-disclosure','privacy-policy','terms']) {
+  const html = read('dist/'+p+'/index.html');
+  assert(!html.includes('data-twm-ads'), 'Trust page has dynamic ads: '+p);
+}
+let articles = 0, links = 0;
+function walk(dir) {
+  for (const e of readdirSync(dir,{withFileTypes:true})) {
+    const file = path.join(dir,e.name);
+    if (e.isDirectory()) walk(file);
+    else if (e.name === 'index.html' && dir !== path.join('dist','blog')) {
+      const html = read(file);
+      assert(/class="byline"/.test(html), 'Missing byline: '+file);
+      assert(html.includes('/editorial-policy/'), 'Missing editorial policy link: '+file);
+      assert(/data-twm-ads/.test(html), 'Missing affiliate advertising placements: '+file);
+      articles++;
+      for (const m of html.matchAll(/<a\b[^>]*>/gi)) {
+        const tag = m[0];
+        const href = tag.match(/\bhref="([^"]*)"/i)?.[1]?.replaceAll('&amp;','&');
+        if (!isAffiliateLink(href)) continue;
+        links++;
+        assert(/\brel="[^"]*\bsponsored\b[^"]*"/i.test(tag), 'Unqualified paid link: '+href+' in '+file);
+      }
+    }
+  }
+}
+walk(path.join('dist','blog'));
+assert(articles > 0 && links > 0, 'No articles or paid links inspected');
+console.log('Editorial output validated:', articles, 'articles and', links, 'qualified affiliate anchors.');

@@ -10,7 +10,7 @@ interface Props {
   type?: 'website' | 'article';
 }
 
-const legalPage = ["/privacy-policy", "/terms", "/affiliate-disclosure"].includes(Astro.url.pathname.replace(/\/$/, ""));
+const legalPage = ["/privacy-policy", "/terms", "/affiliate-disclosure", "/editorial-policy", "/about", "/contact", "/404", "/404.html"].includes(Astro.url.pathname.replace(/\/$/, ""));
 const pathname = Astro.url.pathname;
 const notFound = Astro.response.status === 404 || /^\/404(?:\.html|\/)?$/.test(pathname);
 const canonicalPath = pathname === '/' || /\.[^/]+$/.test(pathname) ? pathname : pathname.replace(/\/+$/, '') + '/';

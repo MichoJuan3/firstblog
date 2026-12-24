@@ -52,7 +52,8 @@ const {
     mainEntityOfPage: new URL(Astro.url.pathname.replace(/\/+$/, "") + "/", Astro.site).href,
     datePublished: new Date(pubDate).toISOString(),
     dateModified: new Date(updatedDate ?? pubDate).toISOString(),
-    ...(author ? { author: { "@type": "Person", name: author } } : {}),
+    ...(author ? { author: { "@type": author === "TechWeMate" ? "Organization" : "Person", name: author, url: "https://techwemate.com/about/" } } : {}),
+    inLanguage: "en",
     ...(coverImage?.src?.src
       ? { image: new URL(coverImage.src.src, Astro.site).href }
       : {}),
@@ -102,6 +103,8 @@ main {
 .title h1 {
   margin: 0 0 0.5em 0;
 }
+
+.byline { font-size: 0.9rem; line-height: 1.5; margin: 0.5rem 0; }
 
 .date {
   margin-bottom: 0.5em;
@@ -212,6 +215,7 @@ main {
       </div>
 
       <h1>{title}</h1>
+      <p class="byline">By <a href="/about/">{author}</a></p>
       <hr />
     </div>
 
@@ -219,7 +223,7 @@ main {
 
     <div class="affiliate-disclosure">
       <strong>Affiliate Disclosure:</strong>
-      This article contains affiliate links. If you purchase through our links, we may earn a commission at no additional cost to you. Our recommendations are based on our own research and analysis.
+      This article may contain affiliate links or sponsored placements. We may earn a commission through qualifying actions at no additional cost to you. See our <a href="/affiliate-disclosure/">affiliate disclosure</a> and <a href="/editorial-policy/">editorial policy</a>.
     </div>
 
     <slot />
@@ -237,7 +241,7 @@ main {
       </section>
     )}
 
-    <AuthorBio />
+    <AuthorBio author={author} />
 
   </div>
 

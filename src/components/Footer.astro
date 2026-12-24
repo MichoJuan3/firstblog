@@ -2,7 +2,7 @@
 import DynamicAds from "./DynamicAds.astro";
 
 const today = new Date();
-const legalPage = ["/privacy-policy", "/terms", "/affiliate-disclosure"].includes(Astro.url.pathname.replace(/\/$/, ""));
+const legalPage = ["/privacy-policy", "/terms", "/affiliate-disclosure", "/editorial-policy", "/about", "/contact", "/404", "/404.html"].includes(Astro.url.pathname.replace(/\/$/, ""));
 ---
 
 {!legalPage && <DynamicAds placement="footer" interval={15} />}
@@ -13,7 +13,10 @@ const legalPage = ["/privacy-policy", "/terms", "/affiliate-disclosure"].include
         <div class="legal-links">
 		<a href="/privacy-policy">Privacy Policy</a>
 		<a href="/terms">Terms</a>
-		<a href="/affiliate-disclosure">Affiliate Disclosure</a>
+		<a href="/affiliate-disclosure/">Affiliate Disclosure</a>
+		<a href="/editorial-policy/">Editorial Policy</a>
+		<a href="/about/">About</a>
+		<a href="/contact/">Contact</a>
 		<a href="https://www.contenprodigital.com/techwemate-links" target="_blank" rel="noopener">My Tools & Resources</a>
 	</div>
 </footer>
@@ -27,6 +30,7 @@ const legalPage = ["/privacy-policy", "/terms", "/affiliate-disclosure"].include
 	.legal-links {
 		display: flex;
 		justify-content: center;
+		flex-wrap: wrap;
 		gap: 1em;
 		margin-top: 0.75em;
 	}

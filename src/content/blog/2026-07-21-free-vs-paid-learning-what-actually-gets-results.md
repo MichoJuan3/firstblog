@@ -1,7 +1,7 @@
 ---
-title: "Free vs Paid Learning: What Actually Gets Results"
+title: "Free vs Paid Online Courses: How to Choose"
 slug: "free-vs-paid-learning"
-description: "Free vs paid learning: what the research actually shows about which type of online course gets you real results."
+description: "Compare free vs paid online courses by learning goals, feedback, practice and completion, and test a course against a real project."
 pubDate: 2026-07-15
 updatedDate: 2026-12-23
 author: "Jean Paul Michel"

@@ -1,7 +1,7 @@
 ---
-title: "How to Overcome Fear of Starting an Online Business?"
+title: "How to Overcome Fear of Starting an Online Business"
 slug: "overcome-fear-starting-online-business"
-description: "How to overcome the fear of starting an online business by understanding where that fear comes from and pushing past it."
+description: "Learn how to overcome fear of starting an online business with small experiments, customer conversations and realistic risk assessment."
 pubDate: 2026-07-15
 updatedDate: 2026-12-23
 author: "Jean Paul Michel"

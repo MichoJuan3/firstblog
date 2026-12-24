@@ -1,7 +1,7 @@
 ---
-title: "How to Automate Routine Tasks in an Online Business"
+title: "Online Business Automation: Tools and Workflows"
 slug: "automation-tools-earn-while-you-sleep"
-description: "Learn what online business automation can and cannot do, with practical workflows, costs and maintenance considerations."
+description: "Explore online business automation for email, digital products and routine tasks, including setup costs, monitoring and limitations."
 pubDate: 2026-07-15
 updatedDate: 2026-12-23
 author: "Jean Paul Michel"

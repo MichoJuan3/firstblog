@@ -1,8 +1,8 @@
 ---
 affiliate: true
-title: "Selling Without inventory"
+title: "Print on Demand for Beginners: How It Works"
 slug: "selling-without-inventory"
-description: "Learn how print-on-demand lets you sell products without holding inventory, from how it works to launching your first design."
+description: "Explore print on demand for beginners, from choosing designs and suppliers to launching products without bulk inventory and checking costs."
 pubDate: 2026-07-15
 updatedDate: 2026-12-23
 author: "Jean Paul Michel"

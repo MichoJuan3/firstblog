@@ -1,7 +1,7 @@
 ---
-title: "How Digital Products Can Support a Path to Financial Freedom"
+title: "What Are Digital Products? Examples and Benefits"
 slug: "how-digital-products-support-financial-freedom"
-description: "Learn how digital products work, what you can sell, and the benefits and limitations of this business model."
+description: "What are digital products? Explore ebooks, courses, templates and software, how they are delivered, and their benefits and limitations."
 pubDate: 2026-08-15
 updatedDate: 2026-12-23
 author: "Jean Paul Michel"

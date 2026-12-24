@@ -1,7 +1,7 @@
 ---
-title: "Efficient Time Management with Low Resources"
+title: "Time Management for Solopreneurs on a Tight Budget"
 slug: "time-management-low-resources"
-description: "Time management strategies for bootstrapped online entrepreneurs with limited time, money, or team support."
+description: "Explore time management for solopreneurs with limited resources, including time audits, batching and free or low-cost tools."
 pubDate: 2026-07-15
 updatedDate: 2026-12-23
 author: "Jean Paul Michel"

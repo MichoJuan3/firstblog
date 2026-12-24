@@ -14,7 +14,7 @@ draft: false
 coverImage:
   src: ./make-money-creating-content_compressed.webp
   alt: "A content creator working on a laptop to earn money online"
-description: "Six content monetization methods, with eligibility, risks and practical steps."
+description: "Explore ways to make money creating content online, from advertising and affiliate marketing to products and sponsorships, with eligibility and risks."
 ---
 
 

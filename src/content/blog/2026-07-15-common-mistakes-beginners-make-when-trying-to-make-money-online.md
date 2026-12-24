@@ -1,8 +1,8 @@
 ---
 affiliate: true
-title: "Common Mistakes Beginners Make When Trying to Make Money Online"
+title: "Making Money Online: Common Beginner Mistakes to Avoid"
 slug: "common-mistakes-making-money-online"
-description: "Discover the most common mistakes beginners make when trying to make money online, from chasing quick riches to ignoring email marketing, and how to avoid them."
+description: "Avoid common mistakes when making money online: chasing quick riches, switching opportunities, overlooking email and failing to track costs."
 pubDate: 2026-07-15
 updatedDate: 2026-12-23
 author: "Jean Paul Michel"

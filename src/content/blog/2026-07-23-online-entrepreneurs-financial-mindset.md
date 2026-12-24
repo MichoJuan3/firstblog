@@ -1,7 +1,7 @@
 ---
-title: "Online Entrepreneurs Financial Mindset"
+title: "Financial Mindset for Online Entrepreneurs"
 slug: "entrepreneurs-financial-mindset"
-description: "The financial mindset that separates online entrepreneurs who build real wealth from those who stay stuck."
+description: "Explore a financial mindset for online entrepreneurs through planning, risk assessment, skill development and long-term decisions."
 pubDate: 2026-07-15
 updatedDate: 2026-12-23
 author: "Jean Paul Michel"

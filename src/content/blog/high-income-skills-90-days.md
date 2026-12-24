@@ -1,7 +1,7 @@
 ---
-title: "High-Income Digital Skills You Can Learn in 90 Days"
+title: "High-Income Digital Skills: A 90-Day Learning Plan"
 slug: "high-income-skills-90-days"
-description: "Explore ten digital skills through a 90-day practice plan, portfolio exercises and realistic limits on income and proficiency."
+description: "Explore high-income digital skills with a 90-day study and portfolio plan, practical exercises and realistic limits on proficiency and earnings."
 pubDate: 2026-07-15
 updatedDate: 2026-12-23
 author: "Jean Paul Michel"

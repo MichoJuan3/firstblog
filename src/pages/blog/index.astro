@@ -6,7 +6,6 @@ import BaseHead from '../../components/BaseHead.astro';
 import Footer from '../../components/Footer.astro';
 import FormattedDate from '../../components/FormattedDate.astro';
 import Header from '../../components/Header.astro';
-import { SITE_DESCRIPTION, SITE_TITLE } from '../../consts';
 import '../../styles/redesign.css';
 
 const posts = (await getCollection('blog', ({ data }) => !data.draft))
@@ -17,8 +16,8 @@ const posts = (await getCollection('blog', ({ data }) => !data.draft))
 <html lang="en">
   <head>
     <BaseHead
-      title={`Blog | ${SITE_TITLE}`}
-      description={SITE_DESCRIPTION}
+      title="Digital Marketing Blog & Business Tutorials | TechWeMate"
+      description="Read the TechWeMate digital marketing blog for tutorials on affiliate marketing, digital products, ecommerce and tools for entrepreneurs."
     />
   </head>
 
@@ -28,7 +27,7 @@ const posts = (await getCollection('blog', ({ data }) => !data.draft))
     <main class="tw-home">
       <section class="tw-blog-intro">
 <div class="tw-hero-heading">
-  <h1>Ideas, Tools &amp; Guides for Digital Growth</h1>
+  <h1>Digital Marketing Blog: Ideas, Tools &amp; Tutorials</h1>
 </div>
                 <p>
           Explore practical strategies for affiliate marketing,

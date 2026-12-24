@@ -1,7 +1,7 @@
 ﻿---
-title: "What Is Dropshipping?"
+title: "What Is Dropshipping? How It Works, Pros and Cons"
 slug: "what-is-dropshipping"
-description: "What is dropshipping and how does it actually work? A clear breakdown of the retail model that lets you sell without holding inventory."
+description: "What is dropshipping? Understand the order process, potential benefits, costs and risks of selling products through third-party suppliers."
 pubDate: 2026-07-15
 updatedDate: 2026-12-23
 author: "Jean Paul Michel"

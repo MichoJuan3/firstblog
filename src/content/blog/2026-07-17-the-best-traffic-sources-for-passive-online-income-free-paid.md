@@ -1,8 +1,8 @@
 ---
 affiliate: true
-title: "The Best Traffic Sources for Passive Online Income (Free & Paid)"
+title: "Free and Paid Traffic Sources for Online Income"
 slug: "best-traffic-sources-passive-income"
-description: "The best free and paid traffic sources for building passive online income, including SEO, social media, and paid advertising."
+description: "Compare free and paid traffic sources for online income, including search, social media and ads, with tips for testing performance."
 pubDate: 2026-07-15
 updatedDate: 2026-12-23
 author: "Jean Paul Michel"

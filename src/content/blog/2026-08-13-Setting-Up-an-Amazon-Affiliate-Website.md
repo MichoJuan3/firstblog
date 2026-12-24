@@ -1,8 +1,8 @@
 ---
 affiliate: true
-title: "Setting Up an Amazon Affiliate Website"
+title: "How to Build an Amazon Affiliate Website from Scratch"
 slug: "setting-up-an-amazon-affiliate-website"
-description: "Learn how to build a profitable Amazon affiliate website from scratch, from picking a niche to choosing the right hosting and theme."
+description: "Learn how to build an Amazon affiliate website, choose a niche and hosting, create useful content and follow Amazon Associates disclosures."
 pubDate: 2026-08-13
 updatedDate: 2026-12-23
 draft: false

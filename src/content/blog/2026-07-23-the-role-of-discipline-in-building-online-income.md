@@ -1,6 +1,6 @@
 ---
-title: "The Role of Discipline in Building Online Income"
-description: "Why discipline matters when building sustainable online income and how consistent habits can support long-term progress."
+title: "Self-Discipline for Online Entrepreneurs: Practical Habits"
+description: "Explore self-discipline for online entrepreneurs through consistent work habits, focus, spending awareness and adaptation to feedback."
 slug: "discipline-in-online-income"
 pubDate: 2026-07-15
 updatedDate: 2026-12-23

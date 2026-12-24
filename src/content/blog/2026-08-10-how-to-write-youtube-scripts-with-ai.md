@@ -1,7 +1,7 @@
 ﻿---
-title: "How to Write YouTube Scripts with AI: A Complete Guide"
+title: "How to Write YouTube Scripts with AI: A Practical Workflow"
 slug: how-to-write-youtube-scripts-with-ai
-description: "Learn how to use AI to write faster, higher-converting YouTube scripts, plus the tools and workflow top creators use to save hours every week."
+description: "Learn how to write YouTube scripts with AI, from setting goals and outlining to drafting, editing and making the script sound like you."
 pubDate: 2026-08-10
 updatedDate: 2026-12-23
 author: Jean Paul Michel

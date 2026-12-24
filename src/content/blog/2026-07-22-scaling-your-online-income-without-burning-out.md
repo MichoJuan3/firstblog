@@ -1,7 +1,7 @@
 ---
-title: "Scaling Your Online Income Without Burning Out"
+title: "How to Scale Your Online Business Without Burning Out"
 slug: "scaling-income-without-burnout"
-description: "How to scale your online income strategically without burning out, by building systems instead of just working more hours."
+description: "Learn how to scale your online business with repeatable systems, recovery time, focused priorities and careful delegation."
 pubDate: 2026-07-15
 updatedDate: 2026-12-23
 author: "Jean Paul Michel"

@@ -1,7 +1,7 @@
 ---
-title: "How to Stay Consistent When Results Are Slow"
+title: "How to Stay Consistent When Business Results Are Slow"
 slug: "stay-consistent-slow-results"
-description: "How to stay consistent with your online business when results feel painfully slow, and why that's exactly when breakthroughs happen."
+description: "Learn how to stay consistent when business results are slow by tracking helpful activities, testing ideas and building feedback loops."
 pubDate: 2026-07-15
 updatedDate: 2026-12-23
 author: "Jean Paul Michel"

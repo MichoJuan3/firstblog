@@ -1,7 +1,7 @@
 ---
-title: "How Personal Branding Helps You Make Money Online"
+title: "Personal Branding for Online Business: Build Trust"
 slug: "personal-branding-make-money-online"
-description: "How personal branding helps you make money online by building the trust that turns audiences into paying customers."
+description: "Explore personal branding for online business, from establishing trust and credibility to reaching an audience and supporting revenue streams."
 pubDate: 2026-07-15
 updatedDate: 2026-12-23
 author: "Jean Paul Michel"

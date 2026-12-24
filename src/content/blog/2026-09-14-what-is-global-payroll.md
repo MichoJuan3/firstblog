@@ -1,8 +1,8 @@
 ---
 affiliate: false
-title: "What Is Global Payroll? A Practical Guide"
+title: "What Is Global Payroll? International Payroll Explained"
 slug: "what-is-global-payroll"
-description: "Learn what global payroll is, how international payroll works, its main challenges, and what businesses should consider when choosing a global payroll solution."
+description: "What is global payroll? Understand international payroll processes, currencies, compliance challenges and how to evaluate a solution."
 pubDate: 2026-09-14
 updatedDate: 2026-12-23
 author: "Jean Paul Michel"

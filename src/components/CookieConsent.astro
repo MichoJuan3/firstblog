@@ -1,8 +1,10 @@
-<div id="cookie-banner" hidden>
+<button id="cookie-settings" type="button">Cookie preferences</button>
+<div id="cookie-banner" hidden role="region" aria-label="Cookie preferences">
   <p>
     We use optional cookies and tracking technologies
     for analytics, advertising, and affiliate attribution.
   </p>
+  <p><a href="/privacy-policy/" style="color: white; text-decoration: underline;">Privacy Policy</a></p>
   <button id="cookie-accept" type="button">Accept All</button>
   <button id="cookie-reject" type="button">Reject Optional</button>
 </div>
@@ -42,6 +44,8 @@
   const savedConsent = localStorage.getItem('techwemate-consent');
 
   const banner = document.getElementById('cookie-banner');
+
+  document.getElementById("cookie-settings").addEventListener("click", () => { banner.hidden = false; });
 
   if (!savedConsent) {
     banner.hidden = false;

@@ -1,0 +1,27 @@
+name: Affiliate rendering validation
+on:
+  push:
+    branches: ['fix/performance-audit']
+    paths: ['scripts/validate-affiliate-rendering.cjs', '.github/workflows/affiliate-rendering.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        device: [mobile, desktop]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+      - name: Install isolated test browser driver
+        run: npm install --prefix "$RUNNER_TEMP/twm-browser" --no-save --package-lock=false playwright@1.66.1
+      - name: Test ads with isolated catalogs (no clicks or real impressions)
+        env:
+          DEVICE: ${{ matrix.device }}
+        run: NODE_PATH="$RUNNER_TEMP/twm-browser/node_modules" node scripts/validate-affiliate-rendering.cjs

@@ -27,6 +27,11 @@ for (const p of ['digital-finance','fr/finance-digitale']) {
   assert(html.includes('https://wise.com/invite/dic/jeanpaulm16'), 'Missing Wise referral: '+p);
   assert(html.includes('comparison-checklist'), 'Missing finance comparison: '+p);
 }
+// Temporary suspension: the original URL must remain recoverable in source,
+// but no generated article may expose an active Smartlink anchor.
+const suspendedSmartlink = 'https://uplcm.com/4/12081824';
+const smartlinkSource = read('src/content/blog/2026-10-20-6 Ways to Make Money Creating Content Online.md');
+assert(smartlinkSource.includes(suspendedSmartlink), 'Original Smartlink URL not preserved');
 let articles = 0, links = 0;
 function walk(dir) {
   for (const e of readdirSync(dir,{withFileTypes:true})) {
@@ -41,6 +46,7 @@ function walk(dir) {
       for (const m of html.matchAll(/<a\b[^>]*>/gi)) {
         const tag = m[0];
         const href = tag.match(/\bhref="([^"]*)"/i)?.[1]?.replaceAll('&amp;','&');
+        assert(!href || !/^https?:\/\/(?:www\.)?uplcm\.com\/4\/12081824(?:[/?#]|$)/i.test(href), 'Suspended Smartlink active: '+file);
         if (!isAffiliateLink(href)) continue;
         links++;
         assert(/\brel="[^"]*\bsponsored\b[^"]*"/i.test(tag), 'Unqualified paid link: '+href+' in '+file);
@@ -50,4 +56,5 @@ function walk(dir) {
 }
 walk(path.join('dist','blog'));
 assert(articles > 0 && links > 0, 'No articles or paid links inspected');
+console.log('Smartlink suspension validated: source URL retained, no active article anchor.');
 console.log('Editorial output validated:', articles, 'articles and', links, 'qualified affiliate anchors.');

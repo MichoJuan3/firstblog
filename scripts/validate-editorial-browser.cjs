@@ -74,6 +74,11 @@ function auditCoverFiles() {
             assert(data.cover&&data.disclosure,'Missing article disclosures or cover');
             assert.equal(data.ads.length,2);
             for(const ad of data.ads){assert(!ad.hidden&&ad.label&&ad.links.length>0);assert(ad.links.every(rel=>rel.split(/\s+/).includes('sponsored')));}
+            if(pathname==='/blog/make-money-creating-content/'){
+              assert.equal(await page.locator('a[href*="uplcm.com/4/12081824"]').count(),0,'Suspended Smartlink rendered as active');
+              assert(await page.getByText('TechWeMate has temporarily suspended its example Smartlink', {exact:false}).count()>0,'Missing suspension notice');
+              console.log('SMARTLINK_DISABLED_OK '+device);
+            }
             const cover=page.locator('.hero-image img');
             await cover.evaluate(img=>img.decode());
           }else assert.equal(data.ads.length,0,'Trust page has ads');

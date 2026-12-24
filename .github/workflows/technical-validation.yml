@@ -1,0 +1,25 @@
+name: Technical validation
+on:
+  push:
+    branches: ['fix/technical-adsense-audit']
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npx astro check
+      - run: npm run build
+        if: ${{ !cancelled() }}
+      - run: npm audit --audit-level=high
+        if: ${{ !cancelled() }}

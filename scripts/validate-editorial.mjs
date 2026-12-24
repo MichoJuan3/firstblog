@@ -19,6 +19,11 @@ for (const p of ['about','contact','affiliate-disclosure','privacy-policy','term
   const html = read('dist/'+p+'/index.html');
   assert(!html.includes('data-twm-ads'), 'Trust page has dynamic ads: '+p);
 }
+for (const p of ['digital-finance','fr/finance-digitale']) {
+  const html = read('dist/'+p+'/index.html');
+  assert(html.includes('https://wise.com/invite/dic/jeanpaulm16'), 'Missing Wise referral: '+p);
+  assert(html.includes('comparison-checklist'), 'Missing finance comparison: '+p);
+}
 let articles = 0, links = 0;
 function walk(dir) {
   for (const e of readdirSync(dir,{withFileTypes:true})) {

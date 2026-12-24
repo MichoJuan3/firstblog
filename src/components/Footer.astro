@@ -1,5 +1,6 @@
 ---
 import DynamicAds from "./DynamicAds.astro";
+import CookieConsent from "./CookieConsent.astro";
 
 const today = new Date();
 const legalPage = ["/privacy-policy", "/terms", "/affiliate-disclosure", "/editorial-policy", "/about", "/contact", "/404", "/404.html"].includes(Astro.url.pathname.replace(/\/$/, ""));
@@ -20,6 +21,7 @@ const legalPage = ["/privacy-policy", "/terms", "/affiliate-disclosure", "/edito
 		<a href="https://www.contenprodigital.com/techwemate-links" target="_blank" rel="noopener">My Tools & Resources</a>
 	</div>
 </footer>
+<CookieConsent />
 <style>
 	footer {
 		padding: 2em 1em 6em 1em;

@@ -36,11 +36,35 @@ function auditCoverFiles() {
   assert(count>=48,'Unexpected article count: '+count);
   console.log('COVER_FILES_OK '+count+' articles (file existence and nonempty alt, not copyright clearance)');
 }
+async function auditConsent(browser){
+  // No real third-party requests: all external resources are aborted, including Google and affiliates.
+  for(const pathname of ['/','/blog/','/best-affiliate-programs/']){
+    const ctx=await browser.newContext({serviceWorkers:'block'});
+    await ctx.route('**/*',route=>new URL(route.request().url()).origin===base?route.continue():route.abort());
+    const page=await ctx.newPage();
+    const tags=()=>page.evaluate(()=>({google:[...document.scripts].some(s=>s.src.includes('googletagmanager.com')),impact:[...document.scripts].some(s=>s.src.includes('utt.impactcdn.com')),adsense:[...document.scripts].some(s=>s.src.includes('pagead2.googlesyndication.com'))}));
+    try{
+      await page.goto(base+pathname);
+      assert(await page.locator('#cookie-banner').isVisible(),'Missing initial choice: '+pathname);
+      assert.deepEqual(await tags(),{google:false,impact:false,adsense:false});
+      await page.locator('#cookie-accept').click();
+      await page.waitForFunction(()=>localStorage.getItem('techwemate-consent')==='accepted'&&document.getElementById('cookie-banner').hidden && [...document.scripts].some(s=>s.src.includes('googletagmanager.com'))&&[...document.scripts].some(s=>s.src.includes('utt.impactcdn.com')));
+      assert.deepEqual(await tags(),{google:true,impact:true,adsense:false},'AdSense must remain paused');
+      await page.locator('#cookie-settings').click();
+      assert(await page.locator('#cookie-banner').isVisible(),'Cannot reopen consent preferences');
+      await page.locator('#cookie-reject').click();
+      await page.waitForFunction(()=>localStorage.getItem('techwemate-consent')==='rejected'&&document.getElementById('cookie-banner').hidden && ![...document.scripts].some(s=>s.src.includes('googletagmanager.com')||s.src.includes('utt.impactcdn.com')));
+      assert.deepEqual(await tags(),{google:false,impact:false,adsense:false});
+      console.log('CONSENT_READINESS_OK '+pathname);
+    }finally{await ctx.close();}
+  }
+}
 (async()=>{
   auditCoverFiles();
   const browser=await chromium.launch({channel:'chrome',headless:true,args:['--no-sandbox']});
   const failures=[];
   try {
+    await auditConsent(browser);
     for(const [device,viewport] of Object.entries({mobile:{width:390,height:844},desktop:{width:1365,height:768}})){
       const ctx=await browser.newContext({viewport,isMobile:device==='mobile',hasTouch:device==='mobile',serviceWorkers:'block'});
       await ctx.route('**/*',async route=>{

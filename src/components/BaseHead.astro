@@ -11,6 +11,9 @@ interface Props {
 }
 
 const legalPage = ["/privacy-policy", "/terms", "/affiliate-disclosure", "/editorial-policy", "/about", "/contact", "/404", "/404.html"].includes(Astro.url.pathname.replace(/\/$/, ""));
+// Verification remains available via the meta tag and ads.txt. Serving is paused
+// pending a verified Google-certified CMP integration and account readiness.
+const adsenseServingEnabled = false;
 const pathname = Astro.url.pathname;
 const notFound = Astro.response.status === 404 || /^\/404(?:\.html|\/)?$/.test(pathname);
 const canonicalPath = pathname === '/' || /\.[^/]+$/.test(pathname) ? pathname : pathname.replace(/\/+$/, '') + '/';
@@ -75,7 +78,7 @@ const { title, description, image = '/blog-placeholder-1.jpg', type = 'website' 
 
 <!-- Optional Google tracking: load only after consent -->
 <meta name="google-adsense-account" content="ca-pub-1006823992160276" />
-<script is:inline define:vars={{ legalPage }}>
+<script is:inline define:vars={{ legalPage, adsenseServingEnabled }}>
 (function () {
   window.dataLayer = window.dataLayer || [];
 
@@ -83,8 +86,8 @@ const { title, description, image = '/blog-placeholder-1.jpg', type = 'website' 
     window.dataLayer.push(arguments);
   };
 
-  const accepted =
-    localStorage.getItem('techwemate-consent') === 'accepted';
+  let accepted = false;
+  try { accepted = localStorage.getItem('techwemate-consent') === 'accepted'; } catch { /* fail closed */ }
 
   window.gtag('consent', 'default', {
     analytics_storage: accepted ? 'granted' : 'denied',
@@ -113,7 +116,7 @@ const { title, description, image = '/blog-placeholder-1.jpg', type = 'website' 
   window.dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
   loadScript('https://www.googletagmanager.com/gtm.js?id=GTM-TWPHVPLG');
 
-  if (!legalPage) loadScript(
+  if (adsenseServingEnabled && !legalPage) loadScript(
     'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1006823992160276',
     { crossorigin: 'anonymous' }
   );

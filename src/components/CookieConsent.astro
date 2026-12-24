@@ -41,7 +41,8 @@
     window.dataLayer.push(arguments);
   }
 
-  const savedConsent = localStorage.getItem('techwemate-consent');
+  let savedConsent = null;
+  try { savedConsent = localStorage.getItem('techwemate-consent'); } catch { /* optional tracking stays off */ }
 
   const banner = document.getElementById('cookie-banner');
 
@@ -52,7 +53,7 @@
   }
 
   document.getElementById('cookie-accept').addEventListener('click', () => {
-    localStorage.setItem('techwemate-consent', 'accepted');
+    try { localStorage.setItem('techwemate-consent', 'accepted'); } catch { return; }
     gtag('consent', 'update', {
       analytics_storage: 'granted',
       ad_storage: 'granted',
@@ -64,7 +65,7 @@
   });
 
   document.getElementById('cookie-reject').addEventListener('click', () => {
-    localStorage.setItem('techwemate-consent', 'rejected');
+    try { localStorage.setItem('techwemate-consent', 'rejected'); } catch { banner.hidden = true; return; }
     gtag('consent', 'update', {
       analytics_storage: 'denied',
       ad_storage: 'denied',

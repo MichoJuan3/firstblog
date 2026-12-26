@@ -3,7 +3,7 @@ title: "How to Overcome Fear of Starting an Online Business?"
 slug: "overcome-fear-starting-online-business"
 description: "How to overcome the fear of starting an online business by understanding where that fear comes from and pushing past it."
 pubDate: 2026-07-15
-updatedDate: 2026-12-23
+updatedDate: 2026-12-26
 author: "Jean Paul Michel"
 tags:
   - "Entrepreneurship Mindset"
@@ -98,3 +98,7 @@ What's stopping you from taking that first step today?
 ## Run a reversible experiment
 
 Set a small time and spending limit, interview three potential customers and show a simple sample before committing to a subscription or inventory. Record what changed your initial assumptions. Fear alone does not determine whether an idea is financially sound.
+
+## A five-question conversation before investing
+
+Ask a prospective customer: What task are you trying to finish? What takes the most time? What have you already tried? What would make a solution useful? How would you know it worked? Write down their answers without proposing your offer first. Summarise the problem back to them and ask whether you understood correctly. If several independent conversations do not reveal a shared problem, revise the idea rather than assuming a lack of confidence is the only obstacle. Do not present interview results as representative survey evidence.

@@ -3,7 +3,7 @@ title: "From Side Hustle to Full-Time Online Income: A Realistic Roadmap"
 slug: "side-hustle-to-full-time-income"
 description: "A realistic, step-by-step roadmap for turning your side hustle into a full-time online income without quitting your job too soon."
 pubDate: 2026-07-15
-updatedDate: 2026-12-23
+updatedDate: 2026-12-26
 author: "Jean Paul Michel"
 tags:
   - "Side Hustle"
@@ -96,7 +96,7 @@ You're excited, but not desperate.
 
 ## Moving Forward with Confidence
 
-The transition from side hustle to full time online income isn't about taking a leap of faith. It's about building a bridge so strong that crossing it feels inevitable. Take your time, do it right, and set yourself up for sustainable success rather than a stressful scramble.
+A transition is a decision under uncertainty, not an inevitable milestone. Review actual received income, recurring expenses, workload and the ability to reverse the decision; delaying the transition can be a sensible outcome.
 
 The people who make this work aren't necessarily the most talented or the most passionate. They're the most prepared, the most patient, and the most realistic about what it actually takes.
 
@@ -106,3 +106,6 @@ Your journey from side hustle to full time income is uniquely yours, but the pri
 
 Use three columns: gross receipts, business expenses, and personal requirements. Stress-test the numbers by reducing receipts by 25% for three months (a hypothetical scenario). Check local taxes and benefit eligibility with a qualified professional; the [SBA startup cost guide](https://www.sba.gov/counseling/plan-your-business/) provides an example of business expense planning. The dated phases above are illustrative, not a prescription.
 
+## Rehearse a low-revenue month
+
+Before relying on the side business, simulate a month when customer payments are late. For illustration, a business with $600 received revenue, $180 operating expenses and $350 personal essentials has $70 remaining before taxes. If receipts fall to $350 while costs remain unchanged, that becomes a $180 shortfall. Record which business expenses can be paused, which customer commitments must be honoured, and which other income remains available. The purpose is to expose fragile assumptions, not to set a universal savings target.

@@ -3,7 +3,7 @@ title: "Scaling Your Online Income Without Burning Out"
 slug: "scaling-income-without-burnout"
 description: "How to scale your online income strategically without burning out, by building systems instead of just working more hours."
 pubDate: 2026-07-15
-updatedDate: 2026-12-23
+updatedDate: 2026-12-26
 author: "Jean Paul Michel"
 tags:
   - "Scaling Online Income"
@@ -15,7 +15,7 @@ coverImage:
   alt: "Scaling Your Online Income Without Burning Out"
 ---
 
-Building sustainable online income is about working smarter, not just harder. The promise of financial freedom through online business is real, but only if you approach it strategically. Too many entrepreneurs build impressive revenue streams only to find themselves exhausted, overwhelmed, and questioning whether it was all worth it.
+Building sustainable online income is about working smarter, not just harder. Sustainable income is uncertain; planning helps you test whether the workload and revenue can remain manageable. Too many entrepreneurs build impressive revenue streams only to find themselves exhausted, overwhelmed, and questioning whether it was all worth it.
 
 The good news? Scaling without burning out is entirely possible when you make intentional choices about how you structure your business and your life.
 
@@ -98,3 +98,7 @@ Scaling your online income without burning out isn't about working less or lower
 ## A delegation decision checklist
 
 Document one repeatable task, calculate its monthly cost and compare against the time actually recovered. Agree on scope, access permissions and a short trial. Retain enough cash to pay invoices even when sales are delayed.
+
+## An example of a weekly capacity budget
+
+A solo operator has 12 business hours available: four for customer-facing work, three for product maintenance, two for promotion, one for accounting, and two reserved for unexpected requests. If support increases from four to seven hours, decide explicitly which lower-priority promotion or maintenance tasks can wait. Track unresolved requests and actual hours for two weeks before adding another channel. A rise in revenue without enough time to fulfil commitments is a signal to simplify, not automatically to scale.

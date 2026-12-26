@@ -3,7 +3,7 @@ title: "Digital Products: Costs, Scalability and Business Risks"
 slug: "digital-products-financial-freedom"
 description: "Explore the costs, potential benefits and limitations of selling digital products, with a practical way to test demand."
 pubDate: 2026-07-15
-updatedDate: 2026-12-23
+updatedDate: 2026-12-26
 author: "Jean Paul Michel"
 tags:
   - "Digital Products"
@@ -63,14 +63,18 @@ Interview prospective users, check competing products and offer a small prototyp
 
 ## Your Next Steps
 
-If you're ready to explore this path to financial freedom, start by taking inventory of your skills and knowledge. What do you know that others want to learn? What problems can you solve? What tools could you create to make people's lives easier?
+To test whether selling a digital product is appropriate for your business, start by taking inventory of your skills and knowledge. What do you know that others want to learn? What problems can you solve? What tools could you create to make people's lives easier?
 
 Then start small. Create one product. Get it into the hands of real customers. Learn from their feedback. Improve and iterate. Build your second product. Grow your audience. Refine your systems.
 
 A digital product can be one source of business income, but it may also make a loss. Track net results and customer feedback before expanding.
 
+## Is the product repeatable without excessive support?
+
+Score a proposed digital product from 0 (not yet demonstrated) to 2 (demonstrated) against four criteria: a specific customer problem, a working prototype, clear instructions tested by a new user, and a support process you can sustain. A low score is a reason to improve the product rather than buy more traffic. For example, a template with working formulas but no clear onboarding may need instructions before launch. Re-test after fixing the specific problem. This is a screening worksheet, not a prediction of sales; the separate cash-flow guide compares recurring costs and receipts.
+
 ## Further Reading
 
 - [7 Proven Online Income Systems to Build a Sustainable Business in 2026](/blog/7-free-online-income-systems/)
-- [How Digital Products Can Support a Path to Financial Freedom](/blog/how-digital-products-support-financial-freedom/)
+- [Digital Product Revenue: A Monthly Cash-Flow Example](/blog/how-digital-products-support-financial-freedom/)
 - [Step by Step: Creating Your First Digital Product That Sells](/blog/creating-your-first-digital-product/)

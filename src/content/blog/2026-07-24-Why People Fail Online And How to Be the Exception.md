@@ -3,7 +3,7 @@ title: "Why People Fail Online And How to Be the Exception"
 slug: "why-people-fail-online"
 description: "Common reasons online business experiments struggle, with practical ways to test demand, control costs and decide when to adapt."
 pubDate: 2026-07-15
-updatedDate: 2026-12-23
+updatedDate: 2026-12-26
 author: "Jean Paul Michel"
 tags:
   - "Online Business Failure"
@@ -19,7 +19,7 @@ The internet has democratized opportunity like never before. Anyone with a lapto
 
 Online business experiments can fail for many reasons. Without a defined population, time frame and source, a universal failure rate would be misleading.
 
-But here's the good news: failure isn't inevitable. The patterns behind why people fail online are predictable and avoidable. Understanding these patterns can put you in the small percentage who actually succeed.
+Some business problems can be diagnosed and corrected, while others reflect demand, costs or conditions outside the seller's control. A failed experiment is not evidence of personal failure.
 
 ## The Real Reasons People Fail Online
 
@@ -104,3 +104,14 @@ Now that you know what those patterns are, you can avoid them. The question is: 
 ## Use evidence, not survivor stories
 
 Before launching, write down the problem, target customer, maximum budget, contribution per sale and a review date. Compare actual outcomes against your assumptions. A failed experiment can provide information without requiring more spending.
+
+## Diagnose the symptom before changing strategy
+
+| Observed symptom | Evidence to inspect | Low-cost next step |
+|---|---|---|
+| Search impressions but few clicks | Queries matched to the page's title and intent | Rewrite the title to match the actual answer |
+| Visits but few enquiries | Mobile page and action visibility | Ask a reader to locate the contact action |
+| Enquiries but no orders | Offer description and customer objections | Clarify scope, fit and delivery |
+| Orders but negative contribution | Fulfilment, fees, refunds and promotion | Recalculate per-order costs before expanding |
+
+Choose one test and document its baseline, change and follow-up date. Do not interpret a small sample as proof that a business model succeeds or fails.

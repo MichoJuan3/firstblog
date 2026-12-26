@@ -3,7 +3,7 @@ title: "What Is Dropshipping?"
 slug: "what-is-dropshipping"
 description: "What is dropshipping and how does it actually work? A clear breakdown of the retail model that lets you sell without holding inventory."
 pubDate: 2026-07-15
-updatedDate: 2026-12-23
+updatedDate: 2026-12-26
 author: "Jean Paul Michel"
 tags:
   - "Dropshipping"
@@ -19,7 +19,7 @@ Dropshipping is a retail business model where you [sell products without holding
 
 **The basic flow:** A customer buys a product from your store for $50 → you purchase it from your supplier for $30 → the supplier ships directly to the customer → the $20 difference is gross spread before shipping, processing, advertising, refunds and overhead.
 
-The appeal is obvious: low startup costs, no warehouse needed, minimal risk, and you can run it from anywhere with an internet connection.
+The appeal is avoiding advance bulk-stock purchases and a warehouse. Risk remains: supplier payments, fulfilment, customer service, refund obligations and platform costs.
 
 ## How the Dropshipping Process Actually Works
 
@@ -92,3 +92,16 @@ Dropshipping remains a legitimate way to start an online business with minimal u
 ## A cash-flow test before launch
 
 Illustrative: a $50 order with $30 supplier cost, $6 shipping, $2 payment fee and $9 acquisition cost leaves $3 before fixed costs and returns. A payment hold can still require you to fund the supplier before receiving the proceeds.
+
+## Follow one order from checkout to resolution
+
+Illustrative order timeline (not a real transaction):
+
+| Stage | Customer expects | Seller records |
+|---|---|---|
+| Checkout | Correct total price and delivery estimate | Payment status, item and address |
+| Supplier acceptance | Confirmation that the order can be fulfilled | Supplier charge, order reference and confirmed stock |
+| Dispatch | Tracking and delivery updates | Tracking status and customer notification |
+| Delivery or exception | The correct item or an appropriate resolution | Proof of delivery, complaint, refund or replacement |
+
+The supplier is a fulfilment partner; the store remains the customer's point of contact. If tracking stalls, investigate with the supplier and communicate an honest update. Keep the order record until the issue is resolved. This workflow is different from the initial store setup; see the linked launch guide for supplier selection.

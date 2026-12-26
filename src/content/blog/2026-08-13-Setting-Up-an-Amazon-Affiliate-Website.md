@@ -2,9 +2,9 @@
 affiliate: true
 title: "Setting Up an Amazon Affiliate Website"
 slug: "setting-up-an-amazon-affiliate-website"
-description: "Learn how to build a profitable Amazon affiliate website from scratch, from picking a niche to choosing the right hosting and theme."
+description: "Build an Amazon affiliate website with useful content, clear disclosure, link validation and responsible measurement."
 pubDate: 2026-08-13
-updatedDate: 2026-12-23
+updatedDate: 2026-12-26
 draft: false
 tags:
   - affiliate marketing
@@ -81,6 +81,12 @@ Visit our Amazon Storefront to discover our curated product recommendations.
 ## Compliance checklist
 
 Before publishing, review the official Amazon Associates operating agreement, use accurate product information, disclose your affiliate relationship and avoid misleading claims about prices or earnings. Track qualifying conversions in your own reporting, not by clicking your own links.
+
+## A source-code example from TechWeMate
+
+TechWeMate's Amazon link helper accepts a ten-character alphanumeric product identifier, constructs the product URL and adds the configured tracking parameter. A separate build step identifies recognised commercial destinations and applies sponsored and nofollow link attributes; the link destination is preserved. This describes the site's implementation, not Amazon account approval or earnings.
+
+Before publishing an article, check the product identifier against your own approved link, inspect the rendered anchor and verify that the article's disclosure is visible. Do not manufacture clicks to test commission tracking. The site's analytics records an affiliate-click event only when the visitor has consented and deliberately activates a qualified link; this event measures outbound interest, not a purchase. Use the Associates reports for confirmed qualifying transactions and review the program terms before relying on any commission.
 
 ## Next Steps
 

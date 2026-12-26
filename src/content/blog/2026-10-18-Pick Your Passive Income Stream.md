@@ -3,7 +3,7 @@ affiliate: true
 title: Pick Your Passive Income Stream
 slug: pick-your-passive-income-stream
 pubDate: 2026-10-18
-updatedDate: 2026-12-23
+updatedDate: 2026-12-26
 author: Jean Paul Michel
 tags:
   - Passive Income
@@ -80,14 +80,13 @@ The publisher previously reported 39 Search Console clicks, 4,410 impressions, 0
 
 The publisher also reported 75 active users, 66 new users, mean engagement time of 1 minute 48 seconds and 457 views of the blog hub in GA4. These metrics measure different things from Search Console and do not establish sales or profitability; the original analytics export is not available for independent review.
 
-What do these numbers teach us?
+What can and cannot be concluded?
 
-- Visibility comes before income. Impressions arrived first. Clicks follow when rankings improve. Money follows clicks.
-- Narrow content beats broad content. Pages written for one specific intent engaged readers better than general posts.
-- Tracking from day one pays off. Even a small dataset shows you what to double down on.
-- Early results are not failure. They are a baseline. A site with these numbers is exactly where most successful sites started.
+- The reported search click-through rate is approximately consistent with 39 divided by 4,410 (about 0.88%). That arithmetic does not authenticate the source data.
+- Impressions and clicks indicate reported search visibility, not revenue; GA4 engagement and page views measure different activity.
+- Without page-level comparisons, export dates, costs and confirmed earnings, these figures cannot establish which topic performed best, whether the business was profitable or what other publishers should expect.
 
-The important lesson is that the first three months of any stream often look unimpressive. If you choose a stream expecting immediate results, you will abandon it right before it starts to work. Choose a stream you can sustain through the quiet phase.
+To reproduce the analysis with your own data, record the date range, property, filters, impressions, clicks, consented analytics activity, confirmed commissions and expenses. Compare equivalent periods and note measurement changes. This separates reported observation from business outcomes.
 
 ## A Simple Framework for Choosing
 

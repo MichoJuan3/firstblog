@@ -147,3 +147,7 @@ For promotion, use the [Pinterest guide for online stores](/blog/how-to-use-pint
 ## Further Reading
 
 - [Pick Your Passive Income Stream](/blog/pick-your-passive-income-stream/)
+
+- [Evaluate supplier quotes before launching a dropshipping store](/blog/start-dropshipping-0-inventory/).
+
+- [Check operational mistakes before scaling](/blog/dropshipping-mistakes-to-avoid/).

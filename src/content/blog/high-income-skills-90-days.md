@@ -3,7 +3,7 @@ title: "High-Income Digital Skills You Can Learn in 90 Days"
 slug: "high-income-skills-90-days"
 description: "Explore ten digital skills through a 90-day practice plan, portfolio exercises and realistic limits on income and proficiency."
 pubDate: 2026-07-15
-updatedDate: 2026-12-23
+updatedDate: 2026-12-26
 author: "Jean Paul Michel"
 tags:
   - "Digital Skills"
@@ -82,3 +82,5 @@ Treat the first 90 days as a learning and portfolio experiment rather than an ea
 ## A portfolio-based 90-day assessment
 
 Weeks 1–4: complete introductory lessons and one small exercise. Weeks 5–8: produce a realistic project against a brief, document decisions and seek feedback. Weeks 9–12: revise the project, assess it against the brief and decide what further practice is needed. For SEO, consult [Google's SEO Starter Guide](https://developers.google.com/search/docs/fundamentals/seo-starter-guide).
+
+- [Compare free and paid learning against a specific skill gap](/blog/free-vs-paid-learning/).

@@ -147,3 +147,7 @@ Choose one task that supports a reader or customer, set two realistic work sessi
 ## A weekly editorial log for a small website
 
 A concrete example is a one-person publishing workflow: choose one reader question on Monday, draft and check the answer on Tuesday, inspect the rendered page and its links on Thursday, and review feedback on Friday. Record the article URL, evidence checked, changes made, time spent, and one unresolved item. If a week is interrupted, reschedule the highest-value unfinished task instead of creating a backlog of unreviewed articles. This log measures work quality and completion, not income.
+
+- [Set review dates when results are slow](/blog/stay-consistent-slow-results/).
+
+- [Allocate a manageable work block with limited resources](/blog/time-management-low-resources/).

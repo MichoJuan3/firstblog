@@ -109,3 +109,5 @@ Use three columns: gross receipts, business expenses, and personal requirements.
 ## Rehearse a low-revenue month
 
 Before relying on the side business, simulate a month when customer payments are late. For illustration, a business with $600 received revenue, $180 operating expenses and $350 personal essentials has $70 remaining before taxes. If receipts fall to $350 while costs remain unchanged, that becomes a $180 shortfall. Record which business expenses can be paused, which customer commitments must be honoured, and which other income remains available. The purpose is to expose fragile assumptions, not to set a universal savings target.
+
+- [Compare the contribution and work involved in affiliate marketing and digital products](/blog/affiliate-marketing-vs-digital-products/).

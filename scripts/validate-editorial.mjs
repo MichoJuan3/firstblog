@@ -35,6 +35,7 @@ const suspendedSmartlink = 'https://uplcm.com/4/12081824';
 const smartlinkSource = read('src/content/blog/2026-10-20-6 Ways to Make Money Creating Content Online.md');
 assert(smartlinkSource.includes(suspendedSmartlink), 'Original Smartlink URL not preserved');
 let articles = 0, links = 0;
+const outgoing = new Map();
 function walk(dir) {
   for (const e of readdirSync(dir,{withFileTypes:true})) {
     const file = path.join(dir,e.name);
@@ -43,7 +44,9 @@ function walk(dir) {
       const html = read(file);
       assert(/class="byline"/.test(html), 'Missing byline: '+file);
       assert(html.includes('/editorial-policy/'), 'Missing editorial policy link: '+file);
-      assert(hasAdSlot(html), 'Missing affiliate advertising placements: '+file);
+      assert.equal([...html.matchAll(/<[a-z][\w:-]*\b[^>]*\sdata-twm-ads(?:\s|=|>)/gi)].length,2,'Unexpected dynamic placement count: '+file);
+      const slug=path.relative(path.join('dist','blog'),dir).replaceAll(path.sep,'/');
+      outgoing.set(slug,new Set([...html.matchAll(/<a\b[^>]*\bhref="\/blog\/([^"/]+)\/"[^>]*>/gi)].map(m=>m[1])));
       articles++;
       for (const m of html.matchAll(/<a\b[^>]*>/gi)) {
         const tag = m[0];
@@ -57,6 +60,11 @@ function walk(dir) {
   }
 }
 walk(path.join('dist','blog'));
-assert(articles > 0 && links > 0, 'No articles or paid links inspected');
+assert.equal(articles,48,'Unexpected number of articles');
+assert(links>0,'No paid links inspected');
+for(const target of ["build-email-list-that-makes-money","high-converting-product-pages","dropshipping-mistakes-to-avoid","free-vs-paid-learning","stay-consistent-slow-results","scaling-income-without-burnout","time-management-low-resources","systeme-io-affiliate-program-guide-2026"]) {
+  assert([...outgoing].some(([source,targets])=>source!==target&&targets.has(target)),'No inbound article link: '+target);
+}
+console.log('ARTICLE_AD_SLOTS_OK 48 articles, exactly two dynamic placements per article; 8 previously unlinked guides checked.');
 console.log('Smartlink suspension validated: source URL retained, no active article anchor.');
 console.log('Editorial output validated:', articles, 'articles and', links, 'qualified affiliate anchors.');

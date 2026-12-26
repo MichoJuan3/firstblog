@@ -80,3 +80,7 @@ Create a small checklist with one sample customer task. Verify file access, acce
 ### Verify delivery setup with the platform
 
 For instance, [Payhip's digital-product setup guide](https://help.payhip.com/article/59-adding-a-digital-product) explains how to upload files and set product visibility and pricing. Confirm the actual download and customer experience for your chosen platform. This reference is documentation, not a claim that every seller will receive the same results.
+
+- [Test whether a product page explains the offer clearly](/blog/high-converting-product-pages/).
+
+- [Work through a monthly digital product cash-flow example](/blog/how-digital-products-support-financial-freedom/).

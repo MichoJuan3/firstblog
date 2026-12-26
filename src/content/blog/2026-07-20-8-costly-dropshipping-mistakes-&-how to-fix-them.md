@@ -22,7 +22,7 @@ You're not alone. Every day, thousands of dropshippers watch their potential ear
 
 The good news? Most of these mistakes are completely avoidable once you know what to look for.
 
-After analyzing what separates profitable dropshipping businesses from those that barely break even, I've identified the eight most common profit-killers. Let's dive in so you can fix them before they sink your business.
+These eight operational risks are a planning checklist, not findings from a proprietary study of dropshipping sellers. Use your own supplier quotes, order records and customer feedback to identify which risks matter most.
 
 ## 1. Falling in Love With Products Instead of Data
 

@@ -15,7 +15,10 @@ for (const line of readFileSync('public/_redirects','utf8').split(/\r?\n/)) {
   const [from,to,status] = line.trim().split(/\s+/);
   assert.equal(status,'301');
   assert(!paths.has(normalize(from)), 'Redirect source in sitemap: '+from);
-  assert(paths.has(normalize(to)), 'Redirect destination missing from sitemap: '+to);
+  if (from === '/sitemap.xml') {
+    assert.equal(to, '/sitemap-index.xml');
+    assert(existsSync('dist/sitemap-index.xml'), 'Missing sitemap index');
+  } else assert(paths.has(normalize(to)), 'Redirect destination missing from sitemap: '+to);
 }
 const rss = readFileSync('dist/rss.xml','utf8');
 for (const item of rss.matchAll(/<item>([\s\S]*?)<\/item>/g)) {

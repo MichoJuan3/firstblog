@@ -6,7 +6,7 @@ const base = 'http://127.0.0.1:4321';
 const api = 'https://techwemate-dynamic-ads.gravitidone.workers.dev';
 const fixture = 'https://affiliate-test.invalid';
 const root = path.resolve('dist');
-const cases = ['/blog/make-money-creating-content/', '/blog/best-platforms-sell-digital-products/', '/blog/setting-up-an-amazon-affiliate-website/'];
+const cases = ['/blog/make-money-creating-content/', '/blog/best-platforms-sell-digital-products/', '/blog/setting-up-an-amazon-affiliate-website/', '/blog/free-vs-paid-learning/', '/blog/stay-consistent-slow-results/', '/blog/systeme-io-affiliate-program-guide-2026/', '/blog/why-instant-response-is-the-new-standard-in-online-sales/'];
 const trust = ['/editorial-policy/', '/affiliate-disclosure/', '/privacy-policy/', '/terms/', '/about/', '/contact/', '/author/jean-paul-michel/'];
 const banner = (source, width, height) => ({id:source+'-'+width+'-'+height, advertiserId:source, advertiser:'TEST Partner', source, title:'TEST '+source, image:fixture+'/image', url:fixture+'/click/'+source, width,height,mobileReady:true,impressionUrl:fixture+'/impression'});
 const banners = source => [banner(source,300,250),banner(source,320,100),banner(source,728,90)];
@@ -153,6 +153,8 @@ async function auditConsent(browser){
             cover:document.querySelector('.hero-image img')?.alt,
             ads:[...document.querySelectorAll('[data-twm-ads]')].map(e=>({label:e.getAttribute('aria-label'),hidden:e.hidden,links:[...e.querySelectorAll('a[href]')].map(a=>a.rel)})),
             disclosure:!!document.querySelector('.affiliate-disclosure'),
+            editorialHeight:document.querySelector('.article-layout .prose')?.getBoundingClientRect().height??0,
+            promotionHeight:[...document.querySelectorAll('[data-twm-ads]')].reduce((sum,e)=>sum+e.getBoundingClientRect().height,0),
             consent:localStorage.getItem('techwemate-consent')
           }));
           assert(!data.overflow,'Horizontal overflow');
@@ -160,6 +162,8 @@ async function auditConsent(browser){
           if(isArticle){
             assert(data.cover&&data.disclosure,'Missing article disclosures or cover');
             assert.equal(data.ads.length,2);
+            // Internal layout heuristic, not a Google policy compliance score.
+            assert(data.editorialHeight>data.promotionHeight,'Dynamic ad height exceeds editorial column');
             for(const ad of data.ads){assert(!ad.hidden&&ad.label&&ad.links.length>0);assert(ad.links.every(rel=>rel.split(/\s+/).includes('sponsored')));}
             if(pathname==='/blog/make-money-creating-content/'){
               assert.equal(await page.locator('a[href*="uplcm.com/4/12081824"]').count(),0,'Suspended Smartlink rendered as active');

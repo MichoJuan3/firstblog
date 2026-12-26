@@ -40,9 +40,11 @@ async function auditConsent(browser){
   // Serve the built site under simulated origins; no real third-party network traffic.
   const production='https://techwemate.com';
   const cases=[
-    ...['/','/blog/','/best-affiliate-programs/','/ai-prompt-mastery/'].map(pathname=>({origin:production,pathname})),
+    ...['/','/blog/','/best-affiliate-programs/','/ai-prompt-mastery/','/blog/setting-up-an-amazon-affiliate-website/'].map(pathname=>({origin:production,pathname})),
     {origin:'https://www.techwemate.com',pathname:'/'},
     {origin:base,pathname:'/'},
+    {origin:'http://localhost:4321',pathname:'/'},
+    {origin:'https://blog.techwemate.com',pathname:'/'},
     {origin:'https://preview.firstblog-5gp.pages.dev',pathname:'/'},
     {origin:'https://techwemate.com.example.invalid',pathname:'/'},
     {origin:base,pathname:'/ai-prompt-mastery/'}
@@ -66,6 +68,7 @@ async function auditConsent(browser){
       adsense:[...document.scripts].some(s=>s.src.includes('pagead2.googlesyndication.com'))
     }));
     const none={ga:0,gtm:0,impact:false,adsense:false};
+    const configIds=()=>page.evaluate(()=>(window.dataLayer||[]).filter(e=>e[0]==='config').map(e=>e[1]));
     const events=()=>page.evaluate(()=>(window.dataLayer||[]).filter(e=>e[0]==='event'&&e[1]==='affiliate_click').map(e=>e[2]));
     async function clicks(){
       await page.evaluate(()=>{
@@ -97,11 +100,13 @@ async function auditConsent(browser){
       await page.goto(origin+pathname);
       assert(await page.locator('#cookie-banner').isVisible(),'Missing initial choice: '+pathname);
       assert.deepEqual(await tags(),none);
+      assert.deepEqual(await configIds(),[]);
       await clicks();
       assert.deepEqual(await events(),[],'No tracking before consent');
       await Promise.all([page.waitForEvent('load'),page.locator('#cookie-accept').click()]);
       assert.equal(await page.evaluate(()=>localStorage.getItem('techwemate-consent')),'accepted');
-      assert.deepEqual(await tags(),{ga:live?1:0,gtm:live?1:0,impact:expectedImpact,adsense:false},origin+pathname);
+      assert.deepEqual(await tags(),{ga:live?1:0,gtm:0,impact:expectedImpact,adsense:false},origin+pathname);
+      assert.deepEqual(await configIds(),live?['G-E4XG19JJN5']:[], 'Single GA4 destination on consented production only');
       await clicks();
       assert.deepEqual(await events(),live?[
         {send_to:'G-E4XG19JJN5',affiliate_domain:'affiliate-test.invalid',affiliate_placement:'content'},

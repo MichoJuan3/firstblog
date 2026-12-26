@@ -38,8 +38,8 @@ const { legalPage = true, adsenseServingEnabled = false } = Astro.props;
   window.gtag('js', new Date());
   window.gtag('config', measurementId);
   loadScript('https://www.googletagmanager.com/gtag/js?id=' + measurementId);
-  window.dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
-  loadScript('https://www.googletagmanager.com/gtm.js?id=GTM-TWPHVPLG');
+  // Direct GA4 is the only Analytics destination. The legacy GTM container
+  // has its own secondary GA4 tag; keep it in the account, not on this site.
 
   // Only deliberate clicks on qualified sponsored anchors; also covers rotating ads.
   // No full destination URL, affiliate ID, query string or link text is sent by this event.

@@ -1,0 +1,49 @@
+---
+export const prerender = true;
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex,nofollow,noarchive" />
+  <title>TechWeMate — Consent diagnostic</title>
+  <script is:inline>
+    (function () {
+      const params = new URLSearchParams(window.location.search);
+      if (window.location.hostname !== 'techwemate.com' ||
+          params.get('fc') !== 'alwaysshow' ||
+          !['gdpr', 'ccpa'].includes(params.get('fctype'))) return;
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function () { window.dataLayer.push(arguments); };
+      window.gtag('consent', 'default', {
+        analytics_storage: 'denied', ad_storage: 'denied',
+        ad_user_data: 'denied', ad_personalization: 'denied',
+        functionality_storage: 'granted', security_storage: 'granted'
+      });
+      // Google's documented pause flag is set BEFORE the loader. Never resume ad requests here.
+      window.adsbygoogle = window.adsbygoogle || [];
+      window.adsbygoogle.pauseAdRequests = 1;
+      const tag = document.createElement('script');
+      tag.async = true;
+      tag.crossOrigin = 'anonymous';
+      tag.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1006823992160276';
+      tag.setAttribute('data-twm-cmp-probe', '');
+      document.head.appendChild(tag);
+    })();
+  </script>
+</head>
+<body>
+  <main>
+    <h1>TechWeMate consent diagnostic</h1>
+    <p>Temporary internal privacy message test. No advertising placements are included.</p>
+    <p>Only use the diagnostic link provided by the site administrator. Do not click any advertisements.</p>
+    <p><a href="/privacy-policy/">Privacy Policy</a> · <a href="/">Return to TechWeMate</a></p>
+  </main>
+</body>
+</html>
+<style>
+  body {font: 16px/1.6 system-ui,sans-serif; margin:0; color:#17243b; background:#f6f8fb;}
+  main {max-width:640px;margin:12vh auto;padding:2rem;}
+  a {color:#245cae;}
+</style>

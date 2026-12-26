@@ -57,3 +57,5 @@ Digital delivery can reduce certain costs, but sustainable income depends on dem
 
 - [Digital Products: Costs, Scalability and Business Risks](/blog/digital-products-financial-freedom/)
 - [Digital Products vs Physical Products](/blog/digital-vs-physical-products/)
+
+Recalculate the example with the [digital product break-even calculator](/business-calculators/#digital).

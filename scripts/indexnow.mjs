@@ -74,6 +74,9 @@ if (base && !/^0+$/.test(base)) {
       urls.add(url);
     }
   }
+  const resources = {"src/pages/business-calculators.astro":"/business-calculators/","src/pages/publishing-quality-case-study.astro":"/publishing-quality-case-study/"};
+  const changed = git(["diff","--name-only",base,head,"--",...Object.keys(resources)]).trim().split("\n");
+  for (const path of changed) if (Object.hasOwn(resources,path)) urls.add(site+resources[path]);
 } else {
   console.log("No previous commit available.");
 }

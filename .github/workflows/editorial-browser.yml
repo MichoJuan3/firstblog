@@ -1,7 +1,7 @@
 name: Editorial browser validation
 on:
   push:
-    branches: ['fix/editorial-adsense-audit', 'fix/adsense-final-readiness', 'fix/analytics-tracking-audit', 'fix/seo-content-opportunities', 'fix/seo-digital-content', 'fix/seo-ctr-internal-links', 'fix/adsense-readiness-final-audit', 'fix/editorial-originality-audit']
+    branches: ['fix/editorial-adsense-audit', 'fix/adsense-final-readiness', 'fix/analytics-tracking-audit', 'fix/seo-content-opportunities', 'fix/seo-digital-content', 'fix/seo-ctr-internal-links', 'fix/adsense-readiness-final-audit', 'fix/editorial-originality-audit', 'feature/editorial-authority-tools']
   workflow_dispatch:
 permissions:
   contents: read
@@ -26,3 +26,10 @@ jobs:
             sleep 1
           done
           NODE_PATH="$RUNNER_TEMP/twm-browser/node_modules" node scripts/validate-editorial-browser.cjs
+          CALCULATOR_SCREENSHOTS="$RUNNER_TEMP/calculator-screenshots" NODE_PATH="$RUNNER_TEMP/twm-browser/node_modules" node scripts/validate-business-calculators-browser.cjs
+      - name: Preserve actual browser screenshots
+        uses: actions/upload-artifact@v4
+        with:
+          name: techwemate-editorial-tools-screenshots
+          path: ${{ runner.temp }}/calculator-screenshots/*.png
+          if-no-files-found: error

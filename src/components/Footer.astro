@@ -6,7 +6,7 @@ const today = new Date();
 const legalPage = ["/privacy-policy", "/terms", "/affiliate-disclosure", "/editorial-policy", "/about", "/contact", "/404", "/404.html"].includes(Astro.url.pathname.replace(/\/$/, ""));
 ---
 
-{!legalPage && <DynamicAds placement="footer" interval={15} />}
+{!legalPage && !["/business-calculators", "/publishing-quality-case-study"].includes(Astro.url.pathname.replace(/\/$/, "")) && <DynamicAds placement="footer" interval={15} />}
 
 <footer>
 	&copy; {today.getFullYear()} Jean Paul Michel. All rights reserved.

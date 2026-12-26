@@ -1,0 +1,49 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+type Field={name:string;label:string;value:number;step?:number;max?:number};
+type Calculator={id:string;title:string;intro:string;fields:Field[];outputs:{key:string;label:string;initial:string}[];formula:string;href:string;link:string};
+const calculators:Calculator[]=[
+{id:'affiliate',title:'Affiliate income estimator',intro:'Model relevant visits, conversion to qualifying orders, and estimated commission.',fields:[{name:'visits',label:'Relevant visits',value:1000,step:1},{name:'conversion',label:'Qualifying conversion (%)',value:2,max:100},{name:'commission',label:'Commission per qualifying order ($)',value:5},{name:'costs',label:'Content and promotion costs ($)',value:70}],outputs:[{key:'orders',label:'Expected qualifying orders',initial:'20.0'},{key:'gross',label:'Estimated gross commission',initial:'$100.00'},{key:'net',label:'Estimated result before tax',initial:'$30.00'}],formula:'Visits × conversion ÷ 100 × commission − costs. Expected order totals may be fractional; actual orders are whole numbers. Pending commissions are not cash.',href:'/blog/affiliate-marketing-vs-digital-products/',link:'Compare affiliate marketing and digital products'},
+{id:'ecommerce',title:'Ecommerce and dropshipping margin',intro:'Model contribution per order and the monthly result after fixed costs.',fields:[{name:'price',label:'Selling price ($)',value:50},{name:'product',label:'Supplier or production cost ($)',value:20},{name:'shipping',label:'Shipping per order ($)',value:6},{name:'fee',label:'Payment / marketplace fee (%)',value:4,max:100},{name:'ads',label:'Promotion per order ($)',value:8},{name:'returns',label:'Refund / return allowance per order ($)',value:3},{name:'orders',label:'Orders per month',value:20,step:1},{name:'fixed',label:'Monthly fixed costs ($)',value:100}],outputs:[{key:'variable',label:'Variable cost per order',initial:'$39.00'},{key:'contribution',label:'Contribution per order',initial:'$11.00'},{key:'net',label:'Monthly result before tax',initial:'$120.00'},{key:'breakEven',label:'Break-even orders per month',initial:'10'}],formula:'Contribution = price − supplier − shipping − percentage fee − promotion − return allowance. Monthly result = contribution × order count − fixed costs. Supplier charges may be due before payouts.',href:'/blog/start-dropshipping-0-inventory/',link:'Read the dropshipping supplier-quote guide'},
+{id:'digital',title:'Digital product break-even',intro:'Estimate how many sales are needed to cover monthly operating costs.',fields:[{name:'price',label:'Selling price ($)',value:15},{name:'fee',label:'Payment / platform fee (%)',value:10,max:100},{name:'support',label:'Support or delivery cost per sale ($)',value:1},{name:'refunds',label:'Refund allowance per sale ($)',value:0.5},{name:'fixed',label:'Monthly fixed costs ($)',value:60},{name:'orders',label:'Orders per month',value:12,step:1}],outputs:[{key:'contribution',label:'Contribution per sale',initial:'$12.00'},{key:'net',label:'Monthly result before tax',initial:'$84.00'},{key:'breakEven',label:'Break-even sales per month',initial:'5'}],formula:'Contribution = price − percentage fee − support − refund allowance. Break-even = fixed costs ÷ positive contribution, rounded up. With zero or negative contribution, break-even is not reachable by adding sales.',href:'/blog/how-digital-products-support-financial-freedom/',link:'Read the monthly cash-flow example'}
+];
+---
+<BaseLayout title="Free Online Business Calculators | TechWeMate" description="Estimate affiliate income, ecommerce order contribution and digital product break-even using three transparent interactive calculators.">
+<div class="tools-page">
+<header><h1>Online business calculators</h1><p>Change the sample figures to model your own business. All amounts are in US dollars; no personal or payment information is required.</p>
+<nav class="jump" aria-label="Calculator sections">{calculators.map(c=><a href={'#'+c.id}>{c.title}</a>)}</nav></header>
+<noscript><p>JavaScript is required for recalculation. Default worked examples and formulas remain available.</p></noscript>
+{calculators.map(c=><section class="calculator" id={c.id} aria-labelledby={c.id+'-title'}>
+<h2 id={c.id+'-title'}>{c.title}</h2><p>{c.intro}</p>
+<form data-calculator={c.id}>
+<div class="fields">{c.fields.map(f=><label for={c.id+'-'+f.name}>{f.label}<input id={c.id+'-'+f.name} data-field={f.name} type="number" inputmode="decimal" min="0" max={f.max??1000000000} step={f.step??0.01} value={f.value} required /></label>)}</div>
+<div class="actions"><button type="submit">Calculate</button><button type="reset" class="secondary">Reset example</button></div>
+<p data-error class="error" role="status"></p>
+<div class="results" aria-live="polite" aria-atomic="true">{c.outputs.map(o=><div class:list={['result',o.key==='net'&&'net']}><span>{o.label}</span><output data-result={o.key}>{o.initial}</output></div>)}</div>
+</form><p class="formula"><strong>How it works:</strong> {c.formula}</p><a href={c.href}>{c.link} →</a>
+</section>)}
+<section class="method"><h2>Use estimates responsibly</h2><p>All sample numbers are hypothetical, not TechWeMate earnings or forecasts. Use actual platform statements for fees, refunds and confirmed commissions. Include fixed transaction charges in cost inputs. Order costs are rounded to cents before monthly multiplication. Results exclude taxes and unpaid working time. Track received cash separately from revenue.</p><p>Calculations run locally in the browser; the calculator does not send or save entered figures. <a href="/editorial-policy/">Editorial policy</a> · <a href="/publishing-quality-case-study/">Publishing quality case study</a></p></section>
+</div>
+</BaseLayout>
+<script>
+import {affiliateEstimate,orderEconomics,digitalEconomics} from '../lib/business-calculators.mjs';
+const money=new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'});
+document.querySelectorAll<HTMLFormElement>('form[data-calculator]').forEach(form=>{
+ const error=form.querySelector<HTMLElement>('[data-error]')!;
+ const read=(name:string)=>Number(form.querySelector<HTMLInputElement>('[data-field="'+name+'"]')!.value);
+ const invalid=()=>{error.textContent='Enter valid values within the listed limits.';form.querySelectorAll('output').forEach(el=>el.textContent='—');};
+ const update=()=>{
+  if(!form.checkValidity()){invalid();return;}
+  try{
+  const kind=form.dataset.calculator;
+  const result=kind==='affiliate'?affiliateEstimate({visits:read('visits'),conversion:read('conversion'),commission:read('commission'),costs:read('costs')}):kind==='ecommerce'?orderEconomics({price:read('price'),product:read('product'),shipping:read('shipping'),fee:read('fee'),ads:read('ads'),returns:read('returns'),orders:read('orders'),fixed:read('fixed')}):digitalEconomics({price:read('price'),fee:read('fee'),support:read('support'),refunds:read('refunds'),fixed:read('fixed'),orders:read('orders')});
+  error.textContent='';
+  for(const [key,value] of Object.entries(result)){const el=form.querySelector<HTMLOutputElement>('[data-result="'+key+'"]');if(el)el.textContent=value===null?'Not reachable':key==='breakEven'?String(value):key==='orders'?value.toFixed(1):money.format(value);}
+  }catch{invalid();}
+ };
+ form.addEventListener('submit',e=>{e.preventDefault();update();});form.addEventListener('input',update);form.addEventListener('reset',()=>requestAnimationFrame(update));update();
+});
+</script>
+<style>
+.tools-page{font-size:1rem;line-height:1.65;color:#26364c}.tools-page h1{font-size:clamp(2rem,6vw,3rem);letter-spacing:-.035em}.jump{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:2rem}.jump a{border:1px solid #b7c9e4;border-radius:6px;padding:.45rem .7rem;font-size:.86rem;font-weight:700;text-decoration:none;color:#164b90}.calculator{border:1px solid #c9d7e9;background:white;border-radius:14px;padding:clamp(1rem,4vw,1.75rem);margin-bottom:1.5rem;scroll-margin-top:1rem;box-shadow:0 4px 18px #162c4610}.calculator h2,.method h2{font-size:1.55rem;color:#14233a}.fields,.results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem}label{font-size:.9rem;font-weight:700;display:flex;flex-direction:column;justify-content:flex-end;gap:.3rem}input{font:inherit;box-sizing:border-box;width:100%;border:1px solid #9aacc5;background:#f8fbff;color:#14233a;border-radius:6px;padding:.65rem}input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #2563eb;outline-offset:2px}.actions{display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem 0}button{font:inherit;font-weight:700;padding:.55rem 1rem;border-radius:6px;background:#194f9d;border:1px solid #194f9d;color:white;cursor:pointer}button.secondary{background:white;color:#194f9d}.result{background:#f4f7fb;border:1px solid #dae4f1;border-radius:8px;padding:.8rem;min-width:0}.result span{display:block;font-size:.79rem;font-weight:700}output{display:block;font-size:1.3rem;font-weight:800;color:#132a49;overflow-wrap:anywhere}.net{background:#eaf3ff;border-color:#b4ccec}.error{color:#a52121;font-size:.88rem;margin:0}.error:empty{display:none}.formula{font-size:.92rem;color:#44556b}.method{border-top:1px solid #c9d7e9;padding-top:1.25rem}@media(max-width:480px){.fields,.results{grid-template-columns:1fr}}
+</style>

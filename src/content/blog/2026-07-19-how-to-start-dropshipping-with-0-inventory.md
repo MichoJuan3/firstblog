@@ -70,3 +70,5 @@ For a hypothetical $28 sale, a $13 item, $5 shipment, $2 payment fee and $4 prom
 ## Further Reading
 
 - [Find Winning Products Without Paid Tools](/blog/find-winning-products-free-tools/)
+
+Use the [ecommerce order-margin calculator](/business-calculators/#ecommerce) with your supplier's quote.

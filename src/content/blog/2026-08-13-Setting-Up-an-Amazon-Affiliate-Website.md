@@ -98,6 +98,4 @@ Once your website is live and you've published a handful of quality articles, yo
 
 *This post contains affiliate links. We may earn a commission at no extra cost to you if you make a purchase through them.*
 
-
-
-
+Try the [affiliate income estimator](/business-calculators/#affiliate) and reproduce the checks in the [publishing quality case study](/publishing-quality-case-study/).

@@ -101,3 +101,5 @@ Divide contribution by hours ($3.75 versus $14.50 here), then recalculate with f
 ## Further Reading
 
 - [How to Use Beacons to Make Money in Digital Marketing](/blog/how-to-use-beacons-to-make-money-in-digital-marketing/)
+
+Try the [affiliate income estimator](/business-calculators/#affiliate) to compare hypothetical traffic, commission and costs.

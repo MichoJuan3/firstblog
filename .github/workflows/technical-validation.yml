@@ -1,7 +1,7 @@
 name: Technical validation
 on:
   push:
-    branches: ['fix/technical-adsense-audit', 'fix/technical-seo-audit', 'fix/performance-audit', 'fix/editorial-adsense-audit', 'fix/adsense-final-readiness', 'fix/analytics-tracking-audit', 'fix/seo-content-opportunities', 'fix/seo-digital-content', 'fix/seo-ctr-internal-links', 'fix/adsense-readiness-final-audit', 'fix/editorial-originality-audit']
+    branches: ['fix/technical-adsense-audit', 'fix/technical-seo-audit', 'fix/performance-audit', 'fix/editorial-adsense-audit', 'fix/adsense-final-readiness', 'fix/analytics-tracking-audit', 'fix/seo-content-opportunities', 'fix/seo-digital-content', 'fix/seo-ctr-internal-links', 'fix/adsense-readiness-final-audit', 'fix/editorial-originality-audit', 'feature/editorial-authority-tools']
   pull_request:
     branches: [main]
   workflow_dispatch:
@@ -28,6 +28,8 @@ jobs:
       - run: node scripts/validate-editorial.mjs
         if: ${{ success() }}
       - run: node scripts/validate-adsense-readiness.mjs
+        if: ${{ success() }}
+      - run: node scripts/validate-business-calculators.mjs
         if: ${{ success() }}
       - run: npm audit --audit-level=high
         if: ${{ !cancelled() }}

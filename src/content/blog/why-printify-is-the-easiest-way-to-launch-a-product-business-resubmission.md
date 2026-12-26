@@ -109,5 +109,4 @@ For beginners specifically, that tradeoff is usually worth it. Being able to tes
 
 If you've been sitting on a product idea, waiting for the "right time" or enough capital to feel comfortable taking the risk, print on demand through a platform like Printify is one way to test demand without bulk inventory, provided you budget for the remaining risks.
 
-
-
+Compare sample and fulfilment costs with the [ecommerce order-margin calculator](/business-calculators/#ecommerce).

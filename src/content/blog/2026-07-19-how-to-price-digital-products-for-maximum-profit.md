@@ -91,3 +91,5 @@ Before publishing, record your product, target audience, expected sales, fixed c
 
 - [Digital Products vs Physical Products: Pros, Cons, and Profit](/blog/digital-vs-physical-products/)
 - [Step by Step: Creating Your First Digital Product That Sells](/blog/creating-your-first-digital-product/)
+
+Try the [digital product break-even calculator](/business-calculators/#digital) to compare prices and operating costs.

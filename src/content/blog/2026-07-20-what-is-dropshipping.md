@@ -105,3 +105,5 @@ Illustrative order timeline (not a real transaction):
 | Delivery or exception | The correct item or an appropriate resolution | Proof of delivery, complaint, refund or replacement |
 
 The supplier is a fulfilment partner; the store remains the customer's point of contact. If tracking stalls, investigate with the supplier and communicate an honest update. Keep the order record until the issue is resolved. This workflow is different from the initial store setup; see the linked launch guide for supplier selection.
+
+Use the [ecommerce order-margin calculator](/business-calculators/#ecommerce) to estimate contribution and break-even, while tracking cash timing separately.

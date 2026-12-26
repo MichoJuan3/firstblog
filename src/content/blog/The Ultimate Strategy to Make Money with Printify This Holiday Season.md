@@ -427,3 +427,5 @@ As of December 23, 2026, the recommended Christmas order windows discussed above
 For each collection, record the date it went live, sample quality checks, the provider's quoted deadline, actual dispatch dates if available, returns or complaints, confirmed orders and net contribution. Separate unpaid or pending transactions from cash receipts. Mark missing measurements as unknown rather than filling them with estimates.
 
 Keep the designs that received credible interest and can be delivered outside the holiday window, retire time-sensitive messaging, and prepare a fresh sample before opening the next seasonal campaign. This is a proposed review process, not a report of TechWeMate holiday sales.
+
+Vary the pricing assumptions using the [ecommerce order-margin calculator](/business-calculators/#ecommerce).

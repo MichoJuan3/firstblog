@@ -3,7 +3,7 @@ title: "How Personal Branding Helps You Make Money Online"
 slug: "personal-branding-make-money-online"
 description: "How personal branding helps you make money online by building the trust that turns audiences into paying customers."
 pubDate: 2026-07-15
-updatedDate: 2026-12-23
+updatedDate: 2026-12-26
 author: "Jean Paul Michel"
 tags:
   - "Personal Branding"
@@ -100,3 +100,7 @@ Your brand is waiting to be built. The question is: when will you start?
 ## Build a proof-based positioning statement
 
 Example: instead of claiming to be a marketing expert, show a sample newsletter with its goal, method, limitations and results. Ask permission before sharing client work. Track qualified inquiries rather than follower counts alone.
+
+### Transparency for commercial recommendations
+
+If a personal brand promotes a paid partnership or affiliate link, consult the [FTC endorsement guidance](https://www.ftc.gov/business-guidance/resources/ftcs-endorsement-guides-what-people-are-asking) for U.S. disclosure considerations, and check the requirements for your audience and jurisdiction. A promotional relationship should not be presented as independent experience.

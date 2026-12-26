@@ -3,7 +3,7 @@ title: "Digital Products vs Physical Products: Pros, Cons, and Profit"
 slug: "digital-vs-physical-products"
 description: "Digital products vs physical products: comparing profit margins, scalability, and overhead to help you choose the right business model."
 pubDate: 2026-07-15
-updatedDate: 2026-12-23
+updatedDate: 2026-12-26
 author: "Jean Paul Michel"
 tags:
   - "Digital Products"
@@ -68,3 +68,7 @@ At a hypothetical $25 digital sale with $4 fees and $6 acquisition cost, contrib
 
 - [How to Price Digital Products for Maximum Profit](/blog/pricing-digital-products/)
 - [How Digital Products Can Support a Path to Financial Freedom](/blog/how-digital-products-support-financial-freedom/)
+
+### A source for comparing operating costs
+
+The [SBA business planning resources](https://www.sba.gov/counseling/plan-your-business/) distinguish startup and operating costs. Use the framework to compare manufacturing, shipping, hosting and ongoing support; a lower delivery cost alone does not establish a higher net profit.

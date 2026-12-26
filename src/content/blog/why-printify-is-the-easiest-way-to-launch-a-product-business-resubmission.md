@@ -110,3 +110,7 @@ For beginners specifically, that tradeoff is usually worth it. Being able to tes
 If you've been sitting on a product idea, waiting for the "right time" or enough capital to feel comfortable taking the risk, print on demand through a platform like Printify is one way to test demand without bulk inventory, provided you budget for the remaining risks.
 
 Compare sample and fulfilment costs with the [ecommerce order-margin calculator](/business-calculators/#ecommerce).
+
+### Sample-order documentation
+
+The [Printify sample-order guide](https://help.printify.com/hc/en-us/articles/4483617804689-How-does-sample-ordering-work) explains how samples can help inspect finished print quality and states that sample orders are charged at normal pricing. Confirm current prices and inspect the actual delivered sample before drawing conclusions; TechWeMate does not claim to have ordered these samples.

@@ -72,3 +72,7 @@ For a hypothetical $28 sale, a $13 item, $5 shipment, $2 payment fee and $4 prom
 - [Find Winning Products Without Paid Tools](/blog/find-winning-products-free-tools/)
 
 Use the [ecommerce order-margin calculator](/business-calculators/#ecommerce) with your supplier's quote.
+
+### Supplier and delivery documentation
+
+[Shopify's supplier-selection guide](https://help.shopify.com/en/manual/products/dropshipping/creating-a-product-line/choosing-suppliers) provides criteria for evaluating suppliers. Its [dropshipping compliance guidance](https://help.shopify.com/en/manual/compliance/legal/dropshipping) explains considerations around communicating shipping and charges. These are platform resources, not legal advice applicable to every jurisdiction; verify local rules.

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 const base = 'https://techwemate.com';
-const paths = ['/', '/blog/', '/about/', '/contact/', '/privacy-policy/', '/terms/', '/affiliate-disclosure/', '/editorial-policy/', '/blog/best-hr-software-for-small-businesses/', '/blog/selling-without-inventory/', '/ai-prompt-mastery/', '/digital-products/', '/digital-products/entrepreneurs-time-system/', '/business-calculators/', '/publishing-quality-case-study/'];
+const paths = ['/', '/blog/', '/about/', '/contact/', '/privacy-policy/', '/terms/', '/affiliate-disclosure/', '/editorial-policy/', '/blog/best-hr-software-for-small-businesses/', '/blog/selling-without-inventory/', '/ai-prompt-mastery/', '/digital-products/', '/digital-products/entrepreneurs-time-system/', '/business-calculators/', '/publishing-quality-case-study/', '/author/jean-paul-michel/', '/best-affiliate-programs/', '/digital-finance/', '/fr/finance-digitale/'];
 async function get(path) {
   const r = await fetch(base+path, {redirect:'follow',signal:AbortSignal.timeout(20000)});
   const body = await r.text();
@@ -36,6 +36,7 @@ for (const url of locations) {
 assert(all.includes(base+'/editorial-policy/'));
 assert(all.includes(base+'/business-calculators/'));
 assert(all.includes(base+'/publishing-quality-case-study/'));
+assert(all.includes(base+'/author/jean-paul-michel/'));
 assert(!all.some(url=>new URL(url).pathname.replace(/\/$/,'')==='/thank-you'));
 const thank = await get('/thank-you/');
 assert.equal(thank.r.status,200);

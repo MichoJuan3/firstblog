@@ -74,7 +74,7 @@ if (base && !/^0+$/.test(base)) {
       urls.add(url);
     }
   }
-  const resources = {"src/pages/business-calculators.astro":"/business-calculators/","src/pages/publishing-quality-case-study.astro":"/publishing-quality-case-study/"};
+  const resources = {"src/pages/business-calculators.astro":"/business-calculators/","src/pages/publishing-quality-case-study.astro":"/publishing-quality-case-study/","src/pages/author/jean-paul-michel.astro":"/author/jean-paul-michel/","src/pages/about.astro":"/about/","src/pages/editorial-policy.astro":"/editorial-policy/","src/pages/contact.astro":"/contact/","src/pages/best-affiliate-programs.astro":"/best-affiliate-programs/","src/pages/digital-finance.astro":"/digital-finance/","src/pages/fr/finance-digitale.astro":"/fr/finance-digitale/"};
   const changed = git(["diff","--name-only",base,head,"--",...Object.keys(resources)]).trim().split("\n");
   for (const path of changed) if (Object.hasOwn(resources,path)) urls.add(site+resources[path]);
 } else {

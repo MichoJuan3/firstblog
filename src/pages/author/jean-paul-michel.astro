@@ -1,0 +1,18 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+const profile='https://techwemate.com/author/jean-paul-michel/';
+const schema={'@context':'https://schema.org','@type':'ProfilePage',mainEntity:{'@type':'Person','@id':profile+'#person',name:'Jean Paul Michel',url:profile,image:'https://techwemate.com/images/jean-paul-michel.jpg',jobTitle:'Founder of TechWeMate',worksFor:{'@type':'Organization',name:'TechWeMate',url:'https://techwemate.com/'} }};
+---
+<BaseLayout title="Jean Paul Michel – Founder of TechWeMate" description="Meet Jean Paul Michel, founder of TechWeMate. Explore his documented publishing work, areas of focus and editorial standards.">
+  <article class="profile">
+    <header class="intro"><img src="/images/jean-paul-michel.jpg" alt="Jean Paul Michel" width="160" height="160" loading="eager" /><div><h1>Jean Paul Michel</h1><p class="role">Founder of TechWeMate</p><p>Jean Paul Michel builds and maintains TechWeMate, an independent educational website focused on practical online business, e-commerce, affiliate marketing and digital products.</p></div></header>
+    <section><h2>Documented work at TechWeMate</h2><ul><li><strong>Website publishing:</strong> TechWeMate uses Astro, GitHub-based validation and Cloudflare Pages. The <a href="/publishing-quality-case-study/">publishing quality case study</a> records actual technical checks, their scope and limitations.</li><li><strong>Business education:</strong> the <a href="/business-calculators/">business calculators</a> explain margins, commissions and break-even using hypothetical examples and published formulas.</li><li><strong>Affiliate transparency:</strong> <a href="/blog/setting-up-an-amazon-affiliate-website/">Amazon affiliate setup</a> and <a href="/blog/automation-tools-earn-while-you-sleep/">automation</a> explain the site's implementation and measurement limitations.</li></ul></section>
+    <section><h2>How the content is written</h2><p>Guides draw on the site's documented implementation, public documentation and worked examples. The site's editorial standard is to identify when an article is research-based instead of a hands-on review. Financial, tax and legal topics are educational; no professional licence or independent product certification is claimed here.</p><p><a href="/editorial-policy/">Read the editorial and correction policy</a> · <a href="/affiliate-disclosure/">Affiliate disclosure</a></p></section>
+    <section><h2>Selected articles</h2><ul><li><a href="/blog/affiliate-marketing-vs-digital-products/">Affiliate marketing vs. digital products</a></li><li><a href="/blog/start-dropshipping-0-inventory/">Dropshipping without bulk inventory</a></li><li><a href="/blog/how-digital-products-support-financial-freedom/">Digital product cash-flow example</a></li></ul></section>
+    <p>Questions, corrections or additional evidence? <a href="/contact/">Contact TechWeMate</a>.</p>
+  </article>
+  <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+</BaseLayout>
+<style>
+  .profile{font-size:1rem;line-height:1.75;color:#26364c}.profile h1{font-size:clamp(2rem,5vw,2.8rem);letter-spacing:-.03em}.profile h2{font-size:1.5rem}.intro{display:flex;align-items:center;gap:1.25rem;margin-bottom:1.5rem}.intro img{width:140px;height:140px;border-radius:50%;object-fit:cover;flex-shrink:0}.role{font-weight:700;color:#315e93;margin:.25rem 0}.profile section{border-top:1px solid #dbe4ef;padding-top:1.25rem;margin:1.5rem 0}.profile li{margin-bottom:.65rem}@media(max-width:520px){.intro{flex-direction:column;align-items:flex-start}}
+</style>

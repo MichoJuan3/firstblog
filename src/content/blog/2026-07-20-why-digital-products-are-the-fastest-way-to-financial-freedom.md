@@ -78,3 +78,7 @@ Score a proposed digital product from 0 (not yet demonstrated) to 2 (demonstrate
 - [7 Proven Online Income Systems to Build a Sustainable Business in 2026](/blog/7-free-online-income-systems/)
 - [Digital Product Revenue: A Monthly Cash-Flow Example](/blog/how-digital-products-support-financial-freedom/)
 - [Step by Step: Creating Your First Digital Product That Sells](/blog/creating-your-first-digital-product/)
+
+### Further evidence for the cost framework
+
+The [SBA's management and bookkeeping guide](https://www.sba.gov/counseling/manage-your-business/) discusses recurring and nonrecurring expenses and cash flow. Use it to structure your own product-cost records; it does not establish how many copies a particular digital product will sell.

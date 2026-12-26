@@ -98,3 +98,7 @@ Keep a fallback: if measurement is unavailable, preserve the article and links r
 Automation tools have transformed how people generate income, making it possible to build businesses that operate with minimal daily involvement. Success requires an initial investment of time and effort to set up quality systems, but the potential benefit is reduced repetitive work. Whether through digital products, affiliate marketing, or AI-assisted content, the opportunity to create automated income streams has never been more accessible — as long as you go in with realistic expectations about the setup work required.
 
 See the [documented publishing quality case study](/publishing-quality-case-study/) for the actual validation workflow and measured technical checks.
+
+### Measurement documentation
+
+Google's [GA4 outbound click tutorial](https://support.google.com/analytics/answer/13566436?hl=en) explains standard outbound-click measurement. TechWeMate's custom event is a separate implementation, and neither measure independently establishes a commission or an order. Google's [outbound-link documentation](https://developers.google.com/search/docs/crawling-indexing/qualify-outbound-links) explains the sponsored relationship attribute.

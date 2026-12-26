@@ -666,3 +666,7 @@ Use the evaluation checklist above to compare your options and choose a global p
 ## Test one payroll cycle without real personal data
 
 Use fictional employee and contractor records to test approvals, currency conversion, payslip delivery, corrections, exports and access permissions. Confirm country-specific deadlines, classification and reporting with the relevant public authority or qualified local adviser. Neither payroll software nor an EOR automatically removes every employer obligation.
+
+### Country-specific primary references
+
+For international context, consult the [ILO Protection of Wages Convention No. 95](https://normlex.ilo.org/dyn/nrmlx_en/f?p=NORMLEXPUB%3A12100%3A0%3A%3ANO%3A%3AP12100_INSTRUMENT_ID%3A312240); applicability and implementation vary by country. For the U.S. only, the [IRS worker-classification guidance](https://www.irs.gov/businesses/small-businesses-self-employed/independent-contractor-self-employed-or-employee) explains why worker status matters for tax responsibilities. For each actual payroll country, confirm classification, wage payments, reporting and deadlines with the relevant government authority and a qualified local adviser. This article is an operational overview, not legal or tax advice.

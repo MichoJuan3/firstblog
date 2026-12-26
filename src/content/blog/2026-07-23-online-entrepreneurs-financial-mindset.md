@@ -58,3 +58,7 @@ An illustrative break-even calculation can help: with $100 fixed costs and $10 c
 ## What the routine cannot tell you
 
 Not every outcome is within the seller's control. Demand, distribution rules, refunds, payment holds, market conditions and the quality of customer service can change. Credentials and practical skills can both be relevant to a business. The aim is not to copy supposed traits of wealthy entrepreneurs: it is to make transparent, evidence-based decisions about a specific business.
+
+### Source for business cash-flow planning
+
+The [SBA's guide to managing business finances](https://www.sba.gov/counseling/manage-your-business/) discusses bookkeeping and the difference between received cash and recognised revenue. The worksheet above is illustrative, not an accounting or investment recommendation.

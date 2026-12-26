@@ -216,3 +216,7 @@ Imagine a five-person service business with three field phones, one office phone
 | Total | 5 | 50 GB |
 
 Ask whether the allowance is shared, what happens after the limit, and whether tethering is available. Check coverage where the field staff actually work. Compare the total recurring charge, equipment commitments and costs of leaving the contract. A quote that cannot meet a required location or service constraint should not win solely because it is cheaper.
+
+### Evidence for coverage comparisons
+
+For U.S. locations, the [FCC's National Broadband Map guide](https://help.bdc.fcc.gov/hc/en-us/articles/10467446103579-How-to-Use-the-FCC-s-National-Broadband-Map) explains that mobile coverage data represent outdoor or moving-vehicle coverage, not indoor service. Outside the U.S., consult the applicable regulator and carriers. A coverage map is a screening tool, not proof of reception in your building; perform a location-specific trial before committing.

@@ -103,3 +103,7 @@ Divide contribution by hours ($3.75 versus $14.50 here), then recalculate with f
 - [How to Use Beacons to Make Money in Digital Marketing](/blog/how-to-use-beacons-to-make-money-in-digital-marketing/)
 
 Try the [affiliate income estimator](/business-calculators/#affiliate) to compare hypothetical traffic, commission and costs.
+
+### Reference for the comparison
+
+The [U.S. Small Business Administration's business planning resources](https://www.sba.gov/counseling/plan-your-business/) explain startup-cost planning and break-even estimates. The [FTC endorsement guidance](https://www.ftc.gov/business-guidance/resources/ftcs-endorsement-guides-what-people-are-asking) explains why material commercial relationships should be disclosed in the U.S. These sources support the method, not the hypothetical earnings in this guide.

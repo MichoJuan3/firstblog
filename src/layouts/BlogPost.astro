@@ -27,6 +27,7 @@ const {
   relatedPosts = [],
   author,
 } = Astro.props;
+const authorUrl = author === "Jean Paul Michel" ? "/author/jean-paul-michel/" : "/about/";
 ---
 
 <html lang="en">
@@ -51,7 +52,7 @@ const {
     mainEntityOfPage: new URL(Astro.url.pathname.replace(/\/+$/, "") + "/", Astro.site).href,
     datePublished: new Date(pubDate).toISOString(),
     dateModified: new Date(updatedDate ?? pubDate).toISOString(),
-    ...(author ? { author: { "@type": author === "TechWeMate" ? "Organization" : "Person", name: author, url: "https://techwemate.com/about/" } } : {}),
+    ...(author ? { author: { "@type": author === "TechWeMate" ? "Organization" : "Person", name: author, url: new URL(authorUrl, Astro.site).href } } : {}),
     inLanguage: "en",
     ...(coverImage?.src?.src
       ? { image: new URL(coverImage.src.src, Astro.site).href }
@@ -214,7 +215,7 @@ main {
       </div>
 
       <h1>{title}</h1>
-      <p class="byline">By <a href="/about/">{author}</a></p>
+      <p class="byline">By <a href={authorUrl}>{author}</a></p>
       <hr />
     </div>
 

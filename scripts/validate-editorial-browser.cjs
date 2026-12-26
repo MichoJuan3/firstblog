@@ -7,7 +7,7 @@ const api = 'https://techwemate-dynamic-ads.gravitidone.workers.dev';
 const fixture = 'https://affiliate-test.invalid';
 const root = path.resolve('dist');
 const cases = ['/blog/make-money-creating-content/', '/blog/best-platforms-sell-digital-products/', '/blog/setting-up-an-amazon-affiliate-website/'];
-const trust = ['/editorial-policy/', '/affiliate-disclosure/', '/privacy-policy/', '/terms/', '/about/', '/contact/'];
+const trust = ['/editorial-policy/', '/affiliate-disclosure/', '/privacy-policy/', '/terms/', '/about/', '/contact/', '/author/jean-paul-michel/'];
 const banner = (source, width, height) => ({id:source+'-'+width+'-'+height, advertiserId:source, advertiser:'TEST Partner', source, title:'TEST '+source, image:fixture+'/image', url:fixture+'/click/'+source, width,height,mobileReady:true,impressionUrl:fixture+'/impression'});
 const banners = source => [banner(source,300,250),banner(source,320,100),banner(source,728,90)];
 const replies = {ads:{products:[{id:'test-ali',title:'TEST AliExpress',image:fixture+'/image',price:'10',originalPrice:'12',discount:'16%',url:fixture+'/click/aliexpress',currency:'USD'}]},rakuten:{banners:banners('rakuten')},impact:{banners:banners('impact')},cj:{banners:banners('cj')}};

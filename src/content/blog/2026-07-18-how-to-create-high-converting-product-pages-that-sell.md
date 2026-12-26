@@ -121,3 +121,7 @@ Ask three people unfamiliar with the product to answer without guidance:
 - Where would someone ask for help or review refund terms?
 
 Record the answers and correct any ambiguity. Then check the checkout destination, mobile layout and download instructions. The example demonstrates clarity, not a measured conversion lift. Only report a conversion change when the measurement method, traffic and time period are documented.
+
+### Usability evidence
+
+[Baymard's product-description usability research](https://baymard.com/research-articles/product-descriptions) discusses how missing product details can leave shoppers uncertain and create incorrect assumptions. Use that research to design your clarity test; it does not predict your own conversion rate.

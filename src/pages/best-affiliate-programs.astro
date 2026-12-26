@@ -10,30 +10,45 @@ const programs = [
     category: 'Fonts & Creative Assets',
     description: 'Explore professional fonts, templates, and creative resources for websites, branding, and digital projects.',
     url: 'https://1.envato.market/c/7615596/431866/4662',
+    source: 'https://help.elements.envato.com/hc/en-us/articles/11880595894297-Envato-Affiliate-Program',
+    fit: 'Creative-resource guides',
+    check: 'Confirm which Envato product and qualifying referral the program covers.',
   },
   {
     name: 'EPROLO',
     category: 'Dropshipping & E-commerce',
     description: 'Discover a dropshipping platform for sourcing products, managing orders, and growing an online store.',
     url: 'https://eprolo.com/app/affiliate/3539489',
+    source: 'https://eprolo.com/affiliate-and-commission-guide',
+    fit: 'Dropshipping education',
+    check: 'Check eligible orders, attribution and payment terms.',
   },
   {
     name: 'Printify',
     category: 'Print on Demand',
     description: 'Promote a platform that helps entrepreneurs create and sell custom products without holding inventory.',
     url: 'https://try.printify.com/vye1nsw7k1w4',
+    source: 'https://printify.com/affiliate/',
+    fit: 'Print-on-demand tutorials',
+    check: 'Compare eligible merchant activity and payout conditions.',
   },
   {
     name: 'Upwork',
     category: 'Freelance Marketplace',
     description: 'Help businesses discover freelance professionals for projects and ongoing work.',
     url: 'https://www.upwork.com/',
+    source: 'https://www.upwork.com/affiliates/',
+    fit: 'Freelancing and hiring guides',
+    check: 'The main link is the platform homepage; verify application and eligibility separately.',
   },
   {
     name: 'Deel',
     category: 'Global HR & Payroll',
     description: 'Explore tools for international hiring, contractor management, and global workforce operations.',
     url: 'https://www.deel.com/',
+    source: 'https://www.deel.com/en-gb/partner/affiliates/',
+    fit: 'Global HR education',
+    check: 'The main link is the platform homepage; verify referral qualification and regional restrictions.',
   },
 ];
 
@@ -42,17 +57,16 @@ const programs = [
 <html lang="en">
   <head>
     <BaseHead
-      title="Best Affiliate Programs | TechWeMate"
+      title="Affiliate Programs: Compare Fit and Terms | TechWeMate"
       description="Explore affiliate programs and digital platforms for content creators, marketers, and online entrepreneurs."
     />
   </head>
   <body>
     <Header />
     <main class="affiliate-page">
-      <h1>Best Affiliate Programs to Explore</h1>
+      <h1>Affiliate programs: compare fit and terms</h1>
       <p class="intro">
-        Discover platforms and affiliate opportunities for creators,
-        marketers, freelancers, and online entrepreneurs.
+        A research-based directory of five programs, not a performance ranking. The providers serve different audiences and are not directly comparable on commission alone.
       </p>
 
       <div class="disclosure">
@@ -66,13 +80,17 @@ const programs = [
             <span class="category">{program.category}</span>
             <h2>{program.name}</h2>
             <p>{program.description}</p>
+            <p><strong>Audience:</strong> {program.fit}</p>
+            <p><strong>Check before applying:</strong> {program.check}</p>
             <a href={program.url} target="_blank" rel="noopener noreferrer sponsored">
-              Explore Program &rarr;
+              Explore platform &rarr;
             </a>
+            <p><a href={program.source} rel="noopener noreferrer">Official program documentation</a></p>
           </article>
         ))}
       </div>
 
+      <section><h2>How to compare programs</h2><p>Check the official documentation (reviewed December 26, 2026), the product's relevance to your readers, qualifying events, refund treatment, attribution windows, country eligibility and payout method. We do not publish a universal commission ranking or claim to have tested all five programs. Actual terms may change; the original platform links are preserved and reference links are provided separately.</p><p><a href="/business-calculators/#affiliate">Estimate commission with hypothetical figures</a> · <a href="/editorial-policy/">Editorial policy</a></p></section>
       <p class="note">
         Program eligibility, commissions, and availability may change.
         Always review the official terms before applying.

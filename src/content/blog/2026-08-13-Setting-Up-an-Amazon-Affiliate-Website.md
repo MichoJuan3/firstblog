@@ -5,6 +5,7 @@ slug: "setting-up-an-amazon-affiliate-website"
 description: "Build an Amazon affiliate website with useful content, clear disclosure, link validation and responsible measurement."
 pubDate: 2026-08-13
 updatedDate: 2026-12-26
+author: "Jean Paul Michel"
 draft: false
 tags:
   - affiliate marketing
@@ -99,3 +100,7 @@ Once your website is live and you've published a handful of quality articles, yo
 *This post contains affiliate links. We may earn a commission at no extra cost to you if you make a purchase through them.*
 
 Try the [affiliate income estimator](/business-calculators/#affiliate) and reproduce the checks in the [publishing quality case study](/publishing-quality-case-study/).
+
+### Program-specific disclosure reference
+
+Amazon's [Associates Central disclosure guidance](https://affiliate-program.amazon.com/help/node/topic/GPXFHVYZMTGPUMPE) explains identification of Amazon Associates and noticeable disclosures near affiliate recommendations. Read the applicable program terms; the site's link helper and click tracking cannot establish program approval or a confirmed order.

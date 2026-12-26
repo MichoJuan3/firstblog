@@ -107,3 +107,7 @@ Illustrative order timeline (not a real transaction):
 The supplier is a fulfilment partner; the store remains the customer's point of contact. If tracking stalls, investigate with the supplier and communicate an honest update. Keep the order record until the issue is resolved. This workflow is different from the initial store setup; see the linked launch guide for supplier selection.
 
 Use the [ecommerce order-margin calculator](/business-calculators/#ecommerce) to estimate contribution and break-even, while tracking cash timing separately.
+
+### Verify responsibilities before launch
+
+The [Shopify dropshipping compliance guide](https://help.shopify.com/en/manual/compliance/legal/dropshipping) discusses delivery information, supplier samples and customer-facing responsibilities. It is a starting point for platform-specific planning, not a legal determination for your business.

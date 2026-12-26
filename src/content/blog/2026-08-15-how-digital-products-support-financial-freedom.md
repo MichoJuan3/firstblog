@@ -59,3 +59,7 @@ Digital delivery can reduce certain costs, but sustainable income depends on dem
 - [Digital Products vs Physical Products](/blog/digital-vs-physical-products/)
 
 Recalculate the example with the [digital product break-even calculator](/business-calculators/#digital).
+
+### Source for interpreting the worksheet
+
+The [SBA guide to managing business finances](https://www.sba.gov/counseling/manage-your-business/) explains cash-flow and the distinction between receipt dates and sale dates. The numbers here are fictional and exclude taxes; reconcile actual payouts and expenses separately.

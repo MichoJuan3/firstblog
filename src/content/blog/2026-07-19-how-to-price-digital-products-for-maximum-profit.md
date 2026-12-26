@@ -93,3 +93,7 @@ Before publishing, record your product, target audience, expected sales, fixed c
 - [Step by Step: Creating Your First Digital Product That Sells](/blog/creating-your-first-digital-product/)
 
 Try the [digital product break-even calculator](/business-calculators/#digital) to compare prices and operating costs.
+
+### Reference for the break-even formula
+
+The [SBA break-even guide](https://legacy.sba.gov/business-guide/plan-your-business/calculate-your-startup-costs/break-even-point) describes the relationship between fixed costs and per-unit contribution. Treat the figures in this article and calculator as planning assumptions, then replace them with actual platform statements.

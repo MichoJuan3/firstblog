@@ -3,7 +3,7 @@ title: "Free vs Paid Learning: What Actually Gets Results"
 slug: "free-vs-paid-learning"
 description: "Free vs paid learning: what the research actually shows about which type of online course gets you real results."
 pubDate: 2026-07-15
-updatedDate: 2026-12-23
+updatedDate: 2026-12-26
 author: "Jean Paul Michel"
 tags:
   - "Online Learning"
@@ -120,3 +120,7 @@ Because the most expensive learning investment isn't the one you pay for it's th
 ## Compare a course against a real task
 
 Select a job description or client brief. List three demonstrable skills, try a free introductory lesson and build one small project. Pay only when a specific gap remains and independently check the refund policy and credential.
+
+### Example of an official learning resource
+
+[Google Skillshop](https://skillshop.withgoogle.com/) provides product-specific online training. Compare the tasks you need to perform with the course objectives, and assess learning through a practical exercise rather than relying only on the existence of a credential.

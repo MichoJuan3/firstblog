@@ -76,3 +76,7 @@ Create a small checklist with one sample customer task. Verify file access, acce
 
 - [7 Proven Online Income Systems to Build a Sustainable Business in 2026](/blog/7-free-online-income-systems/)
 - [Why Digital Products Are the Fastest Way to Financial Freedom](/blog/digital-products-financial-freedom/)
+
+### Verify delivery setup with the platform
+
+For instance, [Payhip's digital-product setup guide](https://help.payhip.com/article/59-adding-a-digital-product) explains how to upload files and set product visibility and pricing. Confirm the actual download and customer experience for your chosen platform. This reference is documentation, not a claim that every seller will receive the same results.

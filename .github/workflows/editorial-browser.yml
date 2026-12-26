@@ -1,7 +1,7 @@
 name: Editorial browser validation
 on:
   push:
-    branches: ['fix/editorial-adsense-audit', 'fix/adsense-final-readiness', 'fix/analytics-tracking-audit']
+    branches: ['fix/editorial-adsense-audit', 'fix/adsense-final-readiness', 'fix/analytics-tracking-audit', 'fix/seo-content-opportunities']
   workflow_dispatch:
 permissions:
   contents: read

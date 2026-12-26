@@ -15,12 +15,14 @@ assert.equal(qualifyAffiliateHtml(qualified), qualified, 'Qualification must be 
 assert(qualifyAffiliateHtml('<a href="https://www.amazon.com/?tag=example-20&amp;x=1">Amazon</a>').includes('href="https://www.amazon.com/?tag=example-20&amp;x=1" rel="sponsored nofollow"'));
 
 const read = (p) => readFileSync(p, 'utf8');
+// Match actual slot markup rather than the shared analytics selector in script text.
+const hasAdSlot = html => /<[a-z][\w:-]*\b[^>]*\sdata-twm-ads(?:\s|=|>)/i.test(html);
 assert(existsSync('dist/editorial-policy/index.html'), 'Missing editorial policy');
 const footer = read('dist/editorial-policy/index.html');
-assert(!footer.includes('data-twm-ads'), 'Editorial policy has dynamic ads');
+assert(!hasAdSlot(footer), 'Editorial policy has dynamic ads');
 for (const p of ['about','contact','affiliate-disclosure','privacy-policy','terms']) {
   const html = read('dist/'+p+'/index.html');
-  assert(!html.includes('data-twm-ads'), 'Trust page has dynamic ads: '+p);
+  assert(!hasAdSlot(html), 'Trust page has dynamic ads: '+p);
 }
 for (const p of ['digital-finance','fr/finance-digitale']) {
   const html = read('dist/'+p+'/index.html');
@@ -41,7 +43,7 @@ function walk(dir) {
       const html = read(file);
       assert(/class="byline"/.test(html), 'Missing byline: '+file);
       assert(html.includes('/editorial-policy/'), 'Missing editorial policy link: '+file);
-      assert(/data-twm-ads/.test(html), 'Missing affiliate advertising placements: '+file);
+      assert(hasAdSlot(html), 'Missing affiliate advertising placements: '+file);
       articles++;
       for (const m of html.matchAll(/<a\b[^>]*>/gi)) {
         const tag = m[0];

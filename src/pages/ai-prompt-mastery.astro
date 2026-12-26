@@ -1,4 +1,5 @@
 ﻿---
+import GoogleTracking from '../components/GoogleTracking.astro';
 import CookieConsent from '../components/CookieConsent.astro';
 const ORDER_FORM_URL = "https://website.beacons.ai/techwemate";
 
@@ -22,7 +23,8 @@ const audiences = [
 <!doctype html>
 <html lang="en">
   <head>
-<script is:inline>(function(){try{if(localStorage.getItem("techwemate-consent")!=="accepted")return;}catch(e){return;}function load(url,zone){const s=document.createElement("script");s.async=true;s.src=url;if(zone)s.dataset.zone=zone;document.head.appendChild(s);}window.dataLayer=window.dataLayer||[];window.dataLayer.push({"gtm.start":Date.now(),event:"gtm.js"});load("https://www.googletagmanager.com/gtm.js?id=GTM-TWPHVPLG");load("https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1006823992160276");load("https://n6wxm.com/vignette.min.js","11669033");load("https://nap5k.com/tag.min.js","11676453");})();</script>
+<GoogleTracking />
+<script is:inline>(function(){try{if(localStorage.getItem("techwemate-consent")!=="accepted")return;}catch(e){return;}function load(url,zone){const s=document.createElement("script");s.async=true;s.src=url;if(zone)s.dataset.zone=zone;document.head.appendChild(s);}load("https://n6wxm.com/vignette.min.js","11669033");load("https://nap5k.com/tag.min.js","11676453");})();</script>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 

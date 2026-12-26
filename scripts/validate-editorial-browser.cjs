@@ -37,25 +37,83 @@ function auditCoverFiles() {
   console.log('COVER_FILES_OK '+count+' articles (file existence and nonempty alt, not copyright clearance)');
 }
 async function auditConsent(browser){
-  // No real third-party requests: all external resources are aborted, including Google and affiliates.
-  for(const pathname of ['/','/blog/','/best-affiliate-programs/']){
+  // Serve the built site under simulated origins; no real third-party network traffic.
+  const production='https://techwemate.com';
+  const cases=[
+    ...['/','/blog/','/best-affiliate-programs/','/ai-prompt-mastery/'].map(pathname=>({origin:production,pathname})),
+    {origin:'https://www.techwemate.com',pathname:'/'},
+    {origin:base,pathname:'/'},
+    {origin:'https://preview.firstblog-5gp.pages.dev',pathname:'/'},
+    {origin:'https://techwemate.com.example.invalid',pathname:'/'},
+    {origin:base,pathname:'/ai-prompt-mastery/'}
+  ];
+  for(const {origin,pathname} of cases){
+    const live=origin===production||origin==='https://www.techwemate.com';
+    const expectedImpact=pathname!=='/ai-prompt-mastery/';
     const ctx=await browser.newContext({serviceWorkers:'block'});
-    await ctx.route('**/*',route=>new URL(route.request().url()).origin===base?route.continue():route.abort());
+    await ctx.route('**/*',async route=>{
+      const u=new URL(route.request().url());
+      if(u.origin!==origin) return route.abort();
+      if(origin===base) return route.continue();
+      const response=await route.fetch({url:base+u.pathname+u.search});
+      return route.fulfill({response});
+    });
     const page=await ctx.newPage();
-    const tags=()=>page.evaluate(()=>({google:[...document.scripts].some(s=>s.src.includes('googletagmanager.com')),impact:[...document.scripts].some(s=>s.src.includes('utt.impactcdn.com')),adsense:[...document.scripts].some(s=>s.src.includes('pagead2.googlesyndication.com'))}));
+    const tags=()=>page.evaluate(()=>({
+      ga:[...document.scripts].filter(s=>s.src.includes('googletagmanager.com/gtag/js')).length,
+      gtm:[...document.scripts].filter(s=>s.src.includes('googletagmanager.com/gtm.js')).length,
+      impact:[...document.scripts].some(s=>s.src.includes('utt.impactcdn.com')),
+      adsense:[...document.scripts].some(s=>s.src.includes('pagead2.googlesyndication.com'))
+    }));
+    const none={ga:0,gtm:0,impact:false,adsense:false};
+    const events=()=>page.evaluate(()=>(window.dataLayer||[]).filter(e=>e[0]==='event'&&e[1]==='affiliate_click').map(e=>e[2]));
+    async function clicks(){
+      await page.evaluate(()=>{
+        const fixtures=document.createElement('div');
+        fixtures.style.cssText='position:fixed;top:80px;left:10px;z-index:10001;background:white;padding:8px';
+        document.body.appendChild(fixtures);
+        for(const [id,href,rel,dynamic] of [
+          ['sponsored','https://affiliate-test.invalid/click?tag=private-example','sponsored nofollow',false],
+          ['dynamic','https://affiliate-test.invalid/banner?secret=fixture','sponsored',true],
+          ['organic','https://example.invalid/','noopener',false],
+          ['internal',location.origin+'/blog/','sponsored',false]
+        ]){
+          const parent=document.createElement('div');
+          if(dynamic) parent.setAttribute('data-twm-ads','');
+          const a=document.createElement('a');
+          a.id='analytics-'+id; a.href=href; a.rel=rel; a.textContent='Test link '+id;
+          a.addEventListener('click',e=>e.preventDefault());
+          a.addEventListener('auxclick',e=>e.preventDefault());
+          parent.appendChild(a); fixtures.appendChild(parent);
+        }
+      });
+      await page.locator('#analytics-sponsored').click();
+      await page.locator('#analytics-dynamic').click({button:'middle'});
+      await page.locator('#analytics-organic').click();
+      await page.locator('#analytics-internal').click();
+      await page.locator('#analytics-sponsored').evaluate(a=>a.click()); // programmatic: ignored
+    }
     try{
-      await page.goto(base+pathname);
+      await page.goto(origin+pathname);
       assert(await page.locator('#cookie-banner').isVisible(),'Missing initial choice: '+pathname);
-      assert.deepEqual(await tags(),{google:false,impact:false,adsense:false});
-      await page.locator('#cookie-accept').click();
-      await page.waitForFunction(()=>localStorage.getItem('techwemate-consent')==='accepted'&&document.getElementById('cookie-banner').hidden && [...document.scripts].some(s=>s.src.includes('googletagmanager.com'))&&[...document.scripts].some(s=>s.src.includes('utt.impactcdn.com')));
-      assert.deepEqual(await tags(),{google:true,impact:true,adsense:false},'AdSense must remain paused');
+      assert.deepEqual(await tags(),none);
+      await clicks();
+      assert.deepEqual(await events(),[],'No tracking before consent');
+      await Promise.all([page.waitForEvent('load'),page.locator('#cookie-accept').click()]);
+      assert.equal(await page.evaluate(()=>localStorage.getItem('techwemate-consent')),'accepted');
+      assert.deepEqual(await tags(),{ga:live?1:0,gtm:live?1:0,impact:expectedImpact,adsense:false},origin+pathname);
+      await clicks();
+      assert.deepEqual(await events(),live?[
+        {send_to:'G-E4XG19JJN5',affiliate_domain:'affiliate-test.invalid',affiliate_placement:'content'},
+        {send_to:'G-E4XG19JJN5',affiliate_domain:'affiliate-test.invalid',affiliate_placement:'dynamic_ad'}
+      ]:[], 'Affiliate events must be consented, production-only, minimal and single per action');
       await page.locator('#cookie-settings').click();
       assert(await page.locator('#cookie-banner').isVisible(),'Cannot reopen consent preferences');
-      await page.locator('#cookie-reject').click();
-      await page.waitForFunction(()=>localStorage.getItem('techwemate-consent')==='rejected'&&document.getElementById('cookie-banner').hidden && ![...document.scripts].some(s=>s.src.includes('googletagmanager.com')||s.src.includes('utt.impactcdn.com')));
-      assert.deepEqual(await tags(),{google:false,impact:false,adsense:false});
-      console.log('CONSENT_READINESS_OK '+pathname);
+      await Promise.all([page.waitForEvent('load'),page.locator('#cookie-reject').click()]);
+      assert.deepEqual(await tags(),none);
+      await clicks();
+      assert.deepEqual(await events(),[],'No tracking after rejection');
+      console.log('ANALYTICS_CONSENT_OK '+origin+pathname);
     }finally{await ctx.close();}
   }
 }

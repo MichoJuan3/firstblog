@@ -15,6 +15,9 @@ const legalPage = ["/privacy-policy", "/terms", "/affiliate-disclosure", "/edito
 // pending a verified Google-certified CMP integration and account readiness.
 const adsenseServingEnabled = false;
 const pathname = Astro.url.pathname;
+const privacyPage = pathname.replace(/\/$/, '') === '/privacy-policy';
+// Explicit opt-in build only. Never enable on production before account-side checks.
+const googleCmpTest = import.meta.env.PUBLIC_TWM_GOOGLE_CMP_TEST === 'true';
 const notFound = Astro.response.status === 404 || /^\/404(?:\.html|\/)?$/.test(pathname);
 const canonicalPath = pathname === '/' || /\.[^/]+$/.test(pathname) ? pathname : pathname.replace(/\/+$/, '') + '/';
 const canonicalURL = new URL(canonicalPath, Astro.site);
@@ -25,7 +28,7 @@ const { title, description, image = '/blog-placeholder-1.jpg', type = 'website' 
 <meta charset="utf-8" />
 
 <!-- Payhip -->
-<script type="text/javascript" src="https://payhip.com/payhip.js" defer></script>
+{!privacyPage && !googleCmpTest && <script type="text/javascript" src="https://payhip.com/payhip.js" defer></script>}
 
 <Font cssVariable="--font-atkinson" preload />
 
@@ -78,6 +81,7 @@ const { title, description, image = '/blog-placeholder-1.jpg', type = 'website' 
 
 <!-- Optional Google tracking: load only after consent -->
 <meta name="google-adsense-account" content="ca-pub-1006823992160276" />
+{!privacyPage && !googleCmpTest && <>
 <script is:inline define:vars={{ legalPage, adsenseServingEnabled }}>
 (function () {
   window.dataLayer = window.dataLayer || [];
@@ -123,6 +127,22 @@ const { title, description, image = '/blog-placeholder-1.jpg', type = 'website' 
 })();
 </script>
 <ImpactPublisherTag />
+</>}
+
+{/* Google loads its published CMP through the standard AdSense tag. No ad units,
+    legacy consent banner, GA4, GTM, Payhip or Impact publisher script in test mode. */}
+{googleCmpTest && !legalPage && <>
+  <script is:inline>
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { window.dataLayer.push(arguments); };
+    window.gtag('consent', 'default', {
+      analytics_storage: 'denied', ad_storage: 'denied',
+      ad_user_data: 'denied', ad_personalization: 'denied',
+      functionality_storage: 'granted', security_storage: 'granted'
+    });
+  </script>
+  <script is:inline async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1006823992160276" crossorigin="anonymous" data-twm-cmp-test></script>
+</>}
 
 
 

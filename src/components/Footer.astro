@@ -3,6 +3,8 @@ import DynamicAds from "./DynamicAds.astro";
 import CookieConsent from "./CookieConsent.astro";
 
 const today = new Date();
+const privacyPage = Astro.url.pathname.replace(/\/$/, '') === '/privacy-policy';
+const googleCmpTest = import.meta.env.PUBLIC_TWM_GOOGLE_CMP_TEST === 'true';
 const legalPage = ["/privacy-policy", "/terms", "/affiliate-disclosure", "/editorial-policy", "/about", "/contact", "/404", "/404.html"].includes(Astro.url.pathname.replace(/\/$/, ""));
 ---
 
@@ -21,7 +23,7 @@ const legalPage = ["/privacy-policy", "/terms", "/affiliate-disclosure", "/edito
 		<a href="https://www.contenprodigital.com/techwemate-links" target="_blank" rel="noopener">My Tools & Resources</a>
 	</div>
 </footer>
-<CookieConsent />
+{!privacyPage && !googleCmpTest && <CookieConsent />}
 <style>
 	footer {
 		padding: 2em 1em 6em 1em;

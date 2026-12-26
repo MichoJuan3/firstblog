@@ -25,7 +25,8 @@ for (const [path, name] of pages) {
     assert.equal(attr(first, 'loading'), 'lazy');
   }
   const payhip = tags(html, 'script').find(tag => attr(tag, 'src') === 'https://payhip.com/payhip.js');
-  assert(payhip && hasAttr(payhip, 'defer'), 'Payhip script not deferred: ' + name);
+  if(process.env.PUBLIC_TWM_GOOGLE_CMP_TEST === 'true') assert(!payhip, 'Payhip script in CMP-only test: '+name);
+  else assert(payhip && hasAttr(payhip, 'defer'), 'Payhip script not deferred: ' + name);
   const ads = images.filter(tag => hasAttr(tag, 'data-ad-image'));
   assert(ads.length > 0, 'Missing dynamic ad slots: ' + name);
   assert(ads.every(tag => attr(tag, 'fetchpriority') === 'low' && attr(tag, 'loading') === 'lazy'), 'Ad image competes with main content: ' + name);

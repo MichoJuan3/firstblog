@@ -8,7 +8,7 @@ const paths = new Set(urls.map(u => normalize(new URL(u).pathname)));
 for (const u of urls) {
   const parsed = new URL(u);
   assert.equal(parsed.origin, base);
-  assert(!/^\/404(?:\.html|\/)?$/.test(parsed.pathname), '404 in sitemap');
+  assert(!/^\/(?:404(?:\.html)?|thank-you)\/?$/.test(parsed.pathname), 'Non-indexable page in sitemap: '+parsed.pathname);
 }
 for (const line of readFileSync('public/_redirects','utf8').split(/\r?\n/)) {
   if (!line.trim() || line.startsWith('#')) continue;
@@ -44,6 +44,9 @@ for (const path of paths) {
   assert(file, 'Missing HTML for sitemap path: ' + path);
   const html = readFileSync(file, 'utf8');
   const head = html.match(/<head\b[^>]*>([\s\S]*?)<\/head>/i)?.[1] || '';
+  const canon = links(head).filter(tag => attr(tag, 'rel') === 'canonical').map(tag => attr(tag, 'href'));
+  assert.deepEqual(canon, [base + (path === '/' ? '/' : path + '/')], 'Noncanonical sitemap page: ' + path);
+  assert(!/<meta\b[^>]*\bname=["']robots["'][^>]*\bcontent=["'][^"']*\bnoindex\b/i.test(head), 'Noindex sitemap page: '+path);
   const alternates = links(head).filter(tag => attr(tag, 'hreflang') !== undefined);
   const lang = languageByPath.get(path);
   assert.equal(links(html).filter(tag => attr(tag, 'hreflang') !== undefined).length, alternates.length, 'hreflang outside head: ' + path);

@@ -8,6 +8,7 @@ import Header from '../components/Header.astro';
 import { Image } from 'astro:assets';
 import ShareButtons from '../components/ShareButtons.astro';
 import AuthorBio from '../components/AuthorBio.astro';
+import CuelinksLinks from '../components/CuelinksLinks.astro';
 import DynamicAds from '../components/DynamicAds.astro';
 
 type Props = CollectionEntry<'blog'>['data'] & {
@@ -228,6 +229,12 @@ main {
 
     <slot />
 
+{
+  Astro.url.pathname.replace(/\/$/, "") ===
+  "/blog/high-converting-product-pages" &&
+  <CuelinksLinks campaignIds={[14078]} />
+}
+
     {relatedPosts.length > 0 && (
       <section class="related-articles" aria-labelledby="related-title">
         <h2 id="related-title">Related Articles</h2>
@@ -258,3 +265,13 @@ main {
 
 </body>
 </html>
+
+<style is:global>
+  @media (max-width: 768px) {
+    .prose table {
+      display: block;
+      max-width: 100%;
+      overflow-x: auto;
+    }
+  }
+</style>

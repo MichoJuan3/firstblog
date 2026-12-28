@@ -1,0 +1,132 @@
+---
+interface Props {
+  campaignIds: number[];
+}
+
+const { campaignIds } = Astro.props;
+---
+
+<section
+  class="cuelinks-editorial"
+  data-campaigns={JSON.stringify(campaignIds)}
+  hidden
+>
+  <h3>Recommended resources</h3>
+  <ul class="cuelinks-list"></ul>
+  <small>
+    We may earn a commission through qualifying purchases
+    at no additional cost to you.
+  </small>
+</section>
+
+<script>
+  const API_BASE = import.meta.env.DEV
+    ? "http://127.0.0.1:8790"
+    : "https://techwemate-dynamic-ads.gravitidone.workers.dev";
+
+  async function loadCuelinks() {
+    const sections = document.querySelectorAll<HTMLElement>(
+      ".cuelinks-editorial"
+    );
+
+    if (!sections.length) return;
+
+    try {
+      const response = await fetch(
+        `${API_BASE}/api/cuelinks/editorial`,
+        {
+          credentials: "omit",
+          cache: "no-store",
+          signal: AbortSignal.timeout(10000)
+        }
+      );
+
+      if (!response.ok) return;
+
+      const data = await response.json();
+
+      if (!Array.isArray(data.campaigns)) return;
+
+      for (const section of sections) {
+        const ids: number[] = JSON.parse(
+          section.dataset.campaigns || "[]"
+        );
+
+        const list = section.querySelector(".cuelinks-list");
+
+        if (!list) continue;
+
+        list.replaceChildren();
+        section.hidden = true;
+
+        for (const campaign of data.campaigns) {
+          if (
+            !ids.includes(campaign.id) ||
+            campaign.source !== "Cuelinks" ||
+            typeof campaign.title !== "string" ||
+            typeof campaign.url !== "string"
+          ) continue;
+
+          let url: URL;
+
+          try {
+            url = new URL(campaign.url);
+          } catch {
+            continue;
+          }
+
+          if (url.protocol !== "https:") continue;
+
+          const item = document.createElement("li");
+          const link = document.createElement("a");
+
+          link.href = url.href;
+          link.textContent = campaign.title;
+          link.target = "_blank";
+          link.rel = "sponsored nofollow noopener noreferrer";
+
+          item.appendChild(link);
+          list.appendChild(item);
+        }
+
+        section.hidden = list.children.length === 0;
+      }
+    } catch {
+      // Affiliate availability must not interrupt reading.
+    }
+  }
+
+  loadCuelinks();
+</script>
+
+<style>
+  .cuelinks-editorial {
+    margin: 2rem 0;
+    padding: 1.25rem;
+    border: 1px solid #dbe4ef;
+    border-radius: 10px;
+  }
+
+  .cuelinks-editorial[hidden] {
+    display: none;
+  }
+
+  h3 {
+    margin-top: 0;
+    font-size: 1.15rem;
+  }
+
+  .cuelinks-list {
+    padding-left: 1.25rem;
+  }
+
+  .cuelinks-list :global(a) {
+    color: #2563eb;
+    font-weight: 600;
+  }
+
+  small {
+    font-size: 0.8rem;
+    opacity: 0.8;
+  }
+</style>

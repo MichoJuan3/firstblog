@@ -1,9 +1,9 @@
 ---
-title: "Gumroad vs Etsy vs Payhip: Best Platform for Selling PDFs?"
+title: "Gumroad vs Etsy vs Payhip: Fees & Digital Downloads"
 slug: best-platforms-sell-digital-products
-description: "A comprehensive comparison of Gumroad, Etsy, and Payhip to help you choose the best platform for selling your PDFs and digital products in 2026."
+description: "Compare Gumroad, Etsy and Payhip fees for digital downloads with a worked payout example, platform choices and a seller launch checklist."
 pubDate: 2026-07-15
-updatedDate: 2026-12-23
+updatedDate: 2026-12-26
 author: Jean Paul Michel
 tags:
   - Digital Products
@@ -19,17 +19,19 @@ coverImage:
 
 Selling a PDF involves a storefront, delivery, payment costs and customer acquisition. This comparison uses public provider documentation, not a head-to-head product test. Fees and eligibility can change.
 
+**Quick answer:** Gumroad and Payhip suit direct storefronts when you already have a way to reach buyers; Etsy is worth evaluating if marketplace discovery is central to your plan. For an existing WordPress site, a self-managed download store is another route. Confirm that the service can pay you in your country before committing.
+
 ## Compare the platforms
 
 | Criterion | Gumroad | Payhip | Etsy |
 | --- | --- | --- | --- |
 | Sales model | Direct storefront and Discover | Direct storefront and eligible marketplace listings | Marketplace |
-| Published platform charges | 10% + $0.50 for direct sales; 30% Discover | Free: 5%; Plus: $29/month + 2%; Pro: $99/month + 0% | $0.20 listing and 6.5% transaction; additional payment and other fees |
-| Payment costs | Check current pricing/checkout terms | Processor fees are additional | Payment processing varies by country |
+| Published platform charges | Standard direct: 10% + $0.50; Discover: 30% | Free: 5%; Plus: $29/month + 2%; Pro: $99/month + 0% | $0.20 listing and 6.5% transaction; additional payment and other fees |
+| Payment costs | Additional processing fees on direct sales; Discover fee includes processing | Processor fees are additional | Payment processing varies by country |
 | Indirect tax handling | Merchant of record for sales tax | Check supported tax collection and remittance | Check marketplace tax rules by location |
 | Customer discovery | Discover, plus your own promotion | Marketplace subject to eligibility and product review | Marketplace search with competition |
 
-Primary documentation: [Gumroad pricing](https://gumroad.com/pricing), [Payhip pricing](https://payhip.com/pricing), [Payhip marketplace](https://help.payhip.com/article/307-marketplace), and [Etsy fee policy](https://www.etsy.com/legal/fees/). Indirect tax collection does not remove your own business or income-tax obligations.
+Primary documentation: [Gumroad pricing](https://gumroad.com/pricing), [Gumroad fee details](https://gumroad.com/help/article/66-gumroads-fees), [Payhip pricing](https://payhip.com/pricing), [Payhip marketplace](https://help.payhip.com/article/307-marketplace), and [Etsy fee policy](https://www.etsy.com/legal/fees/). Indirect tax collection does not remove your own business or income-tax obligations.
 
 ## Gumroad
 
@@ -47,11 +49,12 @@ A marketplace may provide discovery, not guaranteed traffic. Include listing and
 
 ## Worked example: 100 sales at $20
 
-This is a hypothetical same-month comparison, before advertising, income tax, refunds and other overhead. For Payhip and Etsy only, assume an illustrative payment processing charge of 3% + $0.30 per sale; verify actual local rates. Gumroad row uses its published direct-sale fee, without assuming unverified additional charges.
+This is a hypothetical same-month comparison, before advertising, income tax, refunds and other overhead. For Payhip and Etsy, assume an illustrative payment processing charge of 3% + $0.30 per sale; verify actual local rates. The Gumroad direct-card scenario includes its published standard platform charge and additional card processing of 2.9% + $0.30. Different payment methods, account-specific rates or volume discounts can change the result.
 
 | Platform | Estimated listed costs | Amount remaining |
 | --- | ---: | ---: |
-| Gumroad direct | $250 | $1,750 |
+| Gumroad direct (card) | $338 | $1,662 |
+| Gumroad Discover | $600 | $1,400 |
 | Payhip Free | $190 | $1,810 |
 | Payhip Plus | $159 | $1,841 |
 | Payhip Pro | $189 | $1,811 |
@@ -67,9 +70,15 @@ The figures use $2,000 of gross sales. Discover sales and offsite advertising ca
 - Confirm settlement currency, payout eligibility and taxes before launching.
 
 
+## What about a self-managed WordPress store?
+
+If you already operate WordPress, a digital-download plugin is another option. Compare hosting, maintenance, gateway eligibility, checkout accessibility, updates, security, delivery and tax responsibilities against using an externally hosted storefront. It is not automatically cheaper: model the complete costs at your expected sales volume.
+
 ## Test before launch
 
-Try a provider-supported test checkout, verify file delivery and accessibility, record the displayed fees, and confirm the refund process. Use an actual fee quote for your country and do not assume the illustrative calculation predicts profit.
+Before launch, record the gross sale, platform fee, gateway fee, currency conversion, tax handling, net payout and expected settlement date. Use a provider-supported test checkout; verify file delivery and accessibility, and confirm the refund process. Use an actual fee quote for your country and do not assume the illustrative calculation predicts profit.
+
+For a fee-aware calculation and break-even example, see [digital product pricing](/blog/pricing-digital-products/).
 
 ## Further Reading
 

@@ -3,7 +3,7 @@ title: "How to Use Pinterest to Drive Traffic to Your Online Store"
 slug: "how-to-use-pinterest-to-drive-traffic-to-your-online-store"
 description: "A practical guide to using Pinterest as a traffic source for online stores, especially print on demand and visually driven products."
 pubDate: 2026-08-23
-updatedDate: 2026-12-23
+updatedDate: 2026-12-26
 author: "Jean Paul Michel"
 tags:
   - "Pinterest"
@@ -71,3 +71,7 @@ If you're ready to take your Pinterest strategy further, check out **Pinterest f
 ## Measure store visits instead of impressions
 
 Create two pins for the same product, each with an accurate image and a tagged destination that matches its promise. Compare outbound clicks, landing-page visits and actual orders over the same observation period; impressions and saves do not establish purchases. Check current analytics definitions in the [Pinterest business help center](https://help.pinterest.com/en/business).
+
+### Analytics documentation
+
+[Pinterest's Business Analytics guide](https://help.pinterest.com/fr/business/article/pinterest-analytics) describes measurement of organic and paid content. Use your own measured visits and meaningful actions rather than interpreting impressions as confirmed sales.

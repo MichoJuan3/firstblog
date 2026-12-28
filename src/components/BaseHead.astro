@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import GoogleTracking from './GoogleTracking.astro';
 import ImpactPublisherTag from './ImpactPublisherTag.astro';
 import { SITE_TITLE } from '../consts.ts';
 import { Font } from 'astro:assets';
@@ -24,8 +25,7 @@ const { title, description, image = '/blog-placeholder-1.jpg', type = 'website' 
 
 <meta charset="utf-8" />
 
-<!-- Payhip -->
-<script type="text/javascript" src="https://payhip.com/payhip.js" defer></script>
+<!-- Payhip storefront uses ordinary outbound links; no embedded checkout is currently used. Load its SDK only on a page that actually adds a checkout widget. -->
 
 <Font cssVariable="--font-atkinson" preload />
 
@@ -78,50 +78,7 @@ const { title, description, image = '/blog-placeholder-1.jpg', type = 'website' 
 
 <!-- Optional Google tracking: load only after consent -->
 <meta name="google-adsense-account" content="ca-pub-1006823992160276" />
-<script is:inline define:vars={{ legalPage, adsenseServingEnabled }}>
-(function () {
-  window.dataLayer = window.dataLayer || [];
-
-  window.gtag = function () {
-    window.dataLayer.push(arguments);
-  };
-
-  let accepted = false;
-  try { accepted = localStorage.getItem('techwemate-consent') === 'accepted'; } catch { /* fail closed */ }
-
-  window.gtag('consent', 'default', {
-    analytics_storage: accepted ? 'granted' : 'denied',
-    ad_storage: accepted ? 'granted' : 'denied',
-    ad_user_data: accepted ? 'granted' : 'denied',
-    ad_personalization: accepted ? 'granted' : 'denied',
-    functionality_storage: 'granted',
-    security_storage: 'granted'
-  });
-
-  if (!accepted) return;
-
-  function loadScript(url, attributes = {}) {
-    const s = document.createElement('script');
-    s.async = true;
-    s.src = url;
-    Object.entries(attributes).forEach(([k, v]) => s.setAttribute(k, v));
-    document.head.appendChild(s);
-  }
-
-  window.gtag('js', new Date());
-  window.gtag('config', 'G-E4XG19JJN5');
-
-  loadScript('https://www.googletagmanager.com/gtag/js?id=G-E4XG19JJN5');
-
-  window.dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
-  loadScript('https://www.googletagmanager.com/gtm.js?id=GTM-TWPHVPLG');
-
-  if (adsenseServingEnabled && !legalPage) loadScript(
-    'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1006823992160276',
-    { crossorigin: 'anonymous' }
-  );
-})();
-</script>
+<GoogleTracking legalPage={legalPage} adsenseServingEnabled={adsenseServingEnabled} />
 <ImpactPublisherTag />
 
 

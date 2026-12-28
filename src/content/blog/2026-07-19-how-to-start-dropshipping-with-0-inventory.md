@@ -3,7 +3,7 @@ title: "How to Start Dropshipping With $0 Inventory"
 slug: "start-dropshipping-0-inventory"
 description: "A step-by-step guide to starting a dropshipping business with $0 in inventory, from choosing products to launching your store."
 pubDate: 2026-07-15
-updatedDate: 2026-12-23
+updatedDate: 2026-12-26
 author: "Jean Paul Michel"
 tags:
   - "Dropshipping"
@@ -61,6 +61,18 @@ The key challenges in dropshipping are finding winning products, managing custom
 
 Starting a dropshipping store with zero inventory is genuinely achievable on a small budget, but the low barrier to entry also means low barrier to competition. The stores that succeed long-term are the ones that treat this like a real business — with a defined niche, vetted suppliers, and a customer experience worth returning to — rather than a quick side hustle thrown together overnight.
 
+## The supplier quote you need before accepting orders
+
+No inventory is not the same as no operating funds. Ask the supplier to quote a single sample order using your intended customer destination, without relying on a generic shipping estimate. Request item price, shipping, processing time, tracking availability, responsibility for defective items, and whether the supplier charges before payment reaches your account.
+
+For a hypothetical $28 sale, a $13 item, $5 shipment, $2 payment fee and $4 promotion cost leave $4 before fixed expenses and refunds. If the supplier charges $18 immediately and the payout has not arrived, two such orders require $36 of supplier funding. Do not promise delivery windows until you know the fulfilment conditions. Keep a written quote and a sample inspection record before increasing order volume.
+
 ## Further Reading
 
 - [Find Winning Products Without Paid Tools](/blog/find-winning-products-free-tools/)
+
+Use the [ecommerce order-margin calculator](/business-calculators/#ecommerce) with your supplier's quote.
+
+### Supplier and delivery documentation
+
+[Shopify's supplier-selection guide](https://help.shopify.com/en/manual/products/dropshipping/creating-a-product-line/choosing-suppliers) provides criteria for evaluating suppliers. Its [dropshipping compliance guidance](https://help.shopify.com/en/manual/compliance/legal/dropshipping) explains considerations around communicating shipping and charges. These are platform resources, not legal advice applicable to every jurisdiction; verify local rules.

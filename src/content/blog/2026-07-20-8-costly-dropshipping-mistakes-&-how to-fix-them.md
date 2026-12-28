@@ -3,7 +3,7 @@ title: "8 Costly Dropshipping Mistakes & How to Fix Them"
 slug: "dropshipping-mistakes-to-avoid"
 description: "8 costly dropshipping mistakes that silently kill your profit margins, and exactly how to fix each one."
 pubDate: 2026-07-15
-updatedDate: 2026-12-23
+updatedDate: 2026-12-26
 author: "Jean Paul Michel"
 tags:
   - "Dropshipping"
@@ -22,7 +22,7 @@ You're not alone. Every day, thousands of dropshippers watch their potential ear
 
 The good news? Most of these mistakes are completely avoidable once you know what to look for.
 
-After analyzing what separates profitable dropshipping businesses from those that barely break even, I've identified the eight most common profit-killers. Let's dive in so you can fix them before they sink your business.
+These eight operational risks are a planning checklist, not findings from a proprietary study of dropshipping sellers. Use your own supplier quotes, order records and customer feedback to identify which risks matter most.
 
 ## 1. Falling in Love With Products Instead of Data
 
@@ -115,3 +115,7 @@ Your profits are hiding in the details. Time to go find them.
 ## Check the order before scaling
 
 For each test order, record landed cost, payment fee, advertising cost, delivery time and refund exposure. In the $40 example, a further $7 refund allowance would turn the $6.80 contribution negative. Test supplier quality with a sample and set a maximum loss budget.
+
+### Reference for checking supplier processes
+
+Use [Shopify's supplier-selection documentation](https://help.shopify.com/en/manual/products/dropshipping/creating-a-product-line/choosing-suppliers) to support the sample and supplier review. The [dropshipping compliance guide](https://help.shopify.com/en/manual/compliance/legal/dropshipping) provides further shipping and refund considerations. Check the rules for your target market rather than assuming one policy works worldwide.

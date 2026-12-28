@@ -11,6 +11,7 @@ import { products } from "../../data/products";
       name="description"
       content="Explore digital ebooks, guides, and resources for entrepreneurs, freelancers, and online businesses."
     />
+      <link rel="canonical" href={new URL("/digital-products/", Astro.site)} />
   </head>
 
   <body>
@@ -31,6 +32,14 @@ import { products } from "../../data/products";
           </article>
         ))}
       </section>
+      <p style="color:#cbd5e1">Compare product descriptions and checkout terms before purchasing. You can also explore our free <a style="color:#93c5fd" href="/blog/creating-your-first-digital-product/">digital product guide</a>.</p>
+      <nav aria-label="Site information" style="display:flex; flex-wrap:wrap; gap:16px; justify-content:center; margin:32px 0;">
+  <a style="color:#93c5fd" href="/">Home</a>
+  <a style="color:#93c5fd" href="/blog/">Blog</a>
+  <a style="color:#93c5fd" href="/privacy-policy/">Privacy policy</a>
+  <a style="color:#93c5fd" href="/terms/">Terms</a>
+  <a style="color:#93c5fd" href="/contact/">Contact</a>
+</nav>
     </main>
   </body>
 </html>

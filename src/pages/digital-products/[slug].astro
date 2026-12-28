@@ -19,6 +19,7 @@ const { product } = Astro.props;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{product.title} | TechWeMate</title>
     <meta name="description" content={product.description} />
+      <link rel="canonical" href={new URL(`/digital-products/${product.slug}/`, Astro.site)} />
   </head>
 
   <body>
@@ -49,12 +50,19 @@ const { product } = Astro.props;
 
       <section>
         <h2>About This Digital Product</h2>
-        <p>{product.description}</p>
+        <p>Review the product details and final price on the external checkout page. For delivery or product questions, contact TechWeMate before ordering.</p>
         <p>
           Digital delivery instructions will be provided
           after a successful purchase.
         </p>
       </section>
+    <nav aria-label="Site information" style="display:flex; flex-wrap:wrap; gap:16px; justify-content:center; margin:32px 0;">
+  <a style="color:#93c5fd" href="/">Home</a>
+  <a style="color:#93c5fd" href="/blog/">Blog</a>
+  <a style="color:#93c5fd" href="/privacy-policy/">Privacy policy</a>
+  <a style="color:#93c5fd" href="/terms/">Terms</a>
+  <a style="color:#93c5fd" href="/contact/">Contact</a>
+</nav>
     </main>
 
 <script is:inline src="https://www.digistore24-scripts.com/service/digistore.js"></script>

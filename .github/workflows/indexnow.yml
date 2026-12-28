@@ -71,6 +71,9 @@ jobs:
           echo "Deployment verification timed out."
           exit 1
 
+      - name: Audit deployed site (read-only HTML requests)
+        run: node scripts/validate-production-readiness.mjs
+
       - name: Verify IndexNow key
         shell: bash
         run: |

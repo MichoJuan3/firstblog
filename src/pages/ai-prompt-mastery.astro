@@ -1,5 +1,9 @@
 ﻿---
+import GoogleTracking from '../components/GoogleTracking.astro';
 import CookieConsent from '../components/CookieConsent.astro';
+// Monetag placements retained for reference only (not executed):
+// https://n6wxm.com/vignette.min.js zone 11669033
+// https://nap5k.com/tag.min.js zone 11676453
 const ORDER_FORM_URL = "https://website.beacons.ai/techwemate";
 
 const benefits = [
@@ -22,7 +26,8 @@ const audiences = [
 <!doctype html>
 <html lang="en">
   <head>
-<script is:inline>(function(){try{if(localStorage.getItem("techwemate-consent")!=="accepted")return;}catch(e){return;}function load(url,zone){const s=document.createElement("script");s.async=true;s.src=url;if(zone)s.dataset.zone=zone;document.head.appendChild(s);}window.dataLayer=window.dataLayer||[];window.dataLayer.push({"gtm.start":Date.now(),event:"gtm.js"});load("https://www.googletagmanager.com/gtm.js?id=GTM-TWPHVPLG");load("https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1006823992160276");load("https://n6wxm.com/vignette.min.js","11669033");load("https://nap5k.com/tag.min.js","11676453");})();</script>
+<GoogleTracking />
+<!-- Monetag vignette and in-page push suspended during site readiness review. -->
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
@@ -38,7 +43,7 @@ const audiences = [
       content="AI prompts, prompt engineering, ChatGPT prompts, artificial intelligence, AI productivity, prompt writing"
     />
 
-    <link rel="canonical" href="https://www.techwemate.com/ai-prompt-mastery/" />
+    <link rel="canonical" href="https://techwemate.com/ai-prompt-mastery/" />
 
     <style>
       :global(*) {
@@ -568,11 +573,11 @@ const audiences = [
       <!-- NAVIGATION -->
       <nav class="nav">
         <div class="nav-inner">
-          <a class="brand" href="https://www.techwemate.com/">
+          <a class="brand" href="https://techwemate.com/">
             TECH<span>WEMATE</span>
           </a>
 
-          <a class="nav-link" href="https://www.techwemate.com/">
+          <a class="nav-link" href="https://techwemate.com/">
             Visit TechWeMate
           </a>
         </div>
@@ -613,7 +618,7 @@ const audiences = [
             </div>
 
             <div class="price-note">
-              Instant digital access â€¢ PDF ebook
+              Instant digital access • PDF ebook
             </div>
           </div>
 
@@ -625,7 +630,7 @@ const audiences = [
               <p>Better instructions. Better results.</p>
 
               <div class="prompt-line">
-                Clear instructions â†’ focused AI response â†’ more useful results
+                Clear instructions → focused AI response → more useful results
               </div>
 
               <div class="prompt-line">
@@ -644,7 +649,7 @@ const audiences = [
           <div class="section-label">The Problem</div>
 
           <h2>
-            AI can be powerful â€” but your results depend on how you communicate with it.
+            AI can be powerful — but your results depend on how you communicate with it.
           </h2>
 
           <p class="section-intro">
@@ -702,7 +707,7 @@ const audiences = [
             {
               benefits.map((benefit) => (
                 <div class="benefit">
-                  <span class="check">âœ“</span>
+                  <span class="check">✓</span>
                   <span>{benefit}</span>
                 </div>
               ))
@@ -788,7 +793,7 @@ const audiences = [
             {
               audiences.map((audience) => (
                 <div class="audience-item">
-                  âœ“ {audience}
+                  ✓ {audience}
                 </div>
               ))
             }
@@ -813,7 +818,7 @@ const audiences = [
           </p>
 
           <div class="cta-price">
-            One-time purchase â€¢ Digital PDF ebook
+            One-time purchase • Digital PDF ebook
           </div>
 
           <a
@@ -831,15 +836,21 @@ const audiences = [
         <div class="footer-brand">TECHWEMATE</div>
 
         <div>
-          Learn Â· Build Â· Grow
+          Learn · Build · Grow
         </div>
 
         <div style="margin-top: 8px;">
-          <a href="https://www.techwemate.com/">
+          <a href="https://techwemate.com/">
             www.techwemate.com
           </a>
         </div>
 
+        <div style="margin-top: 12px; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px;">
+          <a href="/privacy-policy/">Privacy policy</a>
+          <a href="/terms/">Terms</a>
+          <a href="/affiliate-disclosure/">Affiliate disclosure</a>
+          <a href="/contact/">Contact</a>
+        </div>
         <div class="disclosure">
           TechWeMate may earn commissions from certain products and services
           promoted on this website. Recommendations are based on research and
@@ -847,7 +858,7 @@ const audiences = [
         </div>
 
         <div style="margin-top: 15px;">
-          Â© {new Date().getFullYear()} TechWeMate. All rights reserved.
+          © {new Date().getFullYear()} TechWeMate. All rights reserved.
         </div>
       </footer>
 

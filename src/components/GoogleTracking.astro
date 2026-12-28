@@ -1,0 +1,68 @@
+---
+interface Props {
+  legalPage?: boolean;
+  adsenseServingEnabled?: boolean;
+}
+const { legalPage = true, adsenseServingEnabled = false } = Astro.props;
+---
+<script is:inline id="twm-google-tracking" define:vars={{ legalPage, adsenseServingEnabled }}>
+(function () {
+  if (window.__twmGoogleTrackingInitialized) return;
+  window.__twmGoogleTrackingInitialized = true;
+  const production = ['https://techwemate.com', 'https://www.techwemate.com'].includes(window.location.origin);
+  const hasConsent = () => {
+    try { return localStorage.getItem('techwemate-consent') === 'accepted'; }
+    catch { return false; }
+  };
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+  const accepted = production && hasConsent();
+  window.gtag('consent', 'default', {
+    analytics_storage: accepted ? 'granted' : 'denied',
+    ad_storage: accepted ? 'granted' : 'denied',
+    ad_user_data: accepted ? 'granted' : 'denied',
+    ad_personalization: accepted ? 'granted' : 'denied',
+    functionality_storage: 'granted',
+    security_storage: 'granted'
+  });
+  if (!accepted) return;
+
+  function loadScript(url, attributes = {}) {
+    const s = document.createElement('script');
+    s.async = true;
+    s.src = url;
+    Object.entries(attributes).forEach(([k, v]) => s.setAttribute(k, v));
+    document.head.appendChild(s);
+  }
+  const measurementId = 'G-E4XG19JJN5';
+  window.gtag('js', new Date());
+  window.gtag('config', measurementId);
+  loadScript('https://www.googletagmanager.com/gtag/js?id=' + measurementId);
+  // Direct GA4 is the only Analytics destination. The legacy GTM container
+  // has its own secondary GA4 tag; keep it in the account, not on this site.
+
+  // Only deliberate clicks on qualified sponsored anchors; also covers rotating ads.
+  // No full destination URL, affiliate ID, query string or link text is sent by this event.
+  function trackAffiliateClick(event) {
+    if (!event.isTrusted || !hasConsent()) return;
+    if (event.type === 'click' ? event.button !== 0 : event.button !== 1) return;
+    const anchor = event.target instanceof Element && event.target.closest('a[href]');
+    if (!anchor || !anchor.relList.contains('sponsored')) return;
+    let destination;
+    try { destination = new URL(anchor.href); } catch { return; }
+    if (!['https:', 'http:'].includes(destination.protocol) || ['techwemate.com', 'www.techwemate.com'].includes(destination.hostname) || destination.origin === window.location.origin) return;
+    window.gtag('event', 'affiliate_click', {
+      send_to: measurementId,
+      affiliate_domain: destination.hostname,
+      affiliate_placement: anchor.closest('[data-twm-ads]') ? 'dynamic_ad' : 'content'
+    });
+  }
+  document.addEventListener('click', trackAffiliateClick, true);
+  document.addEventListener('auxclick', trackAffiliateClick, true);
+
+  if (adsenseServingEnabled && !legalPage) loadScript(
+    'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1006823992160276',
+    { crossorigin: 'anonymous' }
+  );
+})();
+</script>

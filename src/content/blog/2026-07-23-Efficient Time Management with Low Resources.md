@@ -3,6 +3,7 @@ title: "Efficient Time Management with Low Resources"
 slug: "time-management-low-resources"
 description: "Time management strategies for bootstrapped online entrepreneurs with limited time, money, or team support."
 pubDate: 2026-07-15
+updatedDate: 2026-12-23
 author: "Jean Paul Michel"
 tags:
   - "Time Management"
@@ -50,7 +51,7 @@ Then categorize each activity:
 
 - **Discretionary**: Everything else
 
-Most entrepreneurs discover 30-40% of their time goes to tasks that could be eliminated, batched, or automated. That's potentially 12-16 hours per week you could reclaim.
+Measure your own week before estimating recoverable time; the share varies by workload and business.
 
 ## The Power of Batching: Work Smarter, Not Harder
 
@@ -64,7 +65,7 @@ Instead, batch similar tasks together:
 
 - **Administrative Work**: Handle invoicing, bookkeeping, and paperwork in one focused session
 
-A single three-hour content session typically produces more quality work than six scattered 30-minute sessions throughout the week.
+Try one uninterrupted session and compare its output against shorter sessions.
 
 ## Free and Low-Cost Tools That Actually Make a Difference
 
@@ -84,7 +85,7 @@ The key is choosing tools that solve real bottlenecks in your workflow, not coll
 
 ## Apply the 80/20 Rule Ruthlessly
 
-The Pareto Principle states that 80% of your results come from 20% of your efforts. For online entrepreneurs, this is transformative.
+The 80/20 rule is a prioritization heuristic, not a fixed distribution of business results.
 
 Analyze your business honestly:
 
@@ -94,7 +95,7 @@ Analyze your business honestly:
 
 - Which clients or projects provide the most value with the least stress?
 
-Double down on that vital 20%. Everything else should be minimized, systematized, or eliminated. This might mean discontinuing products that don't sell well, even if you love them. It might mean focusing on one marketing channel instead of trying to be everywhere.
+Prioritize the work that your own records show is useful. Everything else should be minimized, systematized, or eliminated. This might mean discontinuing products that don't sell well, even if you love them. It might mean focusing on one marketing channel instead of trying to be everywhere.
 
 ## Manage Energy, Not Just Time
 
@@ -110,7 +111,7 @@ Structure your day around your natural rhythms:
 
 This isn't indulgent—it's strategic resource allocation when you're your own most valuable asset.
 
-Also, build in real recovery time. Working 80-hour weeks might feel necessary, but diminishing returns set in fast. You'll accomplish more working focused 40-50 hour weeks than grinding yourself into exhaustion.
+Also, build in real recovery time. Working 80-hour weeks might feel necessary, but diminishing returns set in fast. Choose a sustainable schedule based on your capacity and real obligations.
 
 ## Build Systems From Day One
 
@@ -173,3 +174,7 @@ Remember, you're not building someone else's business—you're building yours. T
 The most valuable resource you have isn't time or money—it's your ability to make strategic decisions about both. Master that, and you'll build something sustainable, profitable, and aligned with the life you actually want to live.
 
 *What's your biggest time management challenge as an online entrepreneur? Share in the comments below—I'd love to hear what's working (or not working) for you.*
+
+## A sample two-hour work block
+
+Use 15 minutes for planning, 60 for one customer-facing task, 30 for delivery or maintenance and 15 to review results. Adjust the schedule using completed tasks and customer feedback, not an assumed productivity percentage.

@@ -3,6 +3,7 @@ title: "How to Start Dropshipping With $0 Inventory"
 slug: "start-dropshipping-0-inventory"
 description: "A step-by-step guide to starting a dropshipping business with $0 in inventory, from choosing products to launching your store."
 pubDate: 2026-07-15
+updatedDate: 2026-12-23
 author: "Jean Paul Michel"
 tags:
   - "Dropshipping"
@@ -24,11 +25,11 @@ In dropshipping, you act as the middleman between suppliers and customers. You m
 
 **1. Choose Your Niche.** Focus on a specific product category or target audience rather than trying to sell everything. Successful niches often have passionate buyers, solve specific problems, or tap into growing trends. Research competition levels and profit margins before committing — a niche with zero competition sometimes means zero demand, so look for a market that's active but not oversaturated.
 
-**2. Find Reliable Suppliers.** Popular platforms include AliExpress, Oberlo, Spocket, and SaleHoo. Look for suppliers with strong ratings, reasonable shipping times, and consistent quality. Order samples yourself when possible to verify quality before selling to customers — nothing damages a new store's reputation faster than shipping a product you've never actually seen.
+**2. Find Reliable Suppliers.** Popular platforms include AliExpress, Spocket, and SaleHoo. Look for suppliers with strong ratings, reasonable shipping times, and consistent quality. Order samples yourself when possible to verify quality before selling to customers — nothing damages a new store's reputation faster than shipping a product you've never actually seen.
 
 **3. Set Up Your Online Store.** Platforms like Shopify, WooCommerce, or BigCommerce make it easy to create a professional store without coding experience. Many offer free trials or low-cost starter plans. Focus on clean design, clear product descriptions, trust signals (like reviews and secure checkout badges), and an easy checkout flow — cart abandonment is one of the biggest silent killers of new stores.
 
-**4. Source and List Products.** Import products from your chosen suppliers into your store. Write original, compelling descriptions rather than copying the supplier's default text, use high-quality images, and price competitively while maintaining healthy profit margins, typically in the 20% to 50% range depending on the niche and price point.
+**4. Source and List Products.** Import products from your chosen suppliers into your store. Write original, compelling descriptions rather than copying the supplier's default text, use high-quality images, and price competitively while maintaining healthy profit margins, after accounting for all costs.
 
 **5. Market Your Store.** Use organic social media, content marketing, influencer partnerships, or paid advertising on platforms like Facebook, Instagram, or Google. Start with low-cost strategies to validate demand before committing significant ad spend, then scale whatever channel proves it converts.
 
@@ -38,7 +39,7 @@ In dropshipping, you act as the middleman between suppliers and customers. You m
 
 ## Managing Costs and Expectations
 
-While you don't need inventory investment, expect minimal recurring costs for your e-commerce platform (typically $20 to $30 per month), a domain name ($10 to $15 per year), and marketing spend once you start driving paid traffic. Many entrepreneurs launch with a total investment of $100 to $200, though marketing budget beyond that is where real growth tends to happen.
+Not buying inventory in advance does not mean zero startup cost. Budget for store hosting, domain, samples, supplier payment before payout, shipping, refunds, taxes and marketing. For example, a hypothetical $30 order with $17 supplier and shipping cost, $2 fees and $5 acquisition cost leaves $6 before taxes, refunds and other overhead. Confirm actual costs with suppliers.
 
 ## Common Beginner Mistakes to Avoid
 

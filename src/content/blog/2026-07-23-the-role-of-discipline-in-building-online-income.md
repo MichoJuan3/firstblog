@@ -3,7 +3,7 @@ title: "The Role of Discipline in Building Online Income"
 description: "Why discipline matters when building sustainable online income and how consistent habits can support long-term progress."
 slug: "discipline-in-online-income"
 pubDate: 2026-07-15
-updatedDate: 2026-08-16
+updatedDate: 2026-12-23
 author: "Jean Paul Michel"
 tags:
   - "Mindset"
@@ -139,3 +139,7 @@ Instead of trying to work constantly or waiting for motivation, start with one s
 That could be a weekly publishing schedule, a regular period for product development, a system for tracking expenses, or a dedicated time for learning.
 
 The goal is not simply to work harder. It is to create a sustainable system that makes useful progress possible over time.
+
+## A weekly practice example
+
+Choose one task that supports a reader or customer, set two realistic work sessions and log completion, feedback and expenses. Review on Friday whether it improved an outcome; change the plan rather than treating missed sessions as a personal failure.

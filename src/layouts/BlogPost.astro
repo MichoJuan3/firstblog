@@ -2,7 +2,6 @@
 ---
 import type { CollectionEntry } from 'astro:content';
 import BaseHead from '../components/BaseHead.astro';
-import CookieConsent from '../components/CookieConsent.astro';
 import Footer from '../components/Footer.astro';
 import FormattedDate from '../components/FormattedDate.astro';
 import Header from '../components/Header.astro';
@@ -39,6 +38,9 @@ const {
   type="article"
 />
 
+<meta property="article:published_time" content={pubDate.toISOString()} />
+<meta property="article:modified_time" content={(updatedDate ?? pubDate).toISOString()} />
+
 <script
   type="application/ld+json"
   set:html={JSON.stringify({
@@ -46,10 +48,11 @@ const {
     "@type": "BlogPosting",
     headline: title,
     description,
-    mainEntityOfPage: new URL(Astro.url.pathname, Astro.site).href,
+    mainEntityOfPage: new URL(Astro.url.pathname.replace(/\/+$/, "") + "/", Astro.site).href,
     datePublished: new Date(pubDate).toISOString(),
     dateModified: new Date(updatedDate ?? pubDate).toISOString(),
-    ...(author ? { author: { "@type": "Person", name: author } } : {}),
+    ...(author ? { author: { "@type": author === "TechWeMate" ? "Organization" : "Person", name: author, url: "https://techwemate.com/about/" } } : {}),
+    inLanguage: "en",
     ...(coverImage?.src?.src
       ? { image: new URL(coverImage.src.src, Astro.site).href }
       : {}),
@@ -99,6 +102,8 @@ main {
 .title h1 {
   margin: 0 0 0.5em 0;
 }
+
+.byline { font-size: 0.9rem; line-height: 1.5; margin: 0.5rem 0; }
 
 .date {
   margin-bottom: 0.5em;
@@ -183,6 +188,10 @@ main {
     <Image
       width={1020}
       height={510}
+      widths={[360, 540, 768, 1020]}
+      sizes="(max-width: 1060px) calc(100vw - 40px), 1020px"
+      loading="eager"
+      fetchpriority="high"
       src={coverImage.src}
       alt={coverImage.alt}
     />
@@ -205,6 +214,7 @@ main {
       </div>
 
       <h1>{title}</h1>
+      <p class="byline">By <a href="/about/">{author}</a></p>
       <hr />
     </div>
 
@@ -212,7 +222,7 @@ main {
 
     <div class="affiliate-disclosure">
       <strong>Affiliate Disclosure:</strong>
-      This article contains affiliate links. If you purchase through our links, we may earn a commission at no additional cost to you. Our recommendations are based on our own research and analysis.
+      This article may contain affiliate links or sponsored placements. We may earn a commission through qualifying actions at no additional cost to you. See our <a href="/affiliate-disclosure/">affiliate disclosure</a> and <a href="/editorial-policy/">editorial policy</a>.
     </div>
 
     <slot />
@@ -230,7 +240,7 @@ main {
       </section>
     )}
 
-    <AuthorBio />
+    <AuthorBio author={author} />
 
   </div>
 
@@ -244,7 +254,6 @@ main {
 </main>
 
 <Footer />
-<CookieConsent />
 
 </body>
 </html>

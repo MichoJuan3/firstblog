@@ -1,10 +1,12 @@
 ---
 import DynamicAds from "./DynamicAds.astro";
+import CookieConsent from "./CookieConsent.astro";
 
 const today = new Date();
+const legalPage = ["/privacy-policy", "/terms", "/affiliate-disclosure", "/editorial-policy", "/about", "/contact", "/404", "/404.html"].includes(Astro.url.pathname.replace(/\/$/, ""));
 ---
 
-<DynamicAds placement="footer" interval={15} />
+{!legalPage && <DynamicAds placement="footer" interval={15} />}
 
 <footer>
 	&copy; {today.getFullYear()} Jean Paul Michel. All rights reserved.
@@ -12,10 +14,14 @@ const today = new Date();
         <div class="legal-links">
 		<a href="/privacy-policy">Privacy Policy</a>
 		<a href="/terms">Terms</a>
-		<a href="/affiliate-disclosure">Affiliate Disclosure</a>
+		<a href="/affiliate-disclosure/">Affiliate Disclosure</a>
+		<a href="/editorial-policy/">Editorial Policy</a>
+		<a href="/about/">About</a>
+		<a href="/contact/">Contact</a>
 		<a href="https://www.contenprodigital.com/techwemate-links" target="_blank" rel="noopener">My Tools & Resources</a>
 	</div>
 </footer>
+<CookieConsent />
 <style>
 	footer {
 		padding: 2em 1em 6em 1em;
@@ -26,6 +32,7 @@ const today = new Date();
 	.legal-links {
 		display: flex;
 		justify-content: center;
+		flex-wrap: wrap;
 		gap: 1em;
 		margin-top: 0.75em;
 	}

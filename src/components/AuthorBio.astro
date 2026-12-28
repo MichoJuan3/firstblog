@@ -1,14 +1,26 @@
-﻿<section class="author-box" aria-labelledby="author-heading">
+---
+interface Props { author?: string }
+const { author = "Jean Paul Michel" } = Astro.props;
+---
+<section class="author-box" aria-labelledby="author-heading">
   <div class="author-heading"><h2 id="author-heading">About the Author</h2></div>
   <div class="author-content">
     <div class="author-details">
+      {author === "Jean Paul Michel" ? (<>
+
       <h3>Jean Paul Michel</h3>
       <p class="author-role">Digital Marketing &amp; E-commerce Entrepreneur</p>
       <p>Jean Paul Michel is the founder of TechWeMate, a digital platform dedicated to helping freelancers, entrepreneurs, and small businesses explore affiliate marketing, e-commerce, digital products, and online income opportunities.</p>
       <p><strong>Founder of TechWeMate</strong></p>
-      <a href="https://techwemate.com/">techwemate.com</a>
+      <a href="/about/">About Jean Paul Michel and TechWeMate</a>
+      </>) : (<>
+        <h3>{author}</h3>
+        <p>Published by TechWeMate. Learn about the site and its editorial approach.</p>
+        <a href="/about/">About TechWeMate</a>
+      </>)}
+      <p><a href="/editorial-policy/">Editorial policy</a> · <a href="/contact/">Suggest a correction</a></p>
     </div>
-    <img src="/images/jean-paul-michel.jpg" alt="Jean Paul Michel, founder of TechWeMate" width="160" height="160" loading="lazy" />
+    {author === "Jean Paul Michel" && <img src="/images/jean-paul-michel.jpg" alt="Jean Paul Michel, founder of TechWeMate" width="160" height="160" loading="lazy" />}
   </div>
 </section>
 <style>
